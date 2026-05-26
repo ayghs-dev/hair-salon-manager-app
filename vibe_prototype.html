@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <title>Vibe - 프리미엄 뷰티 멤버십 프로토타입 (Premium Edition)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,700&family=Inter:wght@300;400;500;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background-color: #030712;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+    }
+    .font-cormorant {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .font-inter {
+      font-family: 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Luxury Glassmorphism */
+    .glass-premium {
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .glass-premium-dark {
+      background: rgba(10, 10, 12, 0.75);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    /* Glow highlights for premium cards */
+    .shimmer-gold {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-gold::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(217, 119, 6, 0.1) 50%,
+        transparent 55%
+      );
+      transform: rotate(45deg);
+      transition: all 0.5s;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+    .shimmer-gold:hover::after {
+      left: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row justify-center items-stretch p-4 md:p-8 gap-8 overflow-x-hidden text-slate-100">
+
+  <!-- LEFT PANEL: Vibe Mobile App Shell (Luxury Smartphone Frame) -->
+  <div class="flex-1 max-w-sm mx-auto lg:mx-0 w-full h-[880px] bg-[#0a0a0c] relative flex flex-col overflow-hidden rounded-[3rem] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.8)] border-[10px] border-[#1d1d24] ring-1 ring-white/10 self-center">
+    
+    <!-- Speaker & Camera Notch (iPhone-like Notch) -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-[#1d1d24] rounded-b-2xl z-50 flex items-center justify-center gap-1.5 pointer-events-none">
+      <div class="w-10 h-1 bg-[#121215] rounded-full"></div>
+      <div class="w-2.5 h-2.5 bg-[#121215] rounded-full"></div>
+    </div>
+
+    <!-- Top Role Switcher (Luxury Pill) -->
+    <div class="bg-[#0e0e12]/90 backdrop-blur text-white px-6 pt-8 pb-3.5 flex justify-between items-center text-[10px] z-40 border-b border-white/5">
+      <div class="flex items-center gap-1.5 font-inter tracking-wider text-slate-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-lg shadow-indigo-500/50"></span>
+        <span>VIBE PRESTIGE</span>
+      </div>
+      <div class="bg-[#181822] rounded-full p-0.5 flex border border-white/5 shadow-inner">
+        <button id="btn-role-b2c" onclick="switchRole('b2c')" class="px-2.5 py-1 rounded-full font-bold transition-all bg-indigo-600 text-white shadow-md">고객 월렛</button>
+        <button id="btn-role-b2b" onclick="switchRole('b2b')" class="px-2.5 py-1 rounded-full font-bold transition-all text-slate-500 hover:text-slate-300">원장 어드민</button>
+      </div>
+    </div>
+
+    <!-- ──────────────── [1. B2C 고객용 모바일 월렛] ──────────────── -->
+    <div id="view-b2c" class="flex-1 flex flex-col overflow-hidden">
+      
+      <!-- B2C Header -->
+      <header class="h-[60px] flex-shrink-0 bg-[#0a0a0c] px-6 flex justify-between items-center z-40">
+        <div class="flex items-center gap-2">
+          <div id="b2c-header-logo" class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-white font-serif font-bold text-xs italic shadow-lg">V</div>
+          <h1 id="b2c-header-shop-name" class="text-xs font-bold tracking-tight text-slate-100">헤어더뷰 발산역점</h1>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button class="p-2 text-slate-500 hover:text-slate-300 transition-colors relative">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>
+          </button>
+          <div class="w-7 h-7 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center text-[10px] font-bold text-slate-300">김</div>
+        </div>
+      </header>
+
+      <!-- Demo Brand Switcher (Polished Minimal Banner) -->
+      <div class="bg-[#121217] border-y border-white/[0.04] px-5 py-2 flex items-center justify-between text-[9px] text-slate-500 z-45">
+        <span class="font-bold tracking-wider text-indigo-400 font-inter uppercase">BRAND skin:</span>
+        <div class="flex gap-1">
+          <button onclick="setBrandTheme('juno')" class="px-2 py-0.5 rounded bg-[#1c1c24] hover:bg-[#252530] text-[9px] text-slate-300 border border-white/5">준오헤어 (Gold)</button>
+          <button onclick="setBrandTheme('chahong')" class="px-2 py-0.5 rounded bg-[#1c1c24] hover:bg-[#252530] text-[9px] text-slate-300 border border-white/5">차홍룸 (Linen)</button>
+          <button onclick="setBrandTheme('local')" class="px-2 py-0.5 rounded bg-indigo-950/40 hover:bg-indigo-900/60 text-[9px] text-indigo-300 border border-indigo-500/20">1인숍 (Aurora)</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Area -->
+      <main class="flex-1 overflow-y-auto no-scrollbar pb-24 bg-[#0a0a0c]">
+        
+        <!-- B2C Hero Card (Luxury Glassmorphic Card Frame) -->
+        <section class="px-5 pt-5 pb-4">
+          <div id="b2c-card" class="w-full aspect-[1.586/1] rounded-2xl p-6 text-white relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10 transition-all duration-700 bg-gradient-to-br from-neutral-900 via-neutral-950 to-neutral-900 shimmer-gold">
+            <!-- Dynamic radial light behind card -->
+            <div id="b2c-card-glow" class="absolute top-0 right-0 w-36 h-36 bg-indigo-500/10 rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none transition-all duration-750"></div>
+            
+            <div class="relative h-full flex flex-col justify-between">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span id="b2c-card-tier-badge" class="bg-amber-500/10 text-amber-400 text-[9px] font-bold px-2.5 py-0.5 rounded-full border border-amber-500/20 uppercase tracking-widest font-inter">BLACK VIP</span>
+                  <p id="b2c-card-shop-sub" class="text-[8px] text-neutral-500 mt-1 uppercase tracking-wider font-inter">VIBE PRESTIGE CLUB</p>
+                </div>
+                <!-- Brand logo text -->
+                <div id="b2c-card-logo-container" class="flex items-center justify-center">
+                  <span class="font-cormorant font-bold text-lg tracking-widest text-amber-400">VIBE</span>
+                </div>
+              </div>
+              
+              <div>
+                <p id="b2c-card-balance-label" class="text-[9px] text-neutral-400 font-light">잔여 멤버십 금액</p>
+                <div class="flex items-baseline gap-1 mt-0.5">
+                  <span id="b2c-card-balance" class="text-3xl font-extrabold font-inter tracking-tight">628,000</span>
+                  <span id="b2c-card-currency" class="text-xs font-bold text-neutral-300">원</span>
+                </div>
+              </div>
+
+              <div class="flex justify-between items-end border-t border-white/5 pt-3">
+                <div>
+                  <p class="text-[7px] text-neutral-500 uppercase tracking-wider">Card Holder</p>
+                  <p id="b2c-card-holder" class="text-[11px] font-bold text-neutral-200">김서연 고객님</p>
+                </div>
+                <div class="text-right font-inter">
+                  <p class="text-[7px] text-neutral-500 uppercase tracking-wider">Valid Thru</p>
+                  <p class="text-[10px] font-medium text-neutral-300">2027.05.26</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B2C Savings Insight Widget (ROI Tracker) -->
+        <section class="px-5 mb-5">
+          <div class="bg-[#121217] border border-white/[0.04] rounded-2xl p-4 shadow-lg text-white relative overflow-hidden">
+            <div class="relative z-10 flex justify-between items-end">
+              <div class="space-y-1">
+                <div class="flex items-center gap-1 text-indigo-400 text-[9px] font-bold uppercase tracking-wider">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="lucide lucide-sparkles"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+                  Accumulated Savings
+                </div>
+                <p class="text-slate-400 text-xs font-light">멤버십으로 절약한 누적 혜택액</p>
+                <div class="flex items-baseline gap-1">
+                  <span class="text-2xl font-bold font-inter text-white">124,000</span>
+                  <span class="text-xs font-medium text-slate-500">원</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="bg-indigo-950/30 px-2.5 py-1.5 rounded-lg border border-indigo-900/20">
+                  <div class="flex items-center gap-1 text-[8px] text-indigo-400 mb-0.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="lucide lucide-trending-up"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    <span>체감 할인율</span>
+                  </div>
+                  <span class="text-base font-bold text-indigo-300 font-inter">20%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- B2C Quick Actions -->
+        <section class="px-5 mb-5 grid grid-cols-2 gap-4">
+          <button onclick="openB2cChargeRequestModal()" class="flex items-center justify-between p-4 rounded-2xl bg-[#121217] border border-white/[0.04] shadow hover:bg-slate-900/60 active:scale-[0.98] transition-all group">
+            <span class="text-xs font-bold text-slate-200">충전 요청</span>
+            <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            </div>
+          </button>
+          <button onclick="openB2cGiftModal()" class="flex items-center justify-between p-4 rounded-2xl bg-[#121217] border border-white/[0.04] shadow hover:bg-slate-900/60 active:scale-[0.98] transition-all group">
+            <span class="text-xs font-bold text-slate-200">할인권 선물</span>
+            <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-900 flex items-center justify-center shadow group-hover:scale-105 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            </div>
+          </button>
+        </section>
+
+        <!-- B2C Active Barcode Section -->
+        <section class="px-5 mb-6">
+          <div class="bg-white rounded-2xl p-5 text-center text-slate-900 shadow-xl border border-slate-200 flex flex-col items-center">
+            <p class="text-[9px] font-bold text-indigo-600 uppercase tracking-widest mb-1.5">매장 체크인 바코드</p>
+            
+            <div class="bg-slate-50 p-3 rounded-lg w-full flex flex-col items-center justify-center">
+              <div class="flex gap-0.5 h-10 w-44 justify-center items-stretch mb-2">
+                <div class="w-1 bg-slate-900"></div><div class="w-0.5 bg-slate-100"></div><div class="w-2.5 bg-slate-900"></div><div class="w-0.5 bg-slate-100"></div>
+                <div class="w-0.5 bg-slate-900"></div><div class="w-1 bg-slate-900"></div><div class="w-1.5 bg-slate-100"></div><div class="w-1.5 bg-slate-900"></div>
+                <div class="w-0.5 bg-slate-900"></div><div class="w-1.5 bg-slate-100"></div><div class="w-2.5 bg-slate-900"></div><div class="w-0.5 bg-slate-100"></div>
+                <div class="w-1.5 bg-slate-900"></div><div class="w-0.5 bg-slate-100"></div><div class="w-1 bg-slate-900"></div><div class="w-2 bg-slate-900"></div>
+              </div>
+              <p id="b2c-barcode-text" class="text-[10px] font-mono tracking-widest text-slate-500">HV-2026-0526</p>
+            </div>
+            <div class="flex justify-between items-center w-full mt-2.5 text-[9px] text-slate-400 font-medium">
+              <span class="flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="text-indigo-600"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="barcode-timer" class="font-inter">남은 시간: 59초</span>
+              </span>
+              <span>60초마다 갱신</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- B2C History Timeline -->
+        <section class="px-5">
+          <div class="flex justify-between items-center mb-3">
+            <h2 class="text-xs font-bold text-slate-400">최근 시술 내역</h2>
+            <button onclick="alert('홈 화면의 타임라인을 참고해 주세요.')" class="text-[9px] font-bold text-indigo-400 hover:text-indigo-300">전체보기</button>
+          </div>
+          <div id="b2c-history-list" class="space-y-2.5">
+            <!-- Injected by JS -->
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Bottom Nav (B2C) -->
+      <nav class="absolute bottom-0 left-0 right-0 bg-[#0d0d12]/95 backdrop-blur-md border-t border-white/5 z-50 max-w-md mx-auto px-6 h-[80px]">
+        <ul class="flex justify-between items-center h-full pb-2">
+          <li class="flex-1">
+            <button id="b2c-tab-home" onclick="switchB2cTab('home')" class="w-full flex flex-col items-center justify-center p-2 rounded-xl text-indigo-400 transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span class="text-[9px] font-bold mt-1 font-inter">Wallet</span>
+            </button>
+          </li>
+          <li class="flex-1">
+            <button id="b2c-tab-history" onclick="alert('최근 이용 내역을 조회해 주세요.')" class="w-full flex flex-col items-center justify-center p-2 rounded-xl text-slate-500 hover:text-slate-300 transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+              <span class="text-[9px] font-bold mt-1 font-inter">Activity</span>
+            </button>
+          </li>
+          <li class="flex-1">
+            <button id="b2c-tab-charge" onclick="openB2cChargeRequestModal()" class="w-full flex flex-col items-center justify-center p-2 rounded-xl text-slate-500 hover:text-slate-300 transition-all">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+              <span class="text-[9px] font-bold mt-1 font-inter">Top Up</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- ──────────────── [2. B2B 원장용 매장 어드민] ──────────────── -->
+    <div id="view-b2b" class="flex-1 flex flex-col overflow-hidden hidden">
+      <!-- B2B Header -->
+      <header class="h-[60px] flex-shrink-0 bg-[#0e0e12] px-6 flex justify-between items-center z-40 border-b border-white/[0.04]">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-xs">A</div>
+          <div>
+            <h1 class="text-xs font-bold text-slate-200">헤어더뷰 발산역점</h1>
+            <p class="text-[8px] text-indigo-400 font-bold uppercase font-inter tracking-wider">Owner Admin Portal</p>
+          </div>
+        </div>
+        <button onclick="switchB2bView('onboarding')" class="bg-indigo-900/30 border border-indigo-700/20 text-[9px] text-indigo-300 font-bold px-3 py-1.5 rounded-full hover:bg-indigo-900/50 transition-all">매장 신규 온보딩</button>
+      </header>
+
+      <!-- B2B Content Screens -->
+      <div id="b2b-sub-screens" class="flex-1 overflow-y-auto no-scrollbar pb-24 bg-[#0a0a0c] text-white">
+        
+        <!-- B2B Screen A: Main Dashboard -->
+        <div id="b2b-screen-dashboard" class="space-y-5">
+          <!-- Balance Stats -->
+          <section class="p-5 grid grid-cols-2 gap-4">
+            <div class="bg-[#121217] border border-white/[0.03] rounded-2xl p-4">
+              <span class="text-[9px] text-slate-400 block mb-1">금일 시술 차감액</span>
+              <div class="flex items-baseline gap-0.5">
+                <span id="b2b-stat-deduct" class="text-lg font-bold font-inter text-rose-400">415,000</span>
+                <span class="text-[10px] font-semibold text-slate-500">원</span>
+              </div>
+            </div>
+            <div class="bg-[#121217] border border-white/[0.03] rounded-2xl p-4">
+              <span class="text-[9px] text-slate-400 block mb-1">금일 회원권 충전액</span>
+              <div class="flex items-baseline gap-0.5">
+                <span id="b2b-stat-charge" class="text-lg font-bold font-inter text-emerald-400">650,000</span>
+                <span class="text-[10px] font-semibold text-slate-500">원</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- B2B Real-time SMS Saving Tracker -->
+          <section class="px-5">
+            <div class="bg-indigo-950/20 border border-indigo-900/20 rounded-2xl p-4 space-y-2.5">
+              <div class="flex justify-between items-center border-b border-indigo-900/20 pb-2">
+                <span class="text-[10px] font-bold text-indigo-400 flex items-center gap-1.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="lucide lucide-piggy-bank"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-1a5 5 0 0 1 5 0v1a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3.5c2-1.5 2-2.7 2-4.5 0-5.3-7.5-6.5-11-5"/><path d="M7 14h.01"/><path d="M16 14h.01"/><path d="M21 9a3 3 0 0 1-3 3h-1.5"/></svg>
+                  알림톡 전환 문자 요금 절감액
+                </span>
+                <span id="b2b-sms-saved-ratio" class="text-[8px] font-bold bg-indigo-950 border border-indigo-800/40 text-indigo-400 px-2 py-0.5 rounded">절감률 83%</span>
+              </div>
+              <div class="flex justify-between items-center text-xs">
+                <div>
+                  <span class="text-slate-400 block text-[9px]">기존 일반 문자비</span>
+                  <span class="font-bold text-slate-300 font-inter">40,000원 (LMS)</span>
+                </div>
+                <div>
+                  <span class="text-indigo-400 block text-[9px]">Vibe 도입 후 청구비</span>
+                  <span class="font-bold text-indigo-300 font-inter">6,750원 (알림톡)</span>
+                </div>
+                <div class="text-right border-l border-white/5 pl-4">
+                  <span class="text-emerald-400 block text-[9px] font-bold">이번 달 절약액</span>
+                  <span id="b2b-sms-saved" class="font-bold text-emerald-400 font-inter">33,250원</span>
+                </div>
+              </div>
+              <p class="text-[8px] text-slate-500 leading-normal">
+                ※ 매장 선결제 차감 시마다 발생하는 LMS 문자 비용을 Vibe 고객 지갑 앱을 통해 전면 무상화합니다.
+              </p>
+            </div>
+          </section>
+
+          <!-- INTEGRATED: B2B Pending Print Queue (Virtual Printer Simulator) -->
+          <section id="b2b-section-queue" class="px-5">
+            <div class="flex justify-between items-center mb-3">
+              <h2 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></span>
+                POS 연동 정산 대기열 (Spool Queue)
+              </h2>
+              <span id="queue-badge" class="bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[8px] font-bold px-2 py-0.5 rounded-full font-inter">PENDING 1</span>
+            </div>
+            
+            <div id="b2b-print-queue-list" class="space-y-2.5">
+              <!-- Print Job Card -->
+              <div id="mock-queue-item" class="bg-[#121217] border border-rose-500/20 rounded-xl p-3.5 flex justify-between items-center relative overflow-hidden">
+                <div class="absolute left-0 top-0 bottom-0 w-1 bg-rose-500"></div>
+                <div class="pl-2">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-bold text-xs text-white">김서연 고객님</span>
+                    <span class="bg-rose-500/10 text-rose-400 text-[8px] px-1.5 py-0.5 rounded border border-rose-500/10 font-inter">POS Spool</span>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1 font-inter">010-****-2038 | 볼륨 세팅 펌</p>
+                  <p class="text-[10px] text-rose-400 font-bold font-inter mt-0.5">결제 예정액: 150,000원</p>
+                </div>
+                <button onclick="handleQueueDeduct()" class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-[10px] font-bold text-white px-3 py-2 rounded-lg shadow-lg shadow-rose-900/20 transition-all">즉시 정산</button>
+              </div>
+              <div id="empty-queue-text" class="hidden bg-[#121217] border border-white/[0.03] rounded-xl p-5 text-center text-xs text-slate-500">
+                대기 중인 POS 인쇄 작업이 없습니다.
+              </div>
+            </div>
+          </section>
+
+          <!-- B2B Customer Search -->
+          <section class="px-5">
+            <h2 class="text-[10px] font-bold text-slate-400 mb-3 uppercase tracking-wider">고객 수동 검색 및 정산</h2>
+            <div class="flex gap-2">
+              <input type="text" id="admin-search-input" placeholder="이름 또는 전화번호 뒷자리 입력" class="flex-1 bg-[#121217] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-indigo-500 text-white font-inter">
+              <button onclick="searchCustomer()" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold px-4 rounded-xl transition-all">검색</button>
+            </div>
+            
+            <div id="admin-search-result-placeholder" class="bg-[#121217] border border-white/[0.04] border-dashed rounded-2xl p-6 text-center text-slate-500 text-[10px] mt-3">
+              고객을 검색하여 수동 충전/차감을 실행할 수 있습니다.
+            </div>
+
+            <!-- Profile Card -->
+            <div id="admin-customer-profile" class="bg-[#121217] border border-white/[0.04] rounded-2xl p-4 mt-3 hidden">
+              <div class="flex justify-between items-start mb-3">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 id="admin-profile-name" class="text-xs font-bold text-white">김서연</h3>
+                    <span id="admin-profile-badge" class="bg-amber-450/10 text-amber-300 text-[8px] font-bold px-1.5 py-0.5 rounded border border-amber-450/20 uppercase tracking-widest font-inter">BLACK</span>
+                  </div>
+                  <p id="admin-profile-phone" class="text-[10px] text-slate-500 mt-1 font-inter">010-****-2038</p>
+                </div>
+                <div class="text-right">
+                  <span class="text-[9px] text-slate-500 block">현재 잔액</span>
+                  <span id="admin-profile-balance" class="text-xs font-bold text-white font-inter">628,000 원</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-white/[0.04]">
+                <button onclick="openModal('charge')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 transition-all text-xs font-bold text-white">수동 충전</button>
+                <button onclick="openModal('deduct')" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 transition-all text-xs font-bold text-white">시술 차감</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- B2B Screen B: Onboarding Registration Wizard -->
+        <div id="b2b-screen-onboarding" class="space-y-5 p-5 hidden animate-slide-up">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold text-white">미용실 신규 가입 & 온보딩</h2>
+            <button onclick="switchB2bView('dashboard')" class="text-xs text-slate-500 hover:text-white">닫기</button>
+          </div>
+          
+          <div class="flex justify-between items-center text-[8px] font-bold text-slate-500 border-b border-white/[0.04] pb-3">
+            <span id="step-tab-1" class="text-indigo-400">1. 사업자 인증</span>
+            <span>&gt;</span>
+            <span id="step-tab-2">2. 정책 커스텀</span>
+            <span>&gt;</span>
+            <span id="step-tab-3">3. 기초 DB 구성</span>
+          </div>
+
+          <!-- Wizard Step 1 -->
+          <div id="wizard-step-1" class="space-y-4">
+            <div class="space-y-1">
+              <label class="text-[10px] text-slate-400 block font-bold">사업자등록번호 입력</label>
+              <input type="number" id="input-biz-no" placeholder="숫자 10자리 입력" class="w-full bg-[#121217] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs text-white font-inter">
+            </div>
+            <div class="space-y-1">
+              <label class="text-[10px] text-slate-400 block font-bold">대표자 성명</label>
+              <input type="text" id="input-owner-name" placeholder="대표자명" class="w-full bg-[#121217] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs text-white">
+            </div>
+            <button id="btn-wizard-verify" onclick="runBizVerification()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl text-xs font-bold text-white transition-all flex items-center justify-center gap-2">
+              <span>국세청 API 진위 확인 요청</span>
+            </button>
+          </div>
+
+          <!-- Wizard Step 2 -->
+          <div id="wizard-step-2" class="space-y-4 hidden">
+            <p class="text-[10px] text-slate-400 leading-relaxed">회원권 충전 시 제공할 혜택 정책을 설정합니다.</p>
+            <div class="space-y-3 bg-[#121217] p-4 rounded-xl border border-white/[0.03]">
+              <div class="flex justify-between items-center text-xs">
+                <span class="font-bold text-amber-400 font-inter">BLACK VIP</span>
+                <span class="text-slate-500 text-[10px]">최소 50만 원 충전 시</span>
+              </div>
+              <div class="flex gap-3">
+                <div class="flex-1">
+                  <span class="text-[8px] text-slate-500 block mb-0.5">충전금 기준</span>
+                  <input type="number" value="650000" class="w-full bg-slate-950 border border-white/[0.04] rounded px-2.5 py-1.5 text-xs text-white font-inter">
+                </div>
+                <div class="w-24">
+                  <span class="text-[8px] text-slate-500 block mb-0.5">할인율 (%)</span>
+                  <input type="number" value="20" class="w-full bg-slate-950 border border-white/[0.04] rounded px-2.5 py-1.5 text-xs text-white font-inter">
+                </div>
+              </div>
+            </div>
+            <button onclick="goToWizardStep(3)" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl text-xs font-bold text-white transition-all">다음 단계로 이동</button>
+          </div>
+
+          <!-- Wizard Step 3 -->
+          <div id="wizard-step-3" class="space-y-4 hidden">
+            <p class="text-[10px] text-slate-400">초기 숍 인프라 데이터를 입력합니다.</p>
+            <div class="space-y-2">
+              <label class="text-[10px] text-slate-400 font-bold block">소속 디자이너 성명 기입</label>
+              <input type="text" value="지아 수석디자이너, 민우 점장, 태희 디자이너" class="w-full bg-[#121217] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs text-white">
+            </div>
+            <div class="space-y-2">
+              <label class="text-[10px] text-slate-400 font-bold block">할인 제외 품목/태그</label>
+              <input type="text" value="두피클리닉, 에센스제품, 샴푸단품" class="w-full bg-[#121217] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs text-white">
+            </div>
+            <button onclick="finishOnboarding()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 rounded-xl text-xs font-bold text-white transition-all">가입 완료</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Nav (B2B) -->
+      <nav class="absolute bottom-0 left-0 right-0 bg-[#0d0d12] border-t border-white/5 z-50 max-w-md mx-auto px-6 h-[80px]">
+        <div class="flex justify-around items-center h-full pb-2 text-slate-500">
+          <button onclick="switchB2bView('dashboard')" class="flex flex-col items-center justify-center p-2 rounded-xl text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            <span class="text-[9px] font-bold mt-1">대시보드</span>
+          </button>
+          <button onclick="alert('거래 장부는 백엔드 연동 준비 중입니다.')" class="flex flex-col items-center justify-center p-2 rounded-xl hover:text-slate-300 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>
+            <span class="text-[9px] font-bold mt-1">장부로그</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ──────────────── [MODAL: B2B 수동 충전] ──────────────── -->
+    <div id="modal-charge" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-end justify-center hidden">
+      <div class="w-full bg-slate-900 text-white rounded-t-[2rem] border-t border-white/5 p-6 space-y-4 animate-slide-up max-w-md">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-bold text-white">고객 멤버십 수동 충전</h3>
+          <button onclick="closeModal('charge')" class="text-slate-400 hover:text-white p-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="bg-slate-950/50 p-3.5 rounded-xl border border-white/[0.04] flex justify-between items-center">
+          <div>
+            <span class="text-[9px] text-slate-500">대상 고객</span>
+            <p id="charge-modal-name" class="text-xs font-bold text-white">김서연 (BLACK 등급)</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[9px] text-slate-500">현재 잔액</span>
+            <p id="charge-modal-balance" class="text-xs font-bold text-slate-300 font-inter">628,000 원</p>
+          </div>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div class="space-y-1.5">
+          <label class="text-[9px] text-slate-400 font-bold block">1. 충전 플랜 프리셋</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setChargePreset(650000)" class="bg-[#1c1c24] hover:bg-[#252530] py-2 rounded-lg text-[9px] font-semibold text-amber-300 border border-white/5 font-inter">BLACK (65만)</button>
+            <button onclick="setChargePreset(450000)" class="bg-[#1c1c24] hover:bg-[#252530] py-2 rounded-lg text-[9px] font-semibold text-purple-300 border border-white/5 font-inter">PURPLE (45만)</button>
+            <button onclick="setChargePreset(250000)" class="bg-[#1c1c24] hover:bg-[#252530] py-2 rounded-lg text-[9px] font-semibold text-rose-300 border border-white/5 font-inter">RED (25만)</button>
+          </div>
+        </div>
+
+        <!-- Input Field & Hangul Translation -->
+        <div class="space-y-1.5">
+          <label class="text-[9px] text-slate-400 font-bold block">2. 충전 금액 입력</label>
+          <div class="relative">
+            <input type="number" id="charge-input-amount" oninput="handleChargeInput(this.value)" placeholder="충전 금액을 입력하세요" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-emerald-500 text-white font-inter">
+            <span class="absolute right-4 top-2.5 text-slate-400 text-xs font-bold">원</span>
+          </div>
+          <div class="bg-emerald-950/20 border border-emerald-900/30 rounded-lg p-2 flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><path d="M5 4h1a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5"/><path d="M19 4h-1a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h1"/><path d="M9 12h6"/></svg>
+            <span id="charge-hangul-text" class="text-[9px] text-emerald-400 font-semibold italic">금액을 입력하세요</span>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="space-y-1.5">
+          <label class="text-[9px] text-slate-400 font-bold block">3. 결제 수단 선택</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button id="btn-pay-card" onclick="setPaymentMethod('card')" class="bg-indigo-600 py-1.5 rounded-lg text-[9px] font-bold text-white border border-indigo-500">신용카드</button>
+            <button id="btn-pay-cash" onclick="setPaymentMethod('cash')" class="bg-[#1c1c24] hover:bg-[#252530] py-1.5 rounded-lg text-[9px] font-bold text-slate-400">현금</button>
+            <button id="btn-pay-transfer" onclick="setPaymentMethod('transfer')" class="bg-[#1c1c24] hover:bg-[#252530] py-1.5 rounded-lg text-[9px] font-bold text-slate-400">계좌이체</button>
+          </div>
+        </div>
+
+        <!-- Final action -->
+        <div class="pt-3 border-t border-white/5 flex gap-3">
+          <button onclick="closeModal('charge')" class="flex-1 py-2.5 bg-[#1c1c24] hover:bg-[#252530] active:scale-95 rounded-xl text-xs font-bold text-slate-400 transition-all">취소</button>
+          <button onclick="submitCharge()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 rounded-xl text-xs font-bold text-white transition-all">충전 처리 완료</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────────────── [MODAL: B2B 시술 차감] ──────────────── -->
+    <div id="modal-deduct" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-end justify-center hidden">
+      <div class="w-full bg-slate-900 text-white rounded-t-[2rem] border-t border-white/5 p-6 space-y-4 animate-slide-up max-w-md">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-bold text-white">고객 멤버십 시술 차감</h3>
+          <button onclick="closeModal('deduct')" class="text-slate-400 hover:text-white p-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Customer Summary -->
+        <div class="bg-slate-950/50 p-3.5 rounded-xl border border-white/[0.04] flex justify-between items-center">
+          <div>
+            <span class="text-[9px] text-slate-500">대상 고객</span>
+            <p id="deduct-modal-name" class="text-xs font-bold text-white">김서연 (BLACK 등급 - 20% 할인)</p>
+          </div>
+          <div class="text-right">
+            <span class="text-[9px] text-slate-500">현재 잔액</span>
+            <p id="deduct-modal-balance" class="text-xs font-bold text-slate-300 font-inter">628,000 원</p>
+          </div>
+        </div>
+
+        <!-- 1. Total Procedure Amount -->
+        <div class="space-y-1.5">
+          <label class="text-[9px] text-slate-400 font-bold block">1. 총 시술 정가 입력</label>
+          <div class="relative">
+            <input type="number" id="deduct-input-total" oninput="handleDeductCalculation()" placeholder="시술 정가를 입력하세요" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-rose-500 text-white font-inter">
+            <span class="absolute right-4 top-2.5 text-slate-400 text-xs font-bold">원</span>
+          </div>
+          <div id="deduct-total-hangul" class="text-[9px] text-slate-500 pl-1">금액을 입력해 주세요.</div>
+        </div>
+
+        <!-- 2. Manual Override -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label class="text-[9px] text-slate-400 font-bold">2. 수동 기장 추가 / 별도 추가 대금 (할인 제외)</label>
+            <span class="text-[8px] text-rose-400 font-bold">Override</span>
+          </div>
+          <div class="relative">
+            <input type="number" id="deduct-input-override" oninput="handleDeductCalculation()" placeholder="기장추가 또는 제품 가산액" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-rose-500 text-white font-inter">
+            <span class="absolute right-4 top-2.5 text-slate-500 text-xs font-bold">원</span>
+          </div>
+        </div>
+
+        <!-- 3. Discount Exemption -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center">
+            <label class="text-[9px] text-slate-400 font-bold">3. 할인 제외 품목액 (클리닉/제품 등)</label>
+            <input type="checkbox" id="deduct-checkbox-exempt" onchange="toggleExemptField(this.checked)" class="w-3.5 h-3.5 text-rose-600 bg-slate-950 border-white/[0.04] rounded focus:ring-rose-500">
+          </div>
+          <div id="deduct-exempt-container" class="relative hidden">
+            <input type="number" id="deduct-input-exempt" oninput="handleDeductCalculation()" placeholder="제품/케어 요금 입력" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-rose-500 text-white font-inter">
+            <span class="absolute right-4 top-2.5 text-slate-500 text-xs font-bold">원</span>
+          </div>
+        </div>
+
+        <!-- 4. Calculated Receipt Details -->
+        <div class="bg-slate-950/60 p-3.5 rounded-xl border border-white/[0.04] space-y-1.5 text-[10px]">
+          <div class="flex justify-between text-slate-400">
+            <span>할인 적용 시술가:</span>
+            <span id="calc-target-amount" class="font-inter">0 원</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>멤버십 20% 할인액:</span>
+            <span id="calc-discounted-amount" class="text-rose-450 font-inter">-0 원</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>할인 제외 품목액:</span>
+            <span id="calc-exempt-amount" class="font-inter">0 원</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>수동 기장추가(오버라이드):</span>
+            <span id="calc-override-amount" class="font-inter">0 원</span>
+          </div>
+          <hr class="border-white/[0.04] my-1">
+          <div class="flex justify-between font-bold text-xs">
+            <span class="text-white">최종 공제예정액:</span>
+            <span id="calc-final-deduction" class="text-rose-400 font-inter">0 원</span>
+          </div>
+        </div>
+
+        <!-- Final Action -->
+        <div class="pt-3 border-t border-white/5 flex gap-3">
+          <button onclick="closeModal('deduct')" class="flex-1 py-2.5 bg-[#1c1c24] hover:bg-[#252530] active:scale-95 rounded-xl text-xs font-bold text-slate-400 transition-all">취소</button>
+          <button onclick="submitDeduction()" class="flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 active:scale-95 rounded-xl text-xs font-bold text-white transition-all">차감 완료</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──────────────── [MODAL: B2C EFTA 회피형 쿠폰 선물하기] ──────────────── -->
+    <div id="modal-b2c-gift" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-end justify-center hidden">
+      <div class="w-full bg-slate-900 text-white rounded-t-[2rem] border-t border-white/5 p-6 space-y-4 animate-slide-up max-w-md">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-bold text-white">🎁 친구에게 시술 전용 쿠폰 선물</h3>
+          <button onclick="closeB2cGiftModal()" class="text-slate-400 hover:text-white p-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <p class="text-[9px] text-slate-500 leading-normal">
+          ※ 법률(전자금융거래법) 준수를 위해 현금성 잔액 송금 대신, 내 잔액을 차감하여 동일 가치의 **'매장 시술 전용 쿠폰'**을 선물 링크로 전송합니다.
+        </p>
+
+        <div class="space-y-3">
+          <div class="space-y-1">
+            <label class="text-[9px] text-slate-400 font-bold block">선물할 쿠폰 금액권 선택</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="selectGiftPreset(30000)" class="bg-indigo-950/40 border border-indigo-500/20 text-indigo-300 py-2.5 rounded-xl text-xs font-bold font-inter">30,000 KRW</button>
+              <button onclick="selectGiftPreset(50000)" class="bg-[#1c1c24] hover:bg-[#252530] py-2.5 rounded-xl text-xs font-bold font-inter">50,000 KRW</button>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="text-[9px] text-slate-400 font-bold block">받는 사람 성함</label>
+            <input type="text" id="gift-receiver-name" placeholder="이름 입력" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs text-white">
+          </div>
+          <div class="space-y-1">
+            <label class="text-[9px] text-slate-400 font-bold block">받는 사람 연락처 뒷자리</label>
+            <input type="number" id="gift-receiver-phone" placeholder="4자리" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded-xl px-4 py-2.5 text-xs text-white font-inter">
+          </div>
+        </div>
+        <button onclick="submitGift()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-xs font-bold text-white rounded-xl transition-all">카카오톡 선물 링크 생성</button>
+      </div>
+    </div>
+
+    <!-- ──────────────── [MODAL: B2C 충전 요청] ──────────────── -->
+    <div id="modal-b2c-charge-req" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-end justify-center hidden">
+      <div class="w-full bg-slate-900 text-white rounded-t-[2rem] border-t border-white/5 p-6 space-y-4 animate-slide-up max-w-md">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-bold text-white">➕ 회원권 충전 요청 발송</h3>
+          <button onclick="closeB2cChargeRequestModal()" class="text-slate-400 hover:text-white p-1">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="space-y-3">
+          <label class="text-[9px] text-slate-400 font-bold block">가입을 원하시는 충전 패키지</label>
+          <div class="grid grid-cols-1 gap-2.5">
+            <button onclick="submitChargeRequest(650000, 'BLACK VIP')" class="bg-indigo-950/40 border border-indigo-500/20 text-indigo-300 p-3.5 rounded-xl text-left flex justify-between items-center">
+              <div>
+                <span class="text-[8px] block font-bold text-slate-400 font-inter">BLACK PLAN</span>
+                <span class="text-xs font-bold text-white font-inter">650,000 KRW (10% Bonus)</span>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+            <button onclick="submitChargeRequest(450000, 'PURPLE GOLD')" class="bg-[#1c1c24] hover:bg-[#252530] p-3.5 rounded-xl text-left flex justify-between items-center">
+              <div>
+                <span class="text-[8px] block font-bold text-slate-400 font-inter">PURPLE PLAN</span>
+                <span class="text-xs font-bold text-white font-inter">450,000 KRW</span>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL: Native POS System Simulator & Virtual Printer Panel -->
+  <div class="flex-1 max-w-xl w-full bg-[#0d0d12] border border-white/5 rounded-[3rem] shadow-[0_25px_60px_rgba(0,0,0,0.8)] p-6 flex flex-col justify-between h-[880px] self-center">
+    
+    <!-- POS Window Header -->
+    <div class="border-b border-white/[0.04] pb-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 bg-rose-500 rounded-full shadow-lg shadow-rose-500/50"></div>
+          <span class="text-xs font-bold text-slate-300 font-mono">HAIRZZANG Desktop POS v15.0</span>
+        </div>
+        <span class="text-[9px] bg-[#1a1a24] text-slate-400 border border-white/5 px-2 py-0.5 rounded font-mono">Printer Service Status: ACTIVE</span>
+      </div>
+      <p class="text-[11px] text-slate-500 mt-1">
+        국내 1위 POS 헤어짱의 윈도우 설치형 프로그램을 모킹한 시뮬레이터입니다.
+      </p>
+    </div>
+
+    <!-- POS Main Body Mockup -->
+    <div class="flex-1 py-4 flex flex-col gap-4 overflow-y-auto no-scrollbar">
+      
+      <!-- Checkout Panel Mockup -->
+      <div class="bg-black/40 border border-white/[0.03] rounded-2xl p-4 space-y-4">
+        <div class="flex justify-between items-center border-b border-white/[0.04] pb-2">
+          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-inter">Spooler Checkout</span>
+          <span class="text-[9px] text-indigo-400 font-bold flex items-center gap-1 font-inter">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping"></span>
+            VIBE V-PRINTER CONNECTED
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-[11px] font-mono">
+          <div class="space-y-1">
+            <span class="text-slate-500">결제 고객 번호</span>
+            <input type="text" id="pos-input-phone" value="010-9988-2038" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded px-3 py-2 text-white">
+          </div>
+          <div class="space-y-1">
+            <span class="text-slate-500">담당 디자이너</span>
+            <input type="text" id="pos-input-designer" value="지아 수석디자이너" class="w-full bg-[#0a0a0c] border border-white/[0.04] rounded px-3 py-2 text-white">
+          </div>
+        </div>
+
+        <div class="space-y-1 text-[11px] font-mono">
+          <span class="text-slate-500">시술명 / 청구 금액</span>
+          <div class="flex gap-2">
+            <input type="text" id="pos-input-desc" value="볼륨 셋팅 펌 + 모발 영양" class="flex-1 bg-[#0a0a0c] border border-white/[0.04] rounded px-3 py-2 text-white">
+            <input type="number" id="pos-input-price" value="150000" class="w-36 bg-[#0a0a0c] border border-white/[0.04] rounded px-3 py-2 text-white font-inter">
+          </div>
+        </div>
+
+        <!-- Print Trigger Button -->
+        <button onclick="triggerMockPrinter()" class="w-full py-3.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-rose-900/30 active:scale-98 transition-all flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="lucide lucide-printer"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+          <span>영수증 발행 (Vibe 가상 프린터 후킹 이벤트 발생)</span>
+        </button>
+      </div>
+
+      <!-- Live Virtual Printer Logger Console -->
+      <div class="bg-black/75 rounded-2xl p-4 border border-white/[0.03] font-mono text-[10px] flex-1 flex flex-col justify-between min-h-[220px]">
+        <div>
+          <div class="flex justify-between items-center text-slate-500 border-b border-white/[0.04] pb-2 mb-2">
+            <span>V-Printer Driver Spool logs</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          </div>
+          <div id="printer-console-logs" class="space-y-1.5 text-slate-400 overflow-y-auto max-h-[160px]">
+            <p class="text-slate-600">[17:01:02] V-Printer Daemon initialized.</p>
+            <p class="text-slate-600">[17:05:30] Spool Hook Listener bound on RAW Port 9100...</p>
+          </div>
+        </div>
+        <p class="text-slate-600 text-[9px] border-t border-white/[0.04] pt-2 leading-relaxed">
+          ※ POS의 영수증 출력 이벤트를 낚아채어, 텍스트 스크림에서 이름/번호/금액을 자동 추출한 뒤 Vibe 대기열로 동기화합니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- Explanatory Footer -->
+    <div class="border-t border-white/[0.04] pt-4 text-[11px] text-slate-400 space-y-2 leading-relaxed">
+      <h3 class="font-bold text-white">💡 이중 입력 마찰 해결 체험 가이드:</h3>
+      <ol class="list-decimal pl-4 space-y-1 text-slate-400">
+        <li>우측 POS 창의 **[영수증 발행]**을 클릭해 프린터 스풀링 로그를 발생시킵니다.</li>
+        <li>좌측 원장 어드민으로 전환하면 **'정산 대기열'**에 실시간 수신된 카드가 뜹니다.</li>
+        <li>**[즉시 정산]**을 탭하여 수동 오버라이드 및 제외액 계산기를 바로 테스트해 봅니다.</li>
+      </ol>
+    </div>
+
+  </div>
+
+  <!-- JavaScript logic to handle state, mock POS integration, and calculations -->
+  <script>
+    // ──────────────── CORE STATE ────────────────
+    const STATE = {
+      brandTheme: "local", // local | juno | chahong
+      user: {
+        name: "김서연",
+        tier: "BLACK",
+        discountRate: 0.20,
+        balance: 628000,
+        validThru: "2027.05.26"
+      },
+      transactions: [
+        { id: 1, type: "charge", amount: 650000, date: "2026.05.20", desc: "BLACK 정액권 가입 충전 (카드)", saved: 65000 },
+        { id: 2, type: "usage", amount: 80000, date: "2026.05.20", desc: "디자인 컷 & 클리닉 차감", saved: 20000, original: 100000 },
+        { id: 3, type: "usage", amount: 15000, date: "2026.05.02", desc: "앞머리 컷 & 샴푸 차감", saved: 3000, original: 18005 }
+      ],
+      paymentMethod: "card",
+      currentB2cTab: "home",
+      activeB2bView: "dashboard",
+      wizardStep: 1,
+      barcodeSecondsLeft: 59,
+      queueItem: {
+        active: true,
+        clientName: "김서연",
+        phone: "010-****-2038",
+        desc: "볼륨 세팅 펌",
+        amount: 150000,
+        designer: "지아 수석디자이너"
+      }
+    };
+
+    // Initialize UI
+    window.onload = function() {
+      renderB2cUI();
+      startBarcodeTimer();
+    };
+
+    function setBrandTheme(theme) {
+      STATE.brandTheme = theme;
+      renderB2cUI();
+    }
+
+    // ──────────────── ROLE & VIEW SWITCHER ────────────────
+    function switchRole(role) {
+      const viewB2c = document.getElementById('view-b2c');
+      const viewB2b = document.getElementById('view-b2b');
+      const btnB2c = document.getElementById('btn-role-b2c');
+      const btnB2b = document.getElementById('btn-role-b2b');
+
+      if (role === 'b2c') {
+        viewB2c.classList.remove('hidden');
+        viewB2b.classList.add('hidden');
+        btnB2c.className = "px-2.5 py-1 rounded-full font-bold transition-all bg-indigo-600 text-white shadow-md";
+        btnB2b.className = "px-2.5 py-1 rounded-full font-bold transition-all text-slate-500 hover:text-slate-300";
+        renderB2cUI();
+      } else {
+        viewB2c.classList.add('hidden');
+        viewB2b.classList.remove('hidden');
+        btnB2c.className = "px-2.5 py-1 rounded-full font-bold transition-all text-slate-500 hover:text-slate-300";
+        btnB2b.className = "px-2.5 py-1 rounded-full font-bold transition-all bg-indigo-600 text-white shadow-md";
+        switchB2bView('dashboard');
+      }
+    }
+
+    function switchB2bView(view) {
+      STATE.activeB2bView = view;
+      const dashboard = document.getElementById('b2b-screen-dashboard');
+      const onboarding = document.getElementById('b2b-screen-onboarding');
+
+      if (view === 'dashboard') {
+        dashboard.classList.remove('hidden');
+        onboarding.classList.add('hidden');
+        renderB2bDashboard();
+      } else if (view === 'onboarding') {
+        dashboard.classList.add('hidden');
+        onboarding.classList.remove('hidden');
+        resetWizard();
+      }
+    }
+
+    // ──────────────── B2C WALLET CODE ────────────────
+    function switchB2cTab(tab) {
+      if (tab === 'charge') {
+        openB2cChargeRequestModal();
+      } else {
+        switchB2cTab('home');
+      }
+    }
+
+    function startBarcodeTimer() {
+      setInterval(() => {
+        if (STATE.barcodeSecondsLeft <= 1) {
+          STATE.barcodeSecondsLeft = 60;
+          const tokens = ["HV-2026-0526", "HV-9988-1245", "HV-4455-8890", "HV-7788-3321"];
+          const selected = tokens[Math.floor(Math.random() * tokens.length)];
+          document.getElementById('b2c-barcode-text').innerText = selected;
+        } else {
+          STATE.barcodeSecondsLeft--;
+        }
+        document.getElementById('barcode-timer').innerText = `남은 시간: ${STATE.barcodeSecondsLeft}초`;
+      }, 1000);
+    }
+
+    function renderB2cUI() {
+      // Balance and visual class
+      document.getElementById('b2c-card-balance').innerText = STATE.user.balance.toLocaleString();
+      
+      const cardEl = document.getElementById('b2c-card');
+      const badgeEl = document.getElementById('b2c-card-tier-badge');
+      const shopNameEl = document.getElementById('b2c-header-shop-name');
+      const headerLogoEl = document.getElementById('b2c-header-logo');
+      const cardLogoContainer = document.getElementById('b2c-card-logo-container');
+      const shopSubEl = document.getElementById('b2c-card-shop-sub');
+
+      // Theme branching logic
+      if (STATE.brandTheme === 'juno') {
+        shopNameEl.innerText = "준오헤어 강남점";
+        headerLogoEl.className = "w-7 h-7 bg-zinc-950 rounded-full flex items-center justify-center text-amber-500 font-bold text-[10px] shadow border border-amber-500/20";
+        headerLogoEl.innerText = "J";
+        shopSubEl.innerText = "JUNO HAIR MEMBERSHIP";
+        cardLogoContainer.innerHTML = `<span class="font-bold text-xs tracking-widest font-inter text-amber-500">JUNO</span>`;
+        
+        if (STATE.user.balance < 50000) {
+          cardEl.className = "w-full aspect-[1.586/1] rounded-2xl p-6 text-white relative overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-950 via-rose-900 to-black border border-rose-500/20";
+          badgeEl.className = "bg-rose-500/20 text-rose-300 text-[9px] font-bold px-2 py-0.5 rounded-full border border-rose-400/30 uppercase tracking-widest";
+          badgeEl.innerText = "RED TIER";
+        } else {
+          cardEl.className = "w-full aspect-[1.586/1] rounded-2xl p-6 text-white relative overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-zinc-950 via-neutral-900 to-black border border-amber-500/20";
+          badgeEl.className = "bg-amber-400/20 text-amber-300 text-[9px] font-bold px-2 py-0.5 rounded-full border border-amber-400/30 uppercase tracking-widest";
+          badgeEl.innerText = "BLACK VIP";
+        }
+      } else if (STATE.brandTheme === 'chahong') {
+        shopNameEl.innerText = "차홍룸 청담점";
+        headerLogoEl.className = "w-7 h-7 bg-stone-200 rounded-full flex items-center justify-center text-stone-900 font-serif font-bold text-[10px] shadow border border-stone-300";
+        headerLogoEl.innerText = "C";
+        shopSubEl.innerText = "CHAHONG ROOM MEMBERSHIP";
+        cardLogoContainer.innerHTML = `<span class="font-serif font-bold text-[11px] tracking-wide text-stone-850">CHAHONG</span>`;
+        
+        if (STATE.user.balance < 50000) {
+          cardEl.className = "w-full aspect-[1.586/1] rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-100 to-stone-100 border border-rose-300 text-stone-900 shadow-rose-900/5";
+          badgeEl.className = "bg-rose-500/25 text-rose-700 text-[9px] font-bold px-2 py-0.5 rounded-full border border-rose-400/30 uppercase tracking-widest";
+          badgeEl.innerText = "RED TIER";
+        } else {
+          cardEl.className = "w-full aspect-[1.586/1] rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-stone-200 via-stone-100 to-stone-50 border border-stone-300 text-stone-900 shadow-stone-800/5";
+          badgeEl.className = "bg-stone-900/10 text-stone-800 text-[9px] font-bold px-2 py-0.5 rounded-full border border-stone-900/20 uppercase tracking-widest";
+          badgeEl.innerText = "BLACK VIP";
+        }
+      } else {
+        // Fallback Monogram for local shop without logo (HBM = Hair By Min)
+        shopNameEl.innerText = "헤어 바이 민";
+        headerLogoEl.className = "w-7 h-7 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-serif font-bold text-[10px] shadow";
+        headerLogoEl.innerText = "M";
+        shopSubEl.innerText = "INDEPENDENT MEMBERSHIP";
+        
+        // Render stylized fallback monogram logo generator
+        cardLogoContainer.innerHTML = `
+          <div class="flex items-center gap-1 bg-white/5 backdrop-blur px-2 py-1 rounded-lg border border-white/10 select-none">
+            <div class="w-4.5 h-4.5 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center text-[7px] font-bold text-white">HBM</div>
+            <span class="text-[8px] font-bold tracking-tight text-indigo-300 font-inter">HBM</span>
+          </div>
+        `;
+        
+        if (STATE.user.balance < 50000) {
+          cardEl.className = "w-full aspect-[1.586/1] rounded-2xl p-6 text-white relative overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-rose-950 via-rose-900 to-stone-950 border border-rose-500/20";
+          badgeEl.className = "bg-rose-500/20 text-rose-300 text-[9px] font-bold px-2 py-0.5 rounded-full border border-rose-400/30 uppercase tracking-widest";
+          badgeEl.innerText = "RED TIER";
+        } else {
+          cardEl.className = "w-full aspect-[1.586/1] rounded-2xl p-6 text-white relative overflow-hidden shadow-2xl transition-all duration-500 bg-gradient-to-br from-slate-900 via-indigo-950 to-neutral-900 border border-indigo-500/20";
+          badgeEl.className = "bg-indigo-500/20 text-indigo-300 text-[9px] font-bold px-2 py-0.5 rounded-full border border-indigo-400/30 uppercase tracking-widest";
+          badgeEl.innerText = "BLACK VIP";
+        }
+      }
+
+      const listEl = document.getElementById('b2c-history-list');
+      listEl.innerHTML = '';
+      
+      STATE.transactions.forEach(t => {
+        const item = document.createElement('div');
+        item.className = "flex justify-between items-center p-4 bg-[#121217] border border-white/[0.03] rounded-xl shadow";
+        
+        const isCharge = t.type === 'charge';
+        const colorClass = isCharge ? 'text-emerald-400 bg-emerald-950/40 border border-emerald-900/20' : 'text-rose-400 bg-rose-950/40 border border-rose-900/20';
+        const symbol = isCharge ? '+' : '-';
+        
+        const iconSvg = isCharge 
+          ? `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`
+          : `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>`;
+
+        item.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="p-2 rounded-full ${colorClass}">${iconSvg}</div>
+            <div>
+              <p class="text-xs font-bold text-slate-200">${t.desc}</p>
+              <p class="text-[9px] text-slate-500 font-inter mt-0.5">${t.date}</p>
+            </div>
+          </div>
+          <div class="text-right font-inter">
+            <p class="text-xs font-extrabold ${isCharge ? 'text-emerald-400' : 'text-slate-200'}">${symbol}${t.amount.toLocaleString()}원</p>
+            ${t.saved ? `<p class="text-[9px] text-indigo-400 font-semibold mt-0.5">Save ${t.saved.toLocaleString()}원</p>` : ''}
+          </div>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    // ──────────────── B2C EFTA-COMPLIANT GIFT FLOW ────────────────
+    function openB2cGiftModal() {
+      document.getElementById('modal-b2c-gift').classList.remove('hidden');
+      document.getElementById('gift-receiver-name').value = '';
+      document.getElementById('gift-receiver-phone').value = '';
+    }
+
+    function closeB2cGiftModal() {
+      document.getElementById('modal-b2c-gift').classList.add('hidden');
+    }
+
+    function selectGiftPreset(amount) {
+      alert(`${amount.toLocaleString()}원 쿠폰권이 선택되었습니다.`);
+      STATE._tempGiftAmount = amount;
+    }
+
+    function submitGift() {
+      const name = document.getElementById('gift-receiver-name').value.trim();
+      const phone = document.getElementById('gift-receiver-phone').value.trim();
+      const amount = STATE._tempGiftAmount || 30000;
+
+      if (!name || !phone) {
+        alert("받는 사람 정보(이름, 휴대폰번호)를 입력해 주세요.");
+        return;
+      }
+
+      if (STATE.user.balance < amount) {
+        alert("멤버십 잔액이 부족하여 쿠폰을 발행할 수 없습니다.");
+        return;
+      }
+
+      STATE.user.balance -= amount;
+      
+      const newTx = {
+        id: Date.now(),
+        type: "usage",
+        amount: amount,
+        date: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+        desc: `선물용 할인 쿠폰권 발행 (${name}님 선물)`,
+        saved: 0,
+        original: amount
+      };
+      STATE.transactions.unshift(newTx);
+      
+      alert(`[선물용 금액 할인 쿠폰 생성 완료]\n${name}님께 카카오톡 공유 카드로 선물 링크가 생성되었습니다.`);
+      closeB2cGiftModal();
+      renderB2cUI();
+    }
+
+    function openB2cChargeRequestModal() {
+      document.getElementById('modal-b2c-charge-req').classList.remove('hidden');
+    }
+    
+    function closeB2cChargeRequestModal() {
+      document.getElementById('modal-b2c-charge-req').classList.add('hidden');
+    }
+
+    function submitChargeRequest(amount, planName) {
+      alert(`${planName} 충전 요청이 수신되어 정산대기열에 전송되었습니다.`);
+      closeB2cChargeRequestModal();
+      
+      STATE.queueItem = {
+        active: true,
+        clientName: "김서연 (고객요청)",
+        phone: "010-****-2038",
+        desc: `${planName} 가입 충전`,
+        amount: amount,
+        designer: "원장 정산",
+        isChargeReq: true
+      };
+      
+      renderB2bDashboard();
+    }
+
+    // ──────────────── B2B Dashboard screen ────────────────
+    function renderB2bDashboard() {
+      let usageSum = 0;
+      let chargeSum = 0;
+      STATE.transactions.forEach(t => {
+        if (t.type === 'usage') usageSum += t.amount;
+        if (t.type === 'charge') chargeSum += t.amount;
+      });
+
+      document.getElementById('b2b-stat-deduct').innerText = usageSum.toLocaleString();
+      document.getElementById('b2b-stat-charge').innerText = chargeSum.toLocaleString();
+
+      const smsTotal = Math.round(STATE.transactions.length * 40);
+      const alimtalkTotal = Math.round(STATE.transactions.length * 15);
+      const savedAmount = Math.max(0, smsTotal - alimtalkTotal);
+      
+      document.getElementById('b2b-sms-saved').innerText = savedAmount.toLocaleString() + "원";
+      
+      const emptyText = document.getElementById('empty-queue-text');
+      const queueBadge = document.getElementById('queue-badge');
+      const mockItem = document.getElementById('mock-queue-item');
+
+      if (STATE.queueItem && STATE.queueItem.active) {
+        emptyText.classList.add('hidden');
+        mockItem.classList.remove('hidden');
+        queueBadge.innerText = "PENDING 1";
+        queueBadge.className = "bg-rose-500/10 text-rose-450 border border-rose-500/20 text-[8px] font-bold px-2 py-0.5 rounded-full font-inter";
+        
+        mockItem.querySelector('.font-bold.text-xs').innerText = STATE.queueItem.clientName;
+        mockItem.querySelector('p.text-slate-400').innerText = `${STATE.queueItem.phone} | ${STATE.queueItem.desc}`;
+        
+        const label = STATE.queueItem.isChargeReq ? '결제 및 충전액:' : '결제 예정액:';
+        mockItem.querySelector('p.text-rose-400').innerText = `${label} ${STATE.queueItem.amount.toLocaleString()}원`;
+      } else {
+        emptyText.classList.remove('hidden');
+        mockItem.classList.add('hidden');
+        queueBadge.innerText = "PENDING 0";
+        queueBadge.className = "bg-slate-800 text-slate-500 border border-slate-850 text-[8px] font-bold px-2 py-0.5 rounded-full font-inter";
+      }
+    }
+
+    function handleQueueDeduct() {
+      if (!STATE.queueItem || !STATE.queueItem.active) return;
+
+      if (STATE.queueItem.isChargeReq) {
+        openModal('charge');
+        document.getElementById('charge-input-amount').value = STATE.queueItem.amount;
+        handleChargeInput(STATE.queueItem.amount);
+      } else {
+        openModal('deduct');
+        document.getElementById('deduct-input-total').value = STATE.queueItem.amount;
+        document.getElementById('deduct-select-designer').value = STATE.queueItem.designer;
+        handleDeductCalculation();
+      }
+      
+      STATE.queueItem.active = false;
+      renderB2bDashboard();
+    }
+
+    // ──────────────── B2B ADMIN: CUSTOMER SEARCH ────────────────
+    function searchCustomer() {
+      const query = document.getElementById('admin-search-input').value.trim();
+      const placeholder = document.getElementById('admin-search-result-placeholder');
+      const profileCard = document.getElementById('admin-customer-profile');
+
+      if (query === '김서연' || query === '2038') {
+        placeholder.classList.add('hidden');
+        profileCard.classList.remove('hidden');
+        
+        document.getElementById('admin-profile-name').innerText = STATE.user.name;
+        document.getElementById('admin-profile-badge').innerText = STATE.user.tier;
+        document.getElementById('admin-profile-balance').innerText = STATE.user.balance.toLocaleString() + " 원";
+      } else {
+        placeholder.classList.remove('hidden');
+        placeholder.innerText = `'${query}'에 대한 결과가 없습니다. '김서연' 혹은 뒷자리 '2038'로 검색해 주세요.`;
+        profileCard.classList.add('hidden');
+      }
+    }
+
+    // ──────────────── MODALS CONTROL ────────────────
+    function openModal(type) {
+      const modal = document.getElementById(`modal-${type}`);
+      modal.classList.remove('hidden');
+
+      if (type === 'charge') {
+        document.getElementById('charge-modal-name').innerText = `${STATE.user.name} (${STATE.user.tier} 등급)`;
+        document.getElementById('charge-modal-balance').innerText = STATE.user.balance.toLocaleString() + " 원";
+        resetChargeModal();
+      } else if (type === 'deduct') {
+        document.getElementById('deduct-modal-name').innerText = `${STATE.user.name} (${STATE.user.tier} 등급 - ${STATE.user.discountRate * 100}% 할인)`;
+        document.getElementById('deduct-modal-balance').innerText = STATE.user.balance.toLocaleString() + " 원";
+        resetDeductModal();
+      }
+    }
+
+    function closeModal(type) {
+      document.getElementById(`modal-${type}`).classList.add('hidden');
+    }
+
+    // ──────────────── CHARGE MODAL LOGIC ────────────────
+    function resetChargeModal() {
+      document.getElementById('charge-input-amount').value = '';
+      document.getElementById('charge-hangul-text').innerText = '금액을 입력하세요';
+      setPaymentMethod('card');
+    }
+
+    function setChargePreset(amount) {
+      document.getElementById('charge-input-amount').value = amount;
+      handleChargeInput(amount);
+    }
+
+    function handleChargeInput(val) {
+      const num = parseInt(val);
+      const hangulEl = document.getElementById('charge-hangul-text');
+      
+      if (isNaN(num) || num <= 0) {
+        hangulEl.innerText = '금액을 입력하세요';
+        hangulEl.className = "text-[9px] text-slate-500 font-semibold italic";
+      } else {
+        const text = numToKorean(num);
+        hangulEl.innerText = text;
+        hangulEl.className = "text-[9px] text-emerald-450 font-semibold italic";
+      }
+    }
+
+    function setPaymentMethod(method) {
+      STATE.paymentMethod = method;
+      const methods = ['card', 'cash', 'transfer'];
+      methods.forEach(m => {
+        const btn = document.getElementById(`btn-pay-${m}`);
+        if (m === method) {
+          btn.className = "bg-indigo-600 py-1.5 rounded-lg text-[9px] font-bold text-white border border-indigo-500";
+        } else {
+          btn.className = "bg-[#1c1c24] hover:bg-[#252530] py-1.5 rounded-lg text-[9px] font-bold text-slate-500 border-0";
+        }
+      });
+    }
+
+    function submitCharge() {
+      const val = document.getElementById('charge-input-amount').value;
+      const amount = parseInt(val);
+
+      if (isNaN(amount) || amount <= 0) {
+        alert("올바른 충전 금액을 입력해 주세요.");
+        return;
+      }
+
+      STATE.user.balance += amount;
+      
+      const newTx = {
+        id: Date.now(),
+        type: "charge",
+        amount: amount,
+        date: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+        desc: `수동 회원권 충전 (${STATE.paymentMethod === 'card' ? '카드' : STATE.paymentMethod === 'cash' ? '현금' : '이체'})`,
+        saved: Math.floor(amount * 0.1)
+      };
+      
+      STATE.transactions.unshift(newTx);
+      
+      alert(`${amount.toLocaleString()}원 충전이 완료되었습니다.`);
+      closeModal('charge');
+      renderB2bDashboard();
+      searchCustomer();
+    }
+
+    // ──────────────── INTERACTIVE DEDUCT CALCULATOR LOGIC ────────────────
+    function resetDeductModal() {
+      document.getElementById('deduct-input-total').value = '';
+      document.getElementById('deduct-input-override').value = '';
+      document.getElementById('deduct-input-exempt').value = '';
+      document.getElementById('deduct-checkbox-exempt').checked = false;
+      document.getElementById('deduct-exempt-container').classList.add('hidden');
+      handleDeductCalculation();
+    }
+
+    function toggleExemptField(checked) {
+      const container = document.getElementById('deduct-exempt-container');
+      if (checked) {
+        container.classList.remove('hidden');
+      } else {
+        container.classList.add('hidden');
+        document.getElementById('deduct-input-exempt').value = '';
+      }
+      handleDeductCalculation();
+    }
+
+    function handleDeductCalculation() {
+      const totalVal = document.getElementById('deduct-input-total').value;
+      const exemptVal = document.getElementById('deduct-input-exempt').value;
+      const overrideVal = document.getElementById('deduct-input-override').value;
+      
+      const total = parseInt(totalVal) || 0;
+      const exempt = parseInt(exemptVal) || 0;
+      const override = parseInt(overrideVal) || 0;
+      
+      const hangulEl = document.getElementById('deduct-total-hangul');
+      if (total > 0) {
+        hangulEl.innerText = `🔍 한글 환산 표기: ${numToKorean(total)}`;
+        hangulEl.className = "text-[9px] text-rose-400 font-semibold italic pl-1";
+      } else {
+        hangulEl.innerText = '금액을 입력해 주세요.';
+        hangulEl.className = "text-[9px] text-slate-500 pl-1";
+      }
+
+      const discountTarget = Math.max(0, total - exempt);
+      const discountAmount = Math.round(discountTarget * STATE.user.discountRate);
+      const finalDeduction = Math.max(0, (total - discountAmount) + override);
+
+      document.getElementById('calc-target-amount').innerText = discountTarget.toLocaleString() + " 원";
+      document.getElementById('calc-discounted-amount').innerText = `-${discountAmount.toLocaleString()} 원`;
+      document.getElementById('calc-exempt-amount').innerText = exempt.toLocaleString() + " 원";
+      document.getElementById('calc-override-amount').innerText = override.toLocaleString() + " 원";
+      document.getElementById('calc-final-deduction').innerText = finalDeduction.toLocaleString() + " 원";
+    }
+
+    function submitDeduction() {
+      const totalVal = document.getElementById('deduct-input-total').value;
+      const total = parseInt(totalVal) || 0;
+      
+      if (total <= 0) {
+        alert("총 시술 금액을 바르게 입력해 주세요.");
+        return;
+      }
+
+      const finalDeductionText = document.getElementById('calc-final-deduction').innerText;
+      const finalDeduction = parseInt(finalDeductionText.replace(/[^0-9]/g, ''));
+      
+      if (finalDeduction > STATE.user.balance) {
+        alert("고객의 충전 잔액이 부족합니다.");
+        return;
+      }
+
+      const designer = document.getElementById('deduct-select-designer').value;
+      STATE.user.balance -= finalDeduction;
+      
+      const newTx = {
+        id: Date.now(),
+        type: "usage",
+        amount: finalDeduction,
+        date: new Date().toISOString().slice(0, 10).replace(/-/g, '.'),
+        desc: `시술 잔액 차감 [담당: ${designer}]`,
+        saved: total - finalDeduction,
+        original: total
+      };
+      
+      STATE.transactions.unshift(newTx);
+      
+      alert(`${finalDeduction.toLocaleString()}원이 차감 완료되었습니다.`);
+      closeModal('deduct');
+      renderB2bDashboard();
+      searchCustomer();
+    }
+
+    // ──────────────── B2B ONBOARDING WIZARD LOGIC ────────────────
+    function resetWizard() {
+      STATE.wizardStep = 1;
+      document.getElementById('input-biz-no').value = '';
+      document.getElementById('input-owner-name').value = '';
+      goToWizardStep(1);
+    }
+
+    function goToWizardStep(step) {
+      STATE.wizardStep = step;
+      const step1 = document.getElementById('wizard-step-1');
+      const step2 = document.getElementById('wizard-step-2');
+      const step3 = document.getElementById('wizard-step-3');
+      const tab1 = document.getElementById('step-tab-1');
+      const tab2 = document.getElementById('step-tab-2');
+      const tab3 = document.getElementById('step-tab-3');
+
+      step1.classList.add('hidden');
+      step2.classList.add('hidden');
+      step3.classList.add('hidden');
+      tab1.className = "text-slate-500";
+      tab2.className = "text-slate-500";
+      tab3.className = "text-slate-500";
+
+      if (step === 1) {
+        step1.classList.remove('hidden');
+        tab1.className = "text-indigo-400 font-bold";
+      } else if (step === 2) {
+        step2.classList.remove('hidden');
+        tab2.className = "text-indigo-400 font-bold";
+      } else if (step === 3) {
+        step3.classList.remove('hidden');
+        tab3.className = "text-indigo-400 font-bold";
+      }
+    }
+
+    function runBizVerification() {
+      const bizNo = document.getElementById('input-biz-no').value;
+      const name = document.getElementById('input-owner-name').value.trim();
+
+      if (bizNo.length !== 10) {
+        alert("사업자등록번호 10자리를 정확히 입력해 주세요.");
+        return;
+      }
+      if (!name) {
+        alert("대표자 성명을 입력해 주세요.");
+        return;
+      }
+
+      const btn = document.getElementById('btn-wizard-verify');
+      btn.disabled = true;
+      btn.innerHTML = `
+        <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        <span>국세청 API 조회 중...</span>
+      `;
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = `<span>국세청 API 진위 확인 완료 (일반과세자)</span>`;
+        btn.className = "w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl";
+        
+        setTimeout(() => {
+          goToWizardStep(2);
+        }, 1000);
+      }, 1500);
+    }
+
+    function finishOnboarding() {
+      alert("매장 가입이 완료되었습니다.");
+      switchB2bView('dashboard');
+    }
+
+    // ──────────────── MOCK POS PRINTER EVENT ────────────────
+    function triggerMockPrinter() {
+      const phone = document.getElementById('pos-input-phone').value;
+      const designer = document.getElementById('pos-input-designer').value;
+      const desc = document.getElementById('pos-input-desc').value;
+      const price = parseInt(document.getElementById('pos-input-price').value) || 0;
+
+      if (!phone || price <= 0) {
+        alert("POS 결제 정보를 입력해 주세요.");
+        return;
+      }
+
+      const logConsole = document.getElementById('printer-console-logs');
+      const now = new Date().toLocaleTimeString();
+      
+      const log1 = document.createElement('p');
+      log1.className = "text-emerald-400";
+      log1.innerText = `[${now}] Hooked Spool Data: phone=${phone}, price=${price}원`;
+      
+      const log2 = document.createElement('p');
+      log2.className = "text-indigo-400";
+      log2.innerText = `[${now}] Syncing spool stream with Vibe API...`;
+      
+      logConsole.appendChild(log1);
+      logConsole.appendChild(log2);
+      logConsole.scrollTop = logConsole.scrollHeight;
+
+      STATE.queueItem = {
+        active: true,
+        clientName: "김서연",
+        phone: "010-****-" + phone.slice(-4),
+        desc: desc,
+        amount: price,
+        designer: designer
+      };
+
+      alert(`[Vibe 가상 프린터] 영수증 스풀 수신 완료!\n정산 대기열에 자동 등록되었습니다.`);
+      renderB2bDashboard();
+    }
+
+    function numToKorean(num) {
+      if (isNaN(num) || num === 0) return '';
+      const units = ['', '십', '백', '천'];
+      const bigUnits = ['', '만', '억', '조'];
+      const numChars = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+      
+      let numStr = num.toString();
+      let result = '';
+      let part = [];
+      
+      for (let i = numStr.length; i > 0; i -= 4) {
+        part.push(numStr.substring(Math.max(0, i - 4), i));
+      }
+      
+      for (let i = 0; i < part.length; i++) {
+        let chunk = part[i];
+        let chunkResult = '';
+        for (let j = 0; j < chunk.length; j++) {
+          let digit = parseInt(chunk[chunk.length - 1 - j]);
+          if (digit !== 0) {
+            let char = numChars[digit];
+            let unit = units[j];
+            if (char === '일' && j > 0) char = '';
+            chunkResult = char + unit + chunkResult;
+          }
+        }
+        if (chunkResult !== '') {
+          result = chunkResult + bigUnits[i] + result;
+        }
+      }
+      return result + ' 원';
+    }
+  </script>
+
+</body>
+</html>

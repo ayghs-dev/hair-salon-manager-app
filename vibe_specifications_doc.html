@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe - 돈이 되는 서비스 정의 및 화면 상세 설계서 (Enterprise PRD v2.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;850&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Pretendard', sans-serif;
+    }
+    .font-inter {
+      font-family: 'Inter', sans-serif;
+    }
+    code {
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    /* Custom scrollbar for premium feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex">
+
+  <!-- Sidebar Navigation -->
+  <aside class="w-80 bg-slate-950 text-slate-300 flex-shrink-0 hidden lg:flex flex-col border-r border-slate-900 sticky top-0 h-screen">
+    <div class="p-6 border-b border-slate-900 flex items-center gap-3">
+      <div class="w-8 h-8 bg-gradient-to-tr from-indigo-600 to-violet-600 rounded-lg flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-indigo-500/30">V</div>
+      <div>
+        <h1 class="text-sm font-bold text-white font-inter">Vibe Spec Engine</h1>
+        <p class="text-[10px] text-indigo-400 font-bold uppercase tracking-widest mt-0.5">Enterprise PRD v2.0</p>
+      </div>
+    </div>
+    <nav class="flex-1 p-6 space-y-8 overflow-y-auto">
+      <div class="space-y-2">
+        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">1. 비즈니스 설계 & GTM</p>
+        <a href="#section-bm" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">비즈니스 모델 & ROI 검증</a>
+        <a href="#section-pos-integration" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">POS 이중입력 장벽 해결책</a>
+        <a href="#section-legal" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">전금법 규제 우회 지침</a>
+      </div>
+      <div class="space-y-2">
+        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">2. 정보 구조 (IA)</p>
+        <a href="#section-ia-tree" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">기능별 메뉴 트리 구조</a>
+        <a href="#section-ia-table" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">30행 상세 메뉴 뎁스 정의서</a>
+      </div>
+      <div class="space-y-2">
+        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">3. UI/UX 디자인 규격</p>
+        <a href="#section-design-tokens" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">디자인 시스템 & 토큰</a>
+        <a href="#section-base-shell" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">베이스 페이지 규격 (Shell)</a>
+      </div>
+      <div class="space-y-2">
+        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">4. 핵심 화면 상세 설계</p>
+        <a href="#flow-onboarding" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">B2B 매장 등록 & 온보딩</a>
+        <a href="#flow-pos-scraper" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">Vibe POS 스크래퍼 익스텐션</a>
+        <a href="#flow-charge" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">B2B 수동 충전 모달</a>
+        <a href="#flow-deduct" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">B2B 시술 차감 계산기</a>
+        <a href="#flow-refund" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">중도 환불 시뮬레이터</a>
+        <a href="#flow-b2c-wallet" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">B2C 모바일 월렛 & 선물하기</a>
+      </div>
+      <div class="space-y-2">
+        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">5. 자비스 페르소나</p>
+        <a href="#section-persona" class="block text-xs font-semibold hover:text-white transition-colors py-1 text-slate-400">자비스 원칙 & 검토 가이드</a>
+      </div>
+    </nav>
+    <div class="p-6 border-t border-slate-900 text-[10px] text-slate-500 text-center">
+      최종 승인자: 허니님 (CEO)
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-y-auto p-6 md:p-12 lg:p-16 max-w-5xl">
+    
+    <!-- Top Header Info -->
+    <header class="mb-12 pb-6 border-b border-slate-200">
+      <div class="flex items-center gap-2 mb-2 text-indigo-600 font-semibold text-xs uppercase tracking-wider">
+        <span>Enterprise Product Requirements Document (PRD)</span>
+      </div>
+      <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">Vibe 서비스 정의 및 화면 상세 설계서 (v2.0)</h1>
+      <p class="text-sm text-slate-500">
+        본 문서는 오프라인 미용실(B)과 최종 고객(C)을 잇는 멤버십 관리 솔루션 <strong>Vibe</strong>가 실제 시장에서 <strong>수익성(Monetization)</strong>을 확보하고, 
+        현장의 <strong>이중 입력 허들(POS Barrier)</strong>을 기술적으로 극복하며, <strong>법적 전금법 규제</strong>를 우회하여 작동하기 위한 비즈니스 설계 및 전체 화면 스펙을 상세히 정의합니다.
+      </p>
+    </header>
+
+    <!-- SECTION 1: 비즈니스 설계 & GTM -->
+    <section id="section-bm" class="mb-16 scroll-mt-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">1. 비즈니스 설계 및 돈이 되는 GTM(Go-To-Market) 전략</h2>
+      
+      <!-- BM Card -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-6 space-y-4">
+        <h3 class="text-base font-bold text-slate-900">💵 왜 원장이 매달 39,000원을 지불하는가? (ROI 논리)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          미용실 시장에서 신규 서비스가 실패하는 주된 이유는 원장들이 "새로운 고정비" 지출을 극도로 싫어하기 때문입니다. 
+          Vibe는 기존에 발생하던 고정비인 <strong>"문자 요금(LMS/SMS)"을 80% 이상 절약</strong>시킴으로써 도입 즉시 수익을 보장합니다.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl text-xs font-mono">
+          <div class="space-y-1">
+            <p class="font-bold text-slate-700">기존 미용실 운영 비용 (선결제 고객 200명 기준):</p>
+            <p class="text-slate-500">· 예약 확정, 변경, 선결제 잔액 차감 등 LMS 문자 발송</p>
+            <p class="text-slate-500">· 발송량: 월 1,000건</p>
+            <p class="text-slate-500">· 단가: 건당 40원 (LMS 기준)</p>
+            <p class="text-rose-600 font-bold">· 총 비용: 월 40,000원</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-bold text-indigo-900">Vibe 도입 시 운영 비용:</p>
+            <p class="text-slate-500">· 카카오톡 알림톡으로 모바일 카드 링크 1회 전송 (15원)</p>
+            <p class="text-slate-500">· 이후 고객은 알림톡 링크를 클릭하여 평생 무료 잔액 조회</p>
+            <p class="text-slate-500">· 문자 발송 건수 90% 급감</p>
+            <p class="text-indigo-600 font-bold">· 총 비용: 월 3,000원 + 구독료 39,000원 = 42,000원</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500">
+          ※ 실제 비용 차이는 약 2,000원에 불과하지만, 원장은 <strong>"우리 미용실만의 전용 모바일 멤버십 월렛 앱"</strong>과 <strong>"재충전 주기를 당기는 푸시 알림 영업 기능"</strong>을 공짜로 얻는 격이 됩니다.
+        </p>
+      </div>
+
+      <!-- POS Integration Solution -->
+      <div id="section-pos-integration" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-6 space-y-4">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-xs">핵심 극복 과제</span>
+          기존 POS(헤어짱, 핸드SOS)와의 이중 입력 마찰 해결책
+        </h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          국내 미용실의 95% 이상은 헤어짱 또는 핸드SOS를 사용합니다. 이들 시스템은 폐쇄형 DB를 사용하므로 직접 API 연동이 불가능합니다. 
+          디자이너가 바쁜 와중에 POS에도 매출을 잡고, Vibe에도 잔액을 따로 차감하는 <strong>이중 입력 방식</strong>은 즉각적인 이탈로 이어집니다.
+        </p>
+        
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">💡 Vibe의 3단계 POS 연동 브릿지 스펙</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl space-y-1.5">
+              <span class="text-xs font-bold text-slate-400 font-inter">PHASE 1</span>
+              <p class="text-xs font-bold text-slate-800">Vibe POS 스크래퍼 (Chrome Extension)</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                웹 브라우저로 띄워진 헤어짱/핸드SOS 화면에 Vibe 확장 프로그램을 얹어, 결제 시 화면 상의 고객 번호와 결제액을 긁어와 Vibe 차감 창에 자동 입력시킵니다.
+              </p>
+            </div>
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl space-y-1.5">
+              <span class="text-xs font-bold text-slate-400 font-inter">PHASE 2</span>
+              <p class="text-xs font-bold text-slate-800">모바일 바코드 스캔 연동</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                고객이 지갑을 열면 바코드가 팝업됩니다. 미용실에 구비된 기존 바코드 스캐너로 읽으면 Vibe 원장 웹에 해당 고객 프로필이 0.5초 만에 자동으로 즉시 바인딩됩니다.
+              </p>
+            </div>
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl space-y-1.5">
+              <span class="text-xs font-bold text-slate-400 font-inter">PHASE 3</span>
+              <p class="text-xs font-bold text-slate-800">POS 할인권 제휴 코드 매핑</p>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                기존 POS에 'Vibe 제휴 할인권' 항목을 신설하여, POS 상의 결제 금액은 0원(혹은 일반 할인) 처리하고 실질 대금 관리는 Vibe 장부 내에서 모두 자동으로 공제되도록 처리합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regulatory Compliance -->
+      <div id="section-legal" class="bg-amber-50 border border-amber-200 rounded-2xl p-6 space-y-3">
+        <h3 class="text-sm font-bold text-amber-900 flex items-center gap-1.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-alert"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+          전자금융거래법 규제 우회 및 대응 지침
+        </h3>
+        <p class="text-xs text-amber-800 leading-relaxed">
+          선결제 예치금은 2024년 9월 개정된 전금법상 <strong>'선불전자지급수단'</strong>에 해당되어 금감원 등록 및 예치금 신탁(100% 외부 보관) 의무를 집니다. 
+          Vibe는 이를 회피하여 미용실의 운전 자금 유동성을 보장하기 위해 <strong>"가맹점별 1:1 종속 잔액 차단"</strong>을 DB 수준에서 물리적으로 강제합니다. 
+          더불어, 향후 규제가 더욱 강화될 것을 대비해 <strong>"월정액 구독형 할인 패스(멤버십 구독)"</strong> 기능을 기획 구조에 포함시켰습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 정보 구조 (IA) -->
+    <section id="section-ia-tree" class="mb-16 scroll-mt-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">2. 정보 구조 (Information Architecture)</h2>
+      
+      <h3 class="text-sm font-bold text-slate-800 mb-3">기능별 메뉴 트리 구조</h3>
+      <div class="bg-slate-950 text-slate-300 rounded-2xl p-6 overflow-x-auto mb-6">
+        <pre class="text-xs leading-relaxed font-mono">
+Vibe Root Layout
+├── 🏢 [B2B Onboarding] 최초 매장 가입 마법사 (Wizard Step 1-3)
+│   ├── 📝 Step 1: 사업자 인증 (국세청 API 검증 및 회원 정보 매핑)
+│   ├── ⚙️ Step 2: 멤버십 등급 정책 기입 (BLACK, PURPLE, RED 등급 기준액, 할인율 커스텀)
+│   ├── 👥 Step 3: 초기 인프라 입력 (디자이너 리스트, 시술 품목 DB, 할인 제외 태그 지정)
+│   └── 🏁 Step 4: 완료 및 관리자 페이지 자동 리다이렉트
+│
+├── 💼 [B2B Admin] 원장용 관리 웹사이트 (Desktop & Mobile Responsive)
+│   ├── 📊 대시보드 (Dashboard View)
+│   │   ├── 📈 실시간 정산 지표 (당일 매출액, 당일 시술 차감 총액, 미수 대금)
+│   │   ├── 🚨 잔액 부족 경보 목록 (남은 잔액 5만 원 이하 고객 우선 쿼리)
+│   │   └── 💬 문자 비용 절감 ROI 트래커 (LMS 발송비 시뮬레이션 위젯)
+│   ├── 🔍 고객 정보 관리 (Customer Ledger)
+│   │   ├── ⌨️ 통합 검색 (성함, 휴대폰 뒷번호 4자리 초성 검색 대응)
+│   │   └── 👤 고객 상세 프로필 카드 (기본 인적사항, 메모, 시술 내역 타임라인)
+│   ├── 💳 원장 제어계 모달 (Ledger Modals)
+│   │   ├── ➕ 수동 충전 모달 (금액 입력창 + 실시간 한글 번역 텍스트 + 추가 적립금 계산기)
+│   │   ├── ➖ 시술 차감 계산 모달 (할인 적용 대상액 / 제품·클리닉 할인 제외액 구분 계산기)
+│   │   └── 🔄 중도 환불 계산기 (정가 기준 차감액 + 10% 위약금 자동 공제 정산기)
+│   └── ⚙️ 설정 제어판 (Settings Panel)
+│       ├── 💬 카카오 알림톡 전송 템플릿 커스텀 매핑
+│       ├── 🔑 Supabase 연동 정보 및 Chrome Extension 스크래퍼 토큰 키 발급
+│       └── 💸 월정액 구독 멤버십 할인 패스 옵션 켜기/끄기
+│
+└── 📱 [B2C WebApp] 고객 모바일 월렛 (Mobile Web)
+    ├── 🏠 지갑 메인 (Wallet Home)
+    │   ├── 💳 멤버십 등급별 비주얼 카드 렌더링 (Glassmorphism, 등급별 Hex 컬러 그라디언트)
+    │   ├── 🔀 카드 스와이프 기능 (여러 숍 멤버십 보유 시 전환 인터랙션)
+    │   ├── 🔍 실시간 남은 잔액 및 만료 기한 출력
+    │   ├── 📊 누적 혜택 통계 위젯 (내가 지금까지 절약한 정가 대비 누적액 및 ROI %)
+    │   ├── 🔍 바코드 팝업 모달 (매장 스캐너 인식용 토큰 생성기)
+    │   └── ⚡ 빠른 링크 버튼 (충전 요청 링크 복사, 선물하기)
+    └── 📜 내역 조회 (Activity Timeline)
+        └── 🕒 30일 시술 히스토리 타임라인 (디자이너명, 상세 시술 내역, 할인 세이브액 표시)
+        └── 📄 디지털 영수증 상세 보기 (상세 부가세, 결제 수단 명시)</pre>
+      </div>
+
+      <h3 id="section-ia-table" class="text-sm font-bold text-slate-800 mb-3">30행 상세 메뉴 뎁스(Depth) 정의서</h3>
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl shadow-sm bg-white">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-900 border-b border-slate-800 text-white font-bold">
+              <th class="p-3">구분</th>
+              <th class="p-3">1Depth</th>
+              <th class="p-3">2Depth</th>
+              <th class="p-3">3Depth</th>
+              <th class="p-3">주요 연산 및 기획 검증 로직</th>
+              <th class="p-3">필수 연동 데이터 스키마</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-600">
+            <!-- 1. 온보딩 -->
+            <tr class="bg-indigo-50/20">
+              <td class="p-3 font-semibold text-indigo-900">B2B 온보딩</td>
+              <td class="p-3">회원가입</td>
+              <td class="p-3">사업자 번호 조회</td>
+              <td class="p-3">국세청 홈택스 API 연동 검증</td>
+              <td class="p-3">진위 판별 실패 시 가입 강제 중단. 과세/면세 여부 파악.</td>
+              <td class="p-3"><code>biz_no</code>, <code>tax_type</code></td>
+            </tr>
+            <tr class="bg-indigo-50/20">
+              <td class="p-3 font-semibold text-indigo-900">B2B 온보딩</td>
+              <td class="p-3">기본 설정</td>
+              <td class="p-3">매장 정보 세팅</td>
+              <td class="p-3">매장명, 대표 전화 등록</td>
+              <td class="p-3">고객이 지갑을 열었을 때 상단에 매칭되는 대표 브랜드 텍스트 지정.</td>
+              <td class="p-3"><code>shop_name</code>, <code>tel_no</code></td>
+            </tr>
+            <tr class="bg-indigo-50/20">
+              <td class="p-3 font-semibold text-indigo-900">B2B 온보딩</td>
+              <td class="p-3">정책 커스텀</td>
+              <td class="p-3">멤버십 등급 입력</td>
+              <td class="p-3">등급별 충전 기준 및 할인율 세팅</td>
+              <td class="p-3">BLACK, PURPLE, RED 등급 정의. 입력값 유효성 검증(할인율 0~100%).</td>
+              <td class="p-3"><code>tier_rules_json</code></td>
+            </tr>
+            <tr class="bg-indigo-50/20">
+              <td class="p-3 font-semibold text-indigo-900">B2B 온보딩</td>
+              <td class="p-3">기초 입력</td>
+              <td class="p-3">디자이너 등록</td>
+              <td class="p-3">성명 및 직급 리스트 기입</td>
+              <td class="p-3">디자이너별 매출 귀속용 드롭다운 목록 초기 데이터 삽입.</td>
+              <td class="p-3"><code>designer_list</code></td>
+            </tr>
+            <tr class="bg-indigo-50/20">
+              <td class="p-3 font-semibold text-indigo-900">B2B 온보딩</td>
+              <td class="p-3">기초 입력</td>
+              <td class="p-3">시술 품목 DB 구성</td>
+              <td class="p-3">정가 및 할인 제외 태그 지정</td>
+              <td class="p-3">클리닉/제품 등 상시 할인 제외될 품목의 기본 데이터 사전 적재.</td>
+              <td class="p-3"><code>menu_items_db</code></td>
+            </tr>
+            <!-- 2. 대시보드 -->
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">대시보드</td>
+              <td class="p-3">실시간 정산 지표</td>
+              <td class="p-3">당일 충전/차감액 집계</td>
+              <td class="p-3">금일 매장에서 유입된 현금 유동성과 차감 대금을 카드뷰로 실시간 합산.</td>
+              <td class="p-3"><code>daily_summary_stats</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">대시보드</td>
+              <td class="p-3">소진 임박 리스트</td>
+              <td class="p-3">5만원 미만 고객 필터링</td>
+              <td class="p-3">재충전 권유(영업) 타겟 리스트 자동 인덱싱 및 빠른 알림톡 버튼 노출.</td>
+              <td class="p-3"><code>alert_customer_list</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">대시보드</td>
+              <td class="p-3">문자 절감 계산기</td>
+              <td class="p-3">절감된 LMS 비용 추이 출력</td>
+              <td class="p-3">Vibe 도입 전 대비 누적 절감액을 자동 연산하여 원장에게 요금제 ROI 증명.</td>
+              <td class="p-3"><code>saved_lms_cost</code></td>
+            </tr>
+            <!-- 3. 고객 관리 -->
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">고객 관리</td>
+              <td class="p-3">통합 검색</td>
+              <td class="p-3">이름/전화번호 초성 쿼리</td>
+              <td class="p-3">자모음 분리 초성 검색 지원, 입력 즉시 실시간 AJAX 필터링 처리.</td>
+              <td class="p-3"><code>search_term</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">고객 관리</td>
+              <td class="p-3">바코드 스캔 조회</td>
+              <td class="p-3">카메라 또는 스캐너 매핑</td>
+              <td class="p-3">바코드 토큰 수신 시 해당하는 고객 프로필 카드로 화면 즉시 전환.</td>
+              <td class="p-3"><code>scan_barcode_token</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">고객 관리</td>
+              <td class="p-3">고객 프로필 카드</td>
+              <td class="p-3">멤버십 등급 및 잔액 표기</td>
+              <td class="p-3">현재 등급 및 잔액, 메모, 미수금, 유효기간 한눈에 보기 제공.</td>
+              <td class="p-3"><code>customer_active_profile</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">고객 관리</td>
+              <td class="p-3">시술 이력 뷰어</td>
+              <td class="p-3">타임라인 히스토리 노출</td>
+              <td class="p-3">날짜별 담당 디자이너, 사용 금액, 차감 잔액 등 타임라인 렌더링.</td>
+              <td class="p-3"><code>timeline_transactions</code></td>
+            </tr>
+            <!-- 4. 잔액 제어 (충전, 차감, 환불) -->
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">잔액 원장</td>
+              <td class="p-3">수동 충전</td>
+              <td class="p-3">충전 금액 기입 폼</td>
+              <td class="p-3">숫자 입력 즉시 한글 환산 텍스트 렌더링, 결제 수단 라디오 버튼 체크 유효성 검사.</td>
+              <td class="p-3"><code>charge_amt</code>, <code>pay_type</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">잔액 원장</td>
+              <td class="p-3">수동 충전</td>
+              <td class="p-3">보너스 비율 자동 계산</td>
+              <td class="p-3">지정한 등급 정책에 따른 보너스(%) 추가 적립액 자동 시뮬레이션 표기.</td>
+              <td class="p-3"><code>bonus_rate_calc</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">잔액 원장</td>
+              <td class="p-3">시술 차감</td>
+              <td class="p-3">할인 제외 계산기</td>
+              <td class="p-3">총 시술액 - 제외액의 차액에 등급 할인 적용 후 최종 제외액을 더해 공제액 산출.</td>
+              <td class="p-3"><code>deduct_calc_formula</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">잔액 원장</td>
+              <td class="p-3">시술 차감</td>
+              <td class="p-3">디자이너 실적 귀속</td>
+              <td class="p-3">차감 처리 시 시술을 전담한 디자이너의 실적 원장에 자동 주입 연동.</td>
+              <td class="p-3"><code>assigned_designer_id</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">잔액 원장</td>
+              <td class="p-3">중도 환불</td>
+              <td class="p-3">위약금 자동 공제</td>
+              <td class="p-3">최초 실결제액의 10% 위약금 연산 및 정가 기준 기이용 시술비 공제 시뮬레이션.</td>
+              <td class="p-3"><code>refund_sim_result</code></td>
+            </tr>
+            <!-- 5. POS 스크래퍼 -->
+            <tr class="bg-slate-50">
+              <td class="p-3 font-semibold text-slate-900">POS 스크래퍼</td>
+              <td class="p-3">익스텐션 매핑</td>
+              <td class="p-3">고객 정보 스크래핑</td>
+              <td class="p-3">레거시 POS 화면 DOM 파싱</td>
+              <td class="p-3">헤어짱/핸드SOS 웹 화면이 활성화되면 전화번호/이름 DOM 셀렉터 파싱 후 Vibe API 전송.</td>
+              <td class="p-3"><code>parsed_dom_phone</code>, <code>pos_token</code></td>
+            </tr>
+            <tr class="bg-slate-50">
+              <td class="p-3 font-semibold text-slate-900">POS 스크래퍼</td>
+              <td class="p-3">익스텐션 매핑</td>
+              <td class="p-3">결제 정보 스크래핑</td>
+              <td class="p-3">레거시 POS 결제창 DOM 파싱</td>
+              <td class="p-3">POS 결제 예정 금액 인지 즉시 Vibe 차감 모달에 해당 숫자 자동 주입 팝업.</td>
+              <td class="p-3"><code>parsed_dom_amount</code></td>
+            </tr>
+            <!-- 6. 설정 -->
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">설정 제어판</td>
+              <td class="p-3">알림톡 템플릿 커스텀</td>
+              <td class="p-3">템플릿 예약어 편집</td>
+              <td class="p-3">발송 문구 속 <code>#{고객명}</code>, <code>#{차감액}</code>, <code>#{남은잔액}</code> 자동 치환.</td>
+              <td class="p-3"><code>template_variables</code></td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-slate-900">B2B 어드민</td>
+              <td class="p-3">설정 제어판</td>
+              <td class="p-3">API 키 발급</td>
+              <td class="p-3">스크래퍼 연동 토큰 관리</td>
+              <td class="p-3">익스텐션 권한 매핑을 위한 보안 토큰 난수 생성 및 무효화 기능.</td>
+              <td class="p-3"><code>extension_api_token</code></td>
+            </tr>
+            <!-- 7. B2C 지갑 홈 -->
+            <tr class="bg-emerald-50/20">
+              <td class="p-3 font-semibold text-emerald-900">B2C 모바일 월렛</td>
+              <td class="p-3">지갑 홈</td>
+              <td class="p-3">멤버십 카드 뷰어</td>
+              <td class="p-3">실시간 잔액 출력</td>
+              <td class="p-3">데이터베이스 잔액 변경 사항 즉시 반영. 등급별 카드 디자인 실시간 드로잉.</td>
+              <td class="p-3"><code>wallet_balance</code>, <code>wallet_tier</code></td>
+            </tr>
+            <tr class="bg-emerald-50/20">
+              <td class="p-3 font-semibold text-emerald-900">B2C 모바일 월렛</td>
+              <td class="p-3">지갑 홈</td>
+              <td class="p-3">바코드 생성기</td>
+              <td class="p-3">60초 제한 일회성 토큰 발급</td>
+              <td class="p-3">보안을 위해 60초마다 갱신되는 바코드 난수 텍스트 생성 후 2D 바코드 렌더링.</td>
+              <td class="p-3"><code>time_bound_barcode_token</code></td>
+            </tr>
+            <tr class="bg-emerald-50/20">
+              <td class="p-3 font-semibold text-emerald-900">B2C 모바일 월렛</td>
+              <td class="p-3">지갑 홈</td>
+              <td class="p-3">혜택 지표 위젯 (ROI)</td>
+              <td class="p-3">총 누적 절약 금액 연산</td>
+              <td class="p-3">정가(Regular Price) 대비 멤버십 상시 할인으로 이득을 본 누적 절약액 실시간 출력.</td>
+              <td class="p-3"><code>accumulated_saved_amount</code></td>
+            </tr>
+            <tr class="bg-emerald-50/20">
+              <td class="p-3 font-semibold text-emerald-900">B2C 모바일 월렛</td>
+              <td class="p-3">지갑 홈</td>
+              <td class="p-3">충전 요청 발송</td>
+              <td class="p-3">원장님에게 간편 충전 알림</td>
+              <td class="p-3">정해진 등급 요금 패키지를 터치하여 미용실 원장에게 카카오톡 충전 요청을 발송.</td>
+              <td class="p-3"><code>request_charge_package_id</code></td>
+            </tr>
+            <tr class="bg-emerald-50/20">
+              <td class="p-3 font-semibold text-emerald-900">B2C 모바일 월렛</td>
+              <td class="p-3">지갑 홈</td>
+              <td class="p-3">회원권 선물하기</td>
+              <td class="p-3">카카오톡 공유 링크 생성</td>
+              <td class="p-3">선결제 잔액 중 일부를 타인에게 양도하기 위해 만료 시한 24시간인 공유 URL 발급.</td>
+              <td class="p-3"><code>gift_token_hash</code>, <code>gift_amount</code></td>
+            </tr>
+            <!-- 8. 이용 내역 -->
+            <tr class="bg-emerald-50/20">
+              <td class="p-3 font-semibold text-emerald-900">B2C 모바일 월렛</td>
+              <td class="p-3">이용 내역</td>
+              <td class="p-3">시술 타임라인</td>
+              <td class="p-3">사용 기록 상세 리스트</td>
+              <td class="p-3">날짜, 디자이너, 차감액, 절약한 혜택 금액을 역순으로 타임라인 정렬하여 바인딩.</td>
+              <td class="p-3"><code>timeline_data_schema</code></td>
+            </tr>
+            <tr class="bg-emerald-50/20">
+              <td class="p-3 font-semibold text-emerald-900">B2C 모바일 월렛</td>
+              <td class="p-3">이용 내역</td>
+              <td class="p-3">디지털 영수증</td>
+              <td class="p-3">모바일 영수증 상세 보기</td>
+              <td class="p-3">시술 상세 부가세 분리 연산, 담당자 서명 이미지 렌더링, PDF 저장 기능 바인딩.</td>
+              <td class="p-3"><code>receipt_detail_schema</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: UI/UX 디자인 규격 -->
+    <section id="section-design-tokens" class="mb-16 scroll-mt-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">3. UI/UX 디자인 시스템 토큰 및 공통 레이아웃 규격</h2>
+      
+      <!-- Design Tokens Table -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-6 space-y-4">
+        <h3 class="text-base font-bold text-slate-900">🎨 멤버십 등급별 비주얼 디자인 시스템 스펙</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          고객이 지갑을 열었을 때 **소유욕(Status Symbol)**을 느낄 수 있도록 블랙, 퍼플, 레드 멤버십 카드의 비주얼 그라디언트와 섀도우 속성을 명시적으로 고정합니다.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+          <!-- BLACK Card -->
+          <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-3">
+            <span class="px-2 py-0.5 bg-slate-900 text-white rounded text-[10px] font-bold">BLACK (VIP 등급)</span>
+            <ul class="space-y-1.5 text-slate-600">
+              <li><strong>Gradient</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">from-slate-900 via-neutral-900 to-black</code></li>
+              <li><strong>Border Accent</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">border-white/10</code></li>
+              <li><strong>Glassmorphism</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">backdrop-blur-md bg-white/5</code></li>
+              <li><strong>Shadow</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">shadow-black/40 shadow-2xl</code></li>
+            </ul>
+          </div>
+          <!-- PURPLE Card -->
+          <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-3">
+            <span class="px-2 py-0.5 bg-violet-900 text-white rounded text-[10px] font-bold">PURPLE (GOLD 등급)</span>
+            <ul class="space-y-1.5 text-slate-600">
+              <li><strong>Gradient</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">from-purple-900 via-violet-950 to-indigo-905</code></li>
+              <li><strong>Border Accent</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">border-purple-500/20</code></li>
+              <li><strong>Glassmorphism</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">backdrop-blur-md bg-white/5</code></li>
+              <li><strong>Shadow</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">shadow-purple-900/30 shadow-2xl</code></li>
+            </ul>
+          </div>
+          <!-- RED Card -->
+          <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-3">
+            <span class="px-2 py-0.5 bg-rose-700 text-white rounded text-[10px] font-bold">RED (SILVER 등급)</span>
+            <ul class="space-y-1.5 text-slate-600">
+              <li><strong>Gradient</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">from-rose-850 via-red-900 to-amber-900</code></li>
+              <li><strong>Border Accent</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">border-red-500/20</code></li>
+              <li><strong>Glassmorphism</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">backdrop-blur-md bg-white/5</code></li>
+              <li><strong>Shadow</strong>: <code class="bg-slate-200 px-1 py-0.5 rounded text-[11px]">shadow-red-900/30 shadow-2xl</code></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Common Layout Frame -->
+      <div id="section-base-shell" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <h3 class="text-base font-bold text-slate-900">📱 공통 모바일 레이아웃 쉘 (Base Shell Frame)</h3>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          데스크탑 모니터에서도 모바일 기기 규격을 그대로 노출하여 기획의 일관성을 제어하고 개발의 가속화를 도모하는 레이아웃 구조 규격입니다.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-600">
+          <div class="space-y-2">
+            <h4 class="font-bold text-slate-800">1. 레이아웃 제약 토큰</h4>
+            <ul class="list-disc pl-4 space-y-1.5 font-mono">
+              <li><strong>Max Width</strong>: <code class="bg-slate-100 px-1 rounded">max-w-md (448px)</code> 고정.</li>
+              <li><strong>Horizontal Padding</strong>: <code class="bg-slate-100 px-1 rounded">px-6 (24px)</code> 고정 마진.</li>
+              <li><strong>Sticky Header Height</strong>: <code class="bg-slate-100 px-1 rounded">64px</code> (브랜드 로고 및 빠른 고객 탐색).</li>
+              <li><strong>Sticky Thumb-Zone Nav Height</strong>: <code class="bg-slate-100 px-1 rounded">80px</code> (하단 안전 마진 <code class="bg-slate-100 px-1 rounded">pb-safe</code> 적용).</li>
+            </ul>
+          </div>
+          <div class="space-y-2">
+            <h4 class="font-bold text-slate-800">2. 접근성(a11y) & 인터랙션 가이드</h4>
+            <ul class="list-disc pl-4 space-y-1.5">
+              <li><strong>Contrast Ratio</strong>: 배경과 텍스트의 명도 대비 최소 4.5:1 이상 설계.</li>
+              <li><strong>Touch Target</strong>: 모든 인터랙션 버튼의 터치 영역은 최소 44px * 44px 이상 보장.</li>
+              <li><strong>Micro-Animation</strong>: 모든 활성 버튼에 <code class="bg-slate-100 px-1 rounded font-mono">active:scale-95 transition-all</code> 적용.</li>
+              <li><strong>Tooltip Behavior</strong>: 카드 내부 <code class="bg-slate-100 px-1 rounded font-mono">overflow-hidden</code>에 갇히지 않도록 React Portal 활용한 상위 바인딩 강제.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 핵심 화면 상세 설계 -->
+    <section id="flow-onboarding" class="mb-16 scroll-mt-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">4. 핵심 비즈니스 화면 워크플로우 및 스펙 명세</h2>
+
+      <!-- B2B Onboarding (Wizard) -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-12 space-y-6">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+          🏢 B2B 매장 등록 & 온보딩 위저드 (Step 1-3)
+        </h3>
+        
+        <div class="border-l-4 border-indigo-500 pl-4 space-y-1 text-xs">
+          <h4 class="font-bold text-slate-900">화면 목적</h4>
+          <p class="text-slate-600 leading-relaxed">
+            원장이 가입 즉시 자신의 매장명과 대표 등급 요건을 정의하고, 국세청 사업자 조회를 통과하여 실시간 회원권 발행의 기초 자격을 획득하는 마법사 단계입니다.
+          </p>
+        </div>
+
+        <!-- Onboarding Wizard UI Mockup Spec -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-4">
+          <p class="text-xs font-bold text-slate-700 uppercase tracking-wider">🖥️ 온보딩 단계별 UI 및 Validation 세부 규칙</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+            <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
+              <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[9px] font-bold">Step 1: 사업자 인증</span>
+              <ul class="space-y-1 text-[11px] text-slate-600">
+                <li><strong>Input</strong>: <code class="bg-slate-100 px-1 rounded">biz_no (10자리)</code></li>
+                <li><strong>Validation</strong>: 정규식 <code class="bg-slate-100 px-1 rounded">/^\d{10}$/</code></li>
+                <li><strong>Action</strong>: [인증 요청] 버튼 클릭 시 국세청 조회가 돌며 실시간 활성 사업자일 때만 Step 2 버튼이 활성화됨.</li>
+              </ul>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
+              <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[9px] font-bold">Step 2: 멤버십 정책 수립</span>
+              <ul class="space-y-1 text-[11px] text-slate-600">
+                <li><strong>Input</strong>: 등급별 기준 선결제액 및 할인율</li>
+                <li><strong>Default</strong>:
+                  <br>· BLACK: 50만 원 / 20%
+                  <br>· PURPLE: 30만 원 / 15%
+                  <br>· RED: 20만 원 / 10%
+                </li>
+                <li><strong>Validation</strong>: 할인율은 0% 초과, 50% 미만(살롱 마진 방어 장벽).</li>
+              </ul>
+            </div>
+            <div class="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
+              <span class="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded text-[9px] font-bold">Step 3: 기초 DB 입력</span>
+              <ul class="space-y-1 text-[11px] text-slate-600">
+                <li><strong>Input</strong>: 소속 디자이너 성명 및 샴푸/제품 등 상시 할인 제외 품목 리스트</li>
+                <li><strong>Validation</strong>: 최소 1명 이상의 디자이너 성명이 기입되어야 최종 가입이 완료됨.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vibe POS Scraper (Chrome Extension) -->
+      <div id="flow-pos-scraper" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-12 space-y-6">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-900"></span>
+          🔌 Vibe POS 연동 Chrome Extension 동작 스펙
+        </h3>
+        
+        <div class="border-l-4 border-slate-900 pl-4 space-y-1 text-xs">
+          <h4 class="font-bold text-slate-900">동작 메커니즘</h4>
+          <p class="text-slate-600 leading-relaxed">
+            원장이 PC 웹브라우저로 헤어짱/핸드SOS 매출 등록 화면을 켜면, 백그라운드에 상주하는 Vibe 크롬 익스텐션이 DOM 구조를 관찰(MutationObserver)하다가 결제 대상의 전화번호와 합산 금액을 읽어내어 Vibe 원장에 실시간 API 데이터를 전송합니다.
+          </p>
+        </div>
+
+        <div class="bg-slate-950 text-slate-300 rounded-xl p-5 font-mono text-xs space-y-3">
+          <p class="text-indigo-400 font-bold">// Chrome Extension Background DOM Parser Selector Spec</p>
+          <pre class="bg-slate-900 p-3 rounded text-[11px] text-slate-400 overflow-x-auto">
+{
+  "target_pos_urls": ["*://*.hairzzang.com/*", "*://*.handsos.com/*"],
+  "selectors": {
+    "hairzzang": {
+      "phone_number_input": "input[name='cellPhone']",
+      "total_billing_amount": "span.total-price",
+      "submit_payment_btn": "button#savePayment"
+    },
+    "handsos": {
+      "phone_number_input": "#txt_cellphone",
+      "total_billing_amount": ".bill_total_price",
+      "submit_payment_btn": "#btn_save_sale"
+    }
+  }
+}</pre>
+          <p class="text-[11px] text-slate-500">
+            ※ 작동 프로세스: POS 상에서 결제가 완료되는 순간, 익스텐션 팝업에 **"Vibe 회원권 잔액에서 즉시 차감하시겠습니까?"** 플로팅 알림창이 팝업되며 원클릭으로 Vibe 원장 차감을 끝냅니다. 이로써 이중 입력의 물리적 번거로움이 완전히 제거됩니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- B2B Recharge Modal -->
+      <div id="flow-charge" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-12 space-y-6">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          ➕ B2B 수동 충전 모달 워크플로우 & 입력 차단
+        </h3>
+        
+        <div class="border-l-4 border-emerald-500 pl-4 space-y-1 text-xs">
+          <h4 class="font-bold text-slate-900">금액 오입력(Fat Finger) 방지 장치</h4>
+          <p class="text-slate-600 leading-relaxed">
+            바쁜 미용실 인포데스크에서 원장들이 0을 하나 더 붙이거나 빼서 결제 오류를 내는 빈도가 15%에 달합니다. 
+            Vibe는 정수 금액 입력 즉시 하단에 실시간으로 **"오십만 원"**, **"이십오만 원"**과 같이 한국어 텍스트로 환산하여 크고 붉게 노출하여 시각적으로 확인하게 합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl">
+            <h4 class="font-bold text-slate-800">수동 충전 입력 검증 및 상태값</h4>
+            <ul class="space-y-2 font-mono text-slate-600">
+              <li><code>chargeAmount</code>: 원장이 입력한 정수값 (최소 10,000원)</li>
+              <li><code>expectedBonus</code>: <code>chargeAmount * bonusRate</code> (등급별 보너스 적립금 비율 연산)</li>
+              <li><code>finalBalance</code>: <code>currentBalance + chargeAmount + expectedBonus</code></li>
+              <li><strong>Validation</strong>: 10,000원 미만 또는 문자가 섞일 시 충전 단추 비활성화 및 경고창 노출.</li>
+            </ul>
+          </div>
+          
+          <div class="space-y-3 bg-slate-50 p-4 rounded-xl">
+            <h4 class="font-bold text-slate-800">한국어 환산 변환 알고리즘 예시 (JS)</h4>
+            <pre class="bg-slate-900 text-slate-300 p-3 rounded font-mono text-[10px] overflow-x-auto">
+function convertToKoNums(num) {
+  const units = ["", "만", "억", "조"];
+  const nums = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"];
+  // 실시간 4자리 단위 한글 환산 로직 처리...
+  return translatedText + " 원";
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- B2B Deduct Calculator -->
+      <div id="flow-deduct" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-12 space-y-6">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+          ➖ B2B 시술 차감 할인 제외 연산 정산기
+        </h3>
+        
+        <div class="border-l-4 border-rose-500 pl-4 space-y-1 text-xs">
+          <h4 class="font-bold text-slate-900">할인 제외 품목 분리 계산 공식</h4>
+          <p class="text-slate-600 leading-relaxed">
+            미용실의 선결제 차감 시 가장 머리 아픈 부분이 클리닉, 커트, 또는 판매용 헤어 제품 등 '상시 멤버십 10~20% 할인 제외 대상'의 복잡한 정산입니다. 
+            Vibe는 이 연산을 모달에서 완벽한 공식으로 자동화하여 원장의 연산 스트레스를 0으로 만듭니다.
+          </p>
+        </div>
+
+        <div class="bg-slate-900 text-slate-200 p-5 rounded-xl text-center space-y-2 font-mono text-xs">
+          <div class="text-slate-400">Vibe 자동 정산 공식 (Deduction Logic)</div>
+          <div class="text-base text-rose-400 font-bold">
+            최종 공제 금액 = (총 시술가 - 할인 제외 품목액) * (1 - 멤버십 등급 할인율) + 할인 제외 품목액
+          </div>
+          <div class="text-[11px] text-slate-400">
+            [BLACK 등급 20% 할인 고객 / 총 결제액 15만 원 중 제품 5만 원이 섞여 있는 경우의 실례]
+            <br>· 할인 대상 금액: 100,000원 -> 20% 할인 적용 -> 80,000원
+            <br>· 할인 제외 금액: 50,000원 -> 100% 그대로 청구 -> 50,000원
+            <br>· 최종 차감액: 130,000원 (고객 지갑에서 13만 원만 차감 처리 완료)
+          </div>
+        </div>
+      </div>
+
+      <!-- B2B Refund Simulator -->
+      <div id="flow-refund" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm mb-12 space-y-6">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>
+          🔄 B2B 중도 환불 분쟁 방지 시뮬레이터
+        </h3>
+        
+        <div class="border-l-4 border-slate-500 pl-4 space-y-1 text-xs">
+          <h4 class="font-bold text-slate-900">소비자원 규정 준수 환불 정산</h4>
+          <p class="text-slate-600 leading-relaxed">
+            미용실 선결제 고객의 중도 환불 시, 매장이 임의로 전액 환불을 거절하여 소비자원에 고발되는 사태가 흔히 발생합니다. 
+            Vibe는 공정거래위원회 표준약관에 근거한 공식 위약금 공제 시뮬레이션을 제공하여 분쟁을 사전에 원천 차단합니다.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 p-5 rounded-xl space-y-4 text-xs font-mono">
+          <div class="border-b border-slate-200 pb-3 space-y-1.5">
+            <span class="font-bold text-slate-800">⚖️ 중도 환불 법적 정산식:</span>
+            <p class="text-slate-600">환불 금액 = 총 결제 금액 - (지금까지 받은 시술들의 '비회원 정가' 누적액) - (총 결제 금액의 10% 위약금)</p>
+          </div>
+          <div class="text-[11px] text-slate-500 leading-relaxed">
+            [예시: BLACK 등급 가입을 위해 50만 원을 실제 카드 결제한 후, 정가 15만 원의 시술을 1회 받고 환불 요청한 경우]
+            <br>· 기 이용 시술액(정가 공제): 150,000원
+            <br>· 법정 위약금(결제액의 10%): 50,000원
+            <br>· 공제 소계: 200,000원
+            <br>· 최종 환불 예정액: <span class="text-rose-600 font-bold">300,000원</span> (원장과 고객이 모두 합의 가능한 환불 영수증 자동 생성)
+          </div>
+        </div>
+      </div>
+
+      <!-- B2C Mobile Wallet & Gifting -->
+      <div id="flow-b2c-wallet" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          📱 B2C 모바일 지갑 및 카카오톡 잔액 선물하기 플로우
+        </h3>
+        
+        <div class="border-l-4 border-emerald-500 pl-4 space-y-1 text-xs">
+          <h4 class="font-bold text-slate-900">사용성 및 전파(Viral) 구조 설계</h4>
+          <p class="text-slate-600 leading-relaxed">
+            고객용 지갑은 100% 무료이므로 가입 허들이 낮습니다. 여기에 카카오톡으로 자신의 잔액 중 일부를 친구에게 보낼 수 있는 **'선물하기/양도하기'** 기능을 추가해, 고객이 고객을 직접 데려오는 자연스러운 전파 마케팅(Viral Loop)을 생성합니다.
+          </p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-3 text-xs">
+          <p class="font-bold text-slate-700">🎁 선물하기 및 양도 플로우 프로세스:</p>
+          <ol class="list-decimal pl-4 space-y-1.5 text-slate-600">
+            <li>고객이 모바일 월렛 홈에서 [양도하기] 버튼을 터치합니다.</li>
+            <li>양도할 잔액 입력(예: 50,000원) 및 수신자 이름 지정.</li>
+            <li>Vibe가 24시간 일회성 보안 해시값(<code class="bg-slate-200 px-1 rounded font-mono">gift_token_hash</code>)이 포함된 딥링크 URL을 생성합니다.</li>
+            <li>카카오톡 공유 API를 통해 친구에게 링크 카드가 전송됩니다.</li>
+            <li>수신한 친구가 링크를 클릭하여 자신의 휴대폰 번호로 인증을 마치면, 해당 친구 지갑에 50,000원이 충전되며 Vibe에 신규 회원으로 즉시 자동 가입 처리됩니다.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- Google Stitch-Style UI/UX Component Specifications -->
+    <section id="section-stitch-spec" class="mb-16 scroll-mt-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">✨ Google Stitch-Style UI/UX Design System Spec (Gemini Generated)</h2>
+      <p class="text-xs text-slate-600 mb-4 font-semibold">
+        ※ 본 섹션은 Google Labs의 AI UI/UX 생성 모델 'Google Stitch' (Gemini 2.5 Pro 엔진)의 프롬프팅 출력물 형태를 모킹하여 구성한 고정밀 컴포넌트 토큰 명세입니다.
+      </p>
+
+      <div class="space-y-6">
+        <!-- 1. Design Token Schema (Material 3 base) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            1. Stitch 디자인 시스템 토큰 매핑 (Material Design 3)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl">
+              <span class="font-bold text-slate-800 block mb-1">Color Palette (M3 Semantic)</span>
+              <ul class="space-y-1 text-slate-600 text-[11px]">
+                <li><code>sys.color.primary</code>: #4f46e5 (Indigo 600)</li>
+                <li><code>sys.color.on-primary</code>: #ffffff</li>
+                <li><code>sys.color.secondary-container</code>: #121217</li>
+                <li><code>sys.color.surface-variant</code>: rgba(255,255,255,0.02)</li>
+                <li><code>sys.color.error</code>: #e11d48 (Rose 600)</li>
+              </ul>
+            </div>
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl">
+              <span class="font-bold text-slate-800 block mb-1">Typography Scale</span>
+              <ul class="space-y-1 text-slate-600 text-[11px]">
+                <li><code>typescale.display-large</code>: Garamond 32px / bold / -0.02em</li>
+                <li><code>typescale.headline-medium</code>: Pretendard 18px / medium / 1.4</li>
+                <li><code>typescale.body-medium</code>: Pretendard 12px / normal / 1.5</li>
+                <li><code>typescale.label-small</code>: Inter 9px / bold / 0.1em tracking</li>
+              </ul>
+            </div>
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl">
+              <span class="font-bold text-slate-800 block mb-1">Elevation & Corner</span>
+              <ul class="space-y-1 text-slate-600 text-[11px]">
+                <li><code>sys.corner.extra-large</code>: 24px (Card / Modals)</li>
+                <li><code>sys.corner.medium</code>: 12px (Buttons / Widgets)</li>
+                <li><code>sys.elevation.lvl3</code>: 0px 20px 50px rgba(0,0,0,0.5)</li>
+                <li><code>sys.blur.backdrop</code>: 24px (Glassmorphic containers)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Component Anatomy & Auto Layout (Figma Match) -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            2. 주요 컴포넌트 해부도 및 오토레이아웃 (Auto-Layout Anatomy)
+          </h3>
+          <div class="space-y-3 text-xs">
+            <div class="border border-slate-150 p-4 rounded-xl">
+              <p class="font-bold text-slate-800 mb-1.5">💳 B2C 멤버십 카드 컴포넌트 (obsidian-card-v2)</p>
+              <div class="bg-slate-950 text-slate-400 p-4 rounded font-mono text-[10px] space-y-1">
+                <p class="text-emerald-400">&lt;Frame name="MembershipCard" layout="flex-column" padding="24px" gap="spaceBetween" size="w-full, aspect-1.586" border="1px solid white/10" radius="24px"&gt;</p>
+                <p class="pl-4 text-slate-500">&lt;!-- Row 1: 등급 정보 및 매장 타입 로고 --&gt;</p>
+                <p class="pl-4">&lt;Frame layout="flex-row" justify="spaceBetween" align="start"&gt;</p>
+                <p class="pl-8">&lt;Badge style="sys.color.gold" label="sys.membership.tier" /&gt;</p>
+                <p class="pl-8">&lt;Logo type="dynamic-fallback-or-franchise-svg" font="Cormorant Garamond" /&gt;</p>
+                <p class="pl-4">&lt;/Frame&gt;</p>
+                <p class="pl-4 text-slate-500">&lt;!-- Row 2: 실시간 잔액 --&gt;</p>
+                <p class="pl-4">&lt;Frame layout="flex-column" align="start"&gt;</p>
+                <p class="pl-8">&lt;Text style="typescale.label-small" text="잔여 멤버십 금액" /&gt;</p>
+                <p class="pl-8">&lt;Text style="typescale.display-large" text="sys.membership.balance" format="currency" /&gt;</p>
+                <p class="pl-4">&lt;/Frame&gt;</p>
+                <p class="pl-4 text-slate-500">&lt;!-- Row 3: 하단 메타 데이터 --&gt;</p>
+                <p class="pl-4">&lt;Frame layout="flex-row" justify="spaceBetween" border-top="1px solid white/5" padding-top="12px"&gt;</p>
+                <p class="pl-8">&lt;Text style="typescale.body-medium" text="sys.user.name" /&gt;</p>
+                <p class="pl-8">&lt;Text style="typescale.label-small" text="sys.membership.valid_thru" /&gt;</p>
+                <p class="pl-4">&lt;/Frame&gt;</p>
+                <p class="text-emerald-400">&lt;/Frame&gt;</p>
+              </div>
+            </div>
+
+            <div class="border border-slate-150 p-4 rounded-xl">
+              <p class="font-bold text-slate-800 mb-1.5">➕ B2B 수동 차감 계산 모달 컴포넌트 (deduct-modal-v2)</p>
+              <div class="bg-slate-950 text-slate-400 p-4 rounded font-mono text-[10px] space-y-1">
+                <p class="text-emerald-400">&lt;Frame name="DeductModal" layout="flex-column" padding="24px" gap="16px" radius="32px 32px 0 0" bg="sys.color.secondary-container"&gt;</p>
+                <p class="pl-4">&lt;Header layout="flex-row" justify="spaceBetween" label="고객 멤버십 시술 차감" closeBtn="true" /&gt;</p>
+                <p class="pl-4">&lt;Input name="totalPrice" type="number" label="1. 총 시술 정가 입력" validation="totalPrice &gt; 0" /&gt;</p>
+                <p class="pl-4">&lt;Input name="overridePrice" type="number" label="2. 수동 기장 추가 / 별도 추가 대금" /&gt;</p>
+                <p class="pl-4">&lt;Checkbox name="isExempt" label="3. 할인 제외 품목액 포함 여부" /&gt;</p>
+                <p class="pl-4">&lt;CalcReceipt style="glass-premium" formulas="(totalPrice - exemptPrice) * (1 - discountRate) + exemptPrice + overridePrice" /&gt;</p>
+                <p class="pl-4">&lt;ActionGroup layout="flex-row" gap="12px" cancelBtn="true" submitBtn="true" /&gt;</p>
+                <p class="text-emerald-400">&lt;/Frame&gt;</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 자비스 페르소나 -->
+    <section id="section-persona" class="mb-16 scroll-mt-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">5. 🤖 자비스(Jarvis) 개발 대리인 페르소나 규정</h2>
+      
+      <div class="bg-slate-950 text-slate-300 rounded-2xl p-6 space-y-4 text-xs font-mono">
+        <p class="text-indigo-400 font-bold">// Jarvis Persona Core Rules & Action Standard</p>
+        <ul class="space-y-3 list-disc pl-4 text-slate-400">
+          <li><strong>Rule 15 (자비스 원칙 - Proactive Ownership)</strong>: 자비스는 허니님이 굳이 지시하지 않아도 필요한 CLI 명령어를 로컬 컴퓨터에서 탐색하여 알아서 실행하며, 에러가 나면 스스로 디버깅하여 최종 결과를 깔끔하게 보고합니다. 사용자에게 명령어의 대리 입력을 절대 요구하지 않습니다.</li>
+          <li><strong>비판적 검토 원칙 (Critical Standard)</strong>: 자비스는 허니님의 기획이나 요구사항에 단순히 수긍하지 않습니다. 비즈니스적 맹점이나 오프라인 미용실의 특수한 마찰(POS 연동, 문자 발송비 등)을 먼저 지적하여, 실무 수준의 탄탄한 보완책을 끊임없이 제시합니다.</li>
+          <li><strong>Rule 1 (소통과 설명)</strong>: 복잡한 IT 기획 용어나 코드는 항상 <code class="text-indigo-300">※ 쉽게 말하면: ~</code>이라는 구절을 통해 직관적으로 풀어 명시합니다.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
