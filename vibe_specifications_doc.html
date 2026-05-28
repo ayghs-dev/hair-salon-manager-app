@@ -858,6 +858,64 @@ function convertToKoNums(num) {
       </div>
     </section>
 
+    <!-- B2C 자동 충전(Auto-Recharge) 메커니즘 및 POS 매출 연동 규격 -->
+    <section id="section-auto-charge-spec" class="mb-16 scroll-mt-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">🔄 B2C 자동 충전(Auto-Charge) 및 POS 매출 연동 아키텍처</h2>
+      <p class="text-xs text-slate-600 mb-4">
+        Vibe의 자동 충전(Auto-Recharge) 처리 방식과, 외부 결제창에서 일어난 매출 데이터를 미용실 내부 폐쇄형 POS(헤어짱/핸드SOS) 매출 장부로 흘려보내는 구체적인 기술 규격 및 우회 방안입니다.
+      </p>
+
+      <div class="space-y-6">
+        <!-- 1. B2C Auto-Recharge Execution -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-650"></span>
+            1. 빌링키(Billing Key) 기반 B2C 자동 충전 동작 메커니즘
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            고객이 모바일 월렛에서 최초 1회 카드 비밀번호 및 본인인증을 통해 결제 수단을 등록하면, PG사(Toss Payments / Portone)로부터 <strong>빌링키(Billing Key)</strong>를 발급받아 보안 토큰 형태로 DB에 보관합니다.
+          </p>
+          <ul class="list-disc pl-4 text-xs text-slate-600 space-y-1.5 font-mono">
+            <li><strong>임계치 감지 트리거 (Threshold Trigger)</strong>: 고객이 시술을 받아 잔액이 설정값(예: 30,000원) 이하로 떨어지는 순간, 백엔드 서버에서 <code>payment_trigger</code> 스케줄러가 구동됨.</li>
+            <li><strong>배치 결제 승인 요청 (Batch API Request)</strong>: 발급받은 <code>billing_key</code>를 사용해 PG 승인 API 호출 (예: 100,000원 자동 결제 요청).</li>
+            <li><strong>잔액 증감 트리거 (DB Balance Logic)</strong>: 결제 승인 성공 응답 수신 즉시, DB 트랜잭션 내에서 <code>memberships.balance</code>를 증감시키고 고객에게 충전 완료 알림톡 자동 발송.</li>
+          </ul>
+        </div>
+
+        <!-- 2. POS Integration paths -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-indigo-650"></span>
+            2. 자동 충전 발생 시 POS 매출 연동 3대 방안 (Friction-Free Specs)
+          </h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            헤어짱/핸드SOS 등 한국 미용실 POS는 외부 매출 입력 API를 공식 지원하지 않는 폐쇄형 구조입니다. Vibe 결제망에서 일어난 자동 충전 대금을 매장의 세무 및 실적용 POS 장부에 꽂아 넣기 위해 아래 3가지 브릿지 연동 명세를 제공합니다.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl space-y-2">
+              <span class="font-bold text-slate-800 block">방안 A: 키보드 매크로 에이전트 (자동화)</span>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                매장 카운터 PC에 설치된 <strong>Vibe Local Agent</strong>가 자동 충전 성공 이벤트를 수신하면, 가상 키보드 입력(Keystroke Simulator) 매크로를 실행하여 POS의 '회원권 충전' 메뉴를 강제로 열고, 고객 번호와 결제 금액을 자동 타이핑하여 매출을 자동 레코딩합니다.
+              </p>
+            </div>
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl space-y-2">
+              <span class="font-bold text-slate-800 block">방안 B: 어드민 매출 대기열 (매니저 승인)</span>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                매출의 실시간 수동 검증을 원하는 매장의 경우, 자동 충전된 내역이 Vibe 어드민의 <strong>[매출 등록 대기열]</strong>에 쌓입니다. 정산 담당자가 해당 대기열 카드를 클릭하면, 화면에 활성화된 POS 입력란에 포커싱되어 자동으로 정보가 기입되고 최종 등록만 클릭하게 돕습니다.
+              </p>
+            </div>
+            <div class="border border-slate-100 bg-slate-50/50 p-4 rounded-xl space-y-2">
+              <span class="font-bold text-slate-800 block">방안 C: 배치 엑셀(CSV) 일괄 업로드</span>
+              <p class="text-[11px] text-slate-600 leading-relaxed">
+                일 단위 혹은 월 단위로 Vibe에서 정산 처리된 모든 자동 충전 내역을 **헤어짱/핸드SOS의 엑셀 일괄 등록 템플릿 규격**으로 변환하여 다운로드받을 수 있게 합니다. 원장은 정산일에 이 파일을 다운로드하여 POS 엑셀 가져오기로 한 번에 매출을 반영합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 5: 자비스 페르소나 -->
     <section id="section-persona" class="mb-16 scroll-mt-6">
       <h2 class="text-xl font-bold text-slate-900 mb-6 pb-2 border-b border-slate-200">5. 🤖 자비스(Jarvis) 개발 대리인 페르소나 규정</h2>
