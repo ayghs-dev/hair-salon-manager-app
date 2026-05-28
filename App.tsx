@@ -7,6 +7,7 @@ import { HistoryList } from './components/HistoryList';
 import { PlanSelector } from './components/PlanSelector';
 import { SupportSection } from './components/SupportSection';
 import { TierType } from './types';
+import { AgentOffice } from './components/AgentOffice';
 
 type Tab = 'home' | 'history' | 'charge';
 
@@ -68,6 +69,7 @@ const SavingsInsightWidget = ({ transactions }: { transactions: typeof MOCK_HIST
 };
 
 const App: React.FC = () => {
+  const [mode, setMode] = useState<'b2c' | 'b2b'>('b2b'); // Default to B2B so the AI Office and Emulator are visible immediately
   const [activeTab, setActiveTab] = useState<Tab>('home');
   const [selectedPlan, setSelectedPlan] = useState<TierType | null>(null);
 
@@ -99,158 +101,176 @@ const App: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex justify-center selection:bg-blue-100">
-      <div className="w-full max-w-md bg-slate-50 min-h-screen relative flex flex-col">
-        
-        {/* Minimal Header */}
-        <header className="sticky top-0 z-40 bg-slate-50/80 backdrop-blur-md px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            {/* Brand Initials / Logo Placeholder */}
-            <div className="w-8 h-8 bg-slate-900 rounded-full flex items-center justify-center text-white font-serif font-bold text-xs italic border border-slate-700">
-              H
-            </div>
-            {/* Localized Brand Name */}
-            <h1 className="text-base font-bold tracking-tight text-slate-900">헤어더뷰 발산역점</h1>
-          </div>
-          <div className="flex gap-3">
-            <button className="p-2 -mr-2 text-slate-400 hover:text-slate-900 transition-colors rounded-full" aria-label="알림">
-              <Bell size={20} />
-            </button>
-            <button className="p-2 -mr-2 text-slate-400 hover:text-slate-900 transition-colors rounded-full" aria-label="내 정보">
-              <User size={20} />
-            </button>
-          </div>
-        </header>
+    <div className="min-h-screen bg-slate-950 flex flex-col selection:bg-indigo-900/50">
+      {/* Top System Swapper Bar */}
+      <div className="bg-slate-900 border-b border-white/[0.08] px-6 py-2.5 flex justify-between items-center text-xs text-slate-400 z-50">
+        <div className="flex items-center gap-2">
+          <Sparkles size={13} className="text-amber-400 animate-pulse" />
+          <span className="font-bold tracking-tight text-white">Vibe Multi-Tenant System v2.0</span>
+        </div>
+        <div className="flex gap-1 bg-black/40 p-0.5 rounded-xl border border-white/[0.04]">
+          <button 
+            onClick={() => setMode('b2c')} 
+            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+              mode === 'b2c' ? 'bg-indigo-650 text-white shadow-lg' : 'hover:text-slate-300'
+            }`}
+          >
+            📱 B2C 모바일 월렛
+          </button>
+          <button 
+            onClick={() => setMode('b2b')} 
+            className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
+              mode === 'b2b' ? 'bg-indigo-650 text-white shadow-lg' : 'hover:text-slate-300'
+            }`}
+          >
+            🖥️ B2B 어드민 / 에이전트 본부
+          </button>
+        </div>
+      </div>
 
-        {/* Content Area */}
-        <main className="flex-1 flex flex-col relative">
-          
-          {/* HOME TAB */}
-          {activeTab === 'home' && (
-            <>
-              {/* Hero Section: The Card */}
-              <section className="px-6 pt-4 pb-4 z-10">
-                <MembershipCard user={MOCK_USER} />
-              </section>
-
-              {/* Sheet Layout for Content */}
-              <div className="flex-1 bg-white rounded-t-[2.5rem] shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.05)] relative z-0 animate-slide-up pb-24">
-                
-                {/* Visual Handle */}
-                <div className="w-full flex justify-center pt-3 pb-4">
-                  <div className="w-12 h-1.5 bg-slate-100 rounded-full" />
+      {mode === 'b2b' ? (
+        <AgentOffice />
+      ) : (
+        <div className="min-h-screen bg-slate-50 text-slate-900 font-sans flex justify-center w-full">
+          <div className="w-full max-w-md bg-slate-50 min-h-screen relative flex flex-col">
+            
+            {/* Minimal Header */}
+            <header className="sticky top-0 z-40 bg-slate-50/80 backdrop-blur-md px-6 py-4 flex justify-between items-center">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 bg-slate-900 rounded-full flex items-center justify-center text-white font-serif font-bold text-xs italic border border-slate-700">
+                  H
                 </div>
-
-                {/* NEW: Savings Insight Widget (Moved inside the sheet for flow) */}
-                <SavingsInsightWidget transactions={MOCK_HISTORY} />
-
-                <div className="px-6 pb-6 space-y-8">
-                  
-                  {/* Quick Actions - Floating Pills style */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <button 
-                      onClick={() => setActiveTab('charge')}
-                      className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-slate-100 active:scale-[0.98] transition-all group"
-                    >
-                      <span className="text-sm font-semibold text-slate-700">충전하기</span>
-                      <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform">
-                        <Plus size={16} strokeWidth={3} />
-                      </div>
-                    </button>
-                    <button className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-slate-100 active:scale-[0.98] transition-all group">
-                      <span className="text-sm font-semibold text-slate-700">양도하기</span>
-                      <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-lg shadow-slate-200 group-hover:scale-110 transition-transform">
-                        <Send size={14} strokeWidth={2.5} className="ml-0.5" />
-                      </div>
-                    </button>
-                  </div>
-
-                  {/* Recent Activity Preview */}
-                  <div>
-                    <div className="flex justify-between items-center mb-5">
-                      <h2 className="text-lg font-bold text-slate-900">Recent Activity</h2>
-                      <button 
-                        onClick={() => setActiveTab('history')}
-                        className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors bg-blue-50 px-3 py-1 rounded-full"
-                      >
-                        View All
-                      </button>
-                    </div>
-                    {/* Re-using HistoryList which now supports Savings Visualization */}
-                    <HistoryList transactions={MOCK_HISTORY.slice(0, 3)} />
-                  </div>
-
-                  {/* Support & FAQ Section */}
-                  <SupportSection />
-
-                </div>
+                <h1 className="text-base font-bold tracking-tight text-slate-900">헤어더뷰 발산역점</h1>
               </div>
-
-              {/* Floating 1:1 Chat Button */}
-              <button 
-                className="fixed bottom-28 right-6 z-50 w-12 h-12 bg-slate-900 text-white rounded-full shadow-lg shadow-slate-900/30 flex items-center justify-center hover:scale-110 active:scale-95 transition-all ring-2 ring-white"
-                aria-label="1:1 채팅 문의"
-              >
-                <Headphones size={20} />
-              </button>
-            </>
-          )}
-
-          {/* HISTORY TAB */}
-          {activeTab === 'history' && (
-            <div className="bg-white min-h-full rounded-t-[2.5rem] mt-4 px-6 py-8 shadow-top animate-fade-in pb-24">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 bg-slate-100 rounded-full">
-                  <History size={24} className="text-slate-900" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-slate-900">Activity</h2>
-                  <p className="text-xs text-slate-500 font-inter">Last 30 days</p>
-                </div>
-              </div>
-              <HistoryList transactions={MOCK_HISTORY} />
-            </div>
-          )}
-
-          {/* CHARGE TAB */}
-          {activeTab === 'charge' && (
-            <div className="bg-white min-h-full rounded-t-[2.5rem] mt-4 px-6 py-8 shadow-top animate-fade-in pb-32">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="p-3 bg-blue-50 rounded-full">
-                  <CreditCard size={24} className="text-blue-600" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-slate-900">Top Up</h2>
-                  <p className="text-xs text-slate-500 font-inter">Choose your tier</p>
-                </div>
-              </div>
-
-              <PlanSelector 
-                selectedTier={selectedPlan} 
-                onSelect={setSelectedPlan} 
-              />
-
-              <div className="fixed bottom-24 left-0 right-0 px-6 max-w-md mx-auto pointer-events-none">
-                <button
-                  disabled={!selectedPlan}
-                  className={`
-                    pointer-events-auto w-full py-4 rounded-2xl font-bold text-lg shadow-2xl transition-all transform duration-300
-                    ${selectedPlan 
-                      ? `${PLANS[selectedPlan].color} text-white translate-y-0 opacity-100` 
-                      : 'bg-slate-200 text-slate-400 translate-y-10 opacity-0'}
-                  `}
-                >
-                  {selectedPlan 
-                    ? `${PLANS[selectedPlan].price.toLocaleString()}원 결제하기` 
-                    : '등급을 선택해주세요'}
+              <div className="flex gap-3">
+                <button className="p-2 -mr-2 text-slate-400 hover:text-slate-900 transition-colors rounded-full" aria-label="알림">
+                  <Bell size={20} />
+                </button>
+                <button className="p-2 -mr-2 text-slate-400 hover:text-slate-900 transition-colors rounded-full" aria-label="내 정보">
+                  <User size={20} />
                 </button>
               </div>
-            </div>
-          )}
-        </main>
+            </header>
 
-        <BottomNav />
-      </div>
+            {/* Content Area */}
+            <main className="flex-1 flex flex-col relative">
+              
+              {/* HOME TAB */}
+              {activeTab === 'home' && (
+                <>
+                  <section className="px-6 pt-4 pb-4 z-10">
+                    <MembershipCard user={MOCK_USER} />
+                  </section>
+
+                  <div className="flex-1 bg-white rounded-t-[2.5rem] shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.05)] relative z-0 animate-slide-up pb-24">
+                    <div className="w-full flex justify-center pt-3 pb-4">
+                      <div className="w-12 h-1.5 bg-slate-100 rounded-full" />
+                    </div>
+
+                    <SavingsInsightWidget transactions={MOCK_HISTORY} />
+
+                    <div className="px-6 pb-6 space-y-8">
+                      <div className="grid grid-cols-2 gap-4">
+                        <button 
+                          onClick={() => setActiveTab('charge')}
+                          className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-slate-100 active:scale-[0.98] transition-all group"
+                        >
+                          <span className="text-sm font-semibold text-slate-700">충전하기</span>
+                          <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg shadow-blue-200 group-hover:scale-110 transition-transform">
+                            <Plus size={16} strokeWidth={3} />
+                          </div>
+                        </button>
+                        <button className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-slate-100 active:scale-[0.98] transition-all group">
+                          <span className="text-sm font-semibold text-slate-700">양도하기</span>
+                          <div className="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center shadow-lg shadow-slate-200 group-hover:scale-110 transition-transform">
+                            <Send size={14} strokeWidth={2.5} className="ml-0.5" />
+                          </div>
+                        </button>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between items-center mb-5">
+                          <h2 className="text-lg font-bold text-slate-900">Recent Activity</h2>
+                          <button 
+                            onClick={() => setActiveTab('history')}
+                            className="text-xs font-semibold text-blue-600 hover:text-blue-700 transition-colors bg-blue-50 px-3 py-1 rounded-full"
+                          >
+                            View All
+                          </button>
+                        </div>
+                        <HistoryList transactions={MOCK_HISTORY.slice(0, 3)} />
+                      </div>
+
+                      <SupportSection />
+                    </div>
+                  </div>
+
+                  <button 
+                    className="fixed bottom-28 right-6 z-50 w-12 h-12 bg-slate-900 text-white rounded-full shadow-lg shadow-slate-900/30 flex items-center justify-center hover:scale-110 active:scale-95 transition-all ring-2 ring-white"
+                    aria-label="1:1 채팅 문의"
+                  >
+                    <Headphones size={20} />
+                  </button>
+                </>
+              )}
+
+              {/* HISTORY TAB */}
+              {activeTab === 'history' && (
+                <div className="bg-white min-h-full rounded-t-[2.5rem] mt-4 px-6 py-8 shadow-top animate-fade-in pb-24">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="p-3 bg-slate-100 rounded-full">
+                      <History size={24} className="text-slate-900" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-slate-900">Activity</h2>
+                      <p className="text-xs text-slate-500 font-inter">Last 30 days</p>
+                    </div>
+                  </div>
+                  <HistoryList transactions={MOCK_HISTORY} />
+                </div>
+              )}
+
+              {/* CHARGE TAB */}
+              {activeTab === 'charge' && (
+                <div className="bg-white min-h-full rounded-t-[2.5rem] mt-4 px-6 py-8 shadow-top animate-fade-in pb-32">
+                  <div className="flex items-center gap-3 mb-8">
+                    <div className="p-3 bg-blue-50 rounded-full">
+                      <CreditCard size={24} className="text-blue-600" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-slate-900">Top Up</h2>
+                      <p className="text-xs text-slate-500 font-inter">Choose your tier</p>
+                    </div>
+                  </div>
+
+                  <PlanSelector 
+                    selectedTier={selectedPlan} 
+                    onSelect={setSelectedPlan} 
+                  />
+
+                  <div className="fixed bottom-24 left-0 right-0 px-6 max-w-md mx-auto pointer-events-none">
+                    <button
+                      disabled={!selectedPlan}
+                      className={`
+                        pointer-events-auto w-full py-4 rounded-2xl font-bold text-lg shadow-2xl transition-all transform duration-300
+                        ${selectedPlan 
+                          ? `${PLANS[selectedPlan].color} text-white translate-y-0 opacity-100` 
+                          : 'bg-slate-200 text-slate-400 translate-y-10 opacity-0'}
+                      `}
+                    >
+                      {selectedPlan 
+                        ? `${PLANS[selectedPlan].price.toLocaleString()}원 결제하기` 
+                        : '등급을 선택해주세요'}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </main>
+
+            <BottomNav />
+          </div>
+        </div>
+      )}
     </div>
   );
 };
