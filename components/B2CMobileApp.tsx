@@ -3,7 +3,7 @@ import {
   Home, History, Wallet, User, Bell, ChevronRight, Plus, 
   CreditCard, Send, Headphones, Sparkles, TrendingUp, Search, 
   MapPin, CheckCircle, HelpCircle, Navigation, DollarSign, X, CheckCircle2,
-  Menu, Water, Scissors, Sparkle, Eye, Layout, ShieldAlert
+  Menu, Droplet, Scissors, Sparkle, Eye, Layout, ShieldAlert
 } from 'lucide-react';
 import { MOCK_USER, MOCK_HISTORY, PLANS } from '../constants';
 import { TierType } from '../types';
@@ -311,7 +311,7 @@ export const B2CMobileApp: React.FC<B2CMobileAppProps> = ({
                           ) : t.description.includes('컷') ? (
                             <Scissors size={15} />
                           ) : (
-                            <Water size={15} />
+                            <Droplet size={15} />
                           )}
                         </div>
                         <div>
@@ -452,7 +452,7 @@ export const B2CMobileApp: React.FC<B2CMobileAppProps> = ({
                                 ) : t.description.includes('컷') ? (
                                   <Scissors size={16} />
                                 ) : (
-                                  <Water size={16} />
+                                  <Droplet size={16} />
                                 )}
                               </div>
                               <div className="flex flex-col">
