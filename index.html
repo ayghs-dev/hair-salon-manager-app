@@ -18,11 +18,76 @@
                 secondary: '#D97706',
                 tertiary: '#334155',
                 neutral: '#F8FAFC',
-              }
+              },
+              // Stitch B2C & B2B shared palettes
+              "primary-container": "#131b2e",
+              "on-tertiary-container": "#76859b",
+              "tertiary-fixed": "#d5e3fd",
+              "secondary-fixed": "#ffdcc3",
+              "secondary-container": "#fe932c",
+              "tertiary-container": "#0d1c2f",
+              "surface-variant": "#e0e3e5",
+              "surface-container": "#eceef0",
+              "on-surface": "#191c1e",
+              "on-background": "#191c1e",
+              "outline-variant": "#c6c6cd",
+              "surface-container-low": "#f2f4f6",
+              "on-secondary-container": "#663500",
+              "surface-container-high": "#e6e8ea",
+              "on-surface-variant": "#45464d",
+              "on-secondary-fixed": "#2f1500",
+              "surface-dim": "#d8dadc",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e0e3e5",
+              "surface-container-lowest": "#ffffff"
             },
             fontFamily: {
               sans: ['Pretendard', 'Inter', 'sans-serif'],
               inter: ['Inter', 'sans-serif'],
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "2xl": "1rem",
+              "3xl": "1.75rem",
+              "full": "9999px"
+            },
+            spacing: {
+              "gutter": "16px",
+              "stack-md": "16px",
+              "stack-sm": "8px",
+              "margin-mobile": "16px",
+              "margin-desktop": "24px",
+              "unit": "8px",
+              "stack-lg": "24px",
+              "nav-bottom": "80px",
+              "pay-bottom": "160px"
+            },
+            animation: {
+              "slide-up-fade": "slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards",
+              "pulse-glow": "pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              "subtle-pulse": "subtlePulse 3s ease-in-out infinite",
+              "bounce-in": "bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards"
+            },
+            keyframes: {
+              slideUpFade: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" }
+              },
+              pulseGlow: {
+                "0%, 100%": { boxShadow: "0 0 0 0 rgba(0, 0, 0, 0)" },
+                "50%": { boxShadow: "0 4px 15px 0 rgba(0, 0, 0, 0.15)" }
+              },
+              subtlePulse: {
+                "0%, 100%": { opacity: "1" },
+                "50%": { opacity: "0.85" }
+              },
+              bounceIn: {
+                "0%": { opacity: "0", transform: "scale(0.8) translateY(20px)" },
+                "60%": { opacity: "1", transform: "scale(1.05) translateY(-5px)" },
+                "100%": { opacity: "1", transform: "scale(1) translateY(0)" }
+              }
             }
           }
         }
@@ -44,6 +109,24 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
       }
+      /* Stitch B2B Glassmorphic components styling */
+      .glass-card {
+        background: rgba(26, 27, 32, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .glow-indigo {
+        box-shadow: 0 0 20px rgba(79, 70, 229, 0.15);
+      }
+      .glow-gold {
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.1);
+      }
+      /* B2B Custom Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #121317; }
+      ::-webkit-scrollbar-thumb { background: #343439; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #464555; }
     </style>
   <script type="importmap">
 {
