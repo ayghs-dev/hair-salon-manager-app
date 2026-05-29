@@ -567,22 +567,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                 <div className="space-y-2 py-4 text-xs font-mono">
                   <a 
-                    href="https://stitch.withgoogle.com/canvas/projects/4751362254642508474/screens/8488777c5c30490498f0038771b0b6d3"
+                    href="https://stitch.withgoogle.com/canvas/projects/4751362254642508474/screens/3ff6494e0beb4991bf7f36dda0d9f16d"
                     target="_blank"
                     rel="noreferrer"
                     className="flex justify-between items-center p-2.5 bg-slate-950 border border-white/[0.02] rounded-xl text-slate-300 hover:border-amber-600/30 transition-colors"
                   >
                     <span>📱 B2C 모바일 앱 유저플로우</span>
-                    <span className="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded">ID: 8488777c</span>
+                    <span className="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded">ID: 3ff6494e</span>
                   </a>
                   <a 
-                    href="https://stitch.withgoogle.com/canvas/projects/4751362254642508474/screens/968d050711bd4b78bc1ac7cf6db6e8d0"
+                    href="https://stitch.withgoogle.com/canvas/projects/4751362254642508474/screens/c04459a17e0748229b2c7876a7d3ae6f"
                     target="_blank"
                     rel="noreferrer"
                     className="flex justify-between items-center p-2.5 bg-slate-950 border border-white/[0.02] rounded-xl text-slate-300 hover:border-amber-600/30 transition-colors"
                   >
                     <span>🖥️ B2B 어드민 아키텍처 플로우</span>
-                    <span className="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded">ID: 968d0507</span>
+                    <span className="text-[9px] bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded">ID: c04459a1</span>
                   </a>
                 </div>
 
