@@ -1,0 +1,303 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    body {
+      background-color: #051424;
+      color: #d4e4fa;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .glass-panel {
+      background: rgba(26, 28, 35, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#ffdad6",
+            "surface-container-low": "#0d1c2d",
+            "surface-container-lowest": "#010f1f",
+            "on-secondary-fixed-variant": "#46464b",
+            "error-container": "#93000a",
+            "on-background": "#d4e4fa",
+            "tertiary": "#ffb95f",
+            "on-tertiary-fixed": "#2a1700",
+            "on-secondary": "#2f3035",
+            "on-secondary-container": "#b5b4ba",
+            "surface-variant": "#273647",
+            "surface-container-highest": "#273647",
+            "on-tertiary-fixed-variant": "#653e00",
+            "surface-dim": "#051424",
+            "on-primary-container": "#dad7ff",
+            "surface-bright": "#2c3a4c",
+            "on-primary": "#1d00a5",
+            "on-surface": "#d4e4fa",
+            "on-tertiary-container": "#ffd4a4",
+            "on-primary-fixed-variant": "#3323cc",
+            "primary-container": "#4f46e5",
+            "on-tertiary": "#472a00",
+            "secondary-container": "#46464b",
+            "surface-container-high": "#1c2b3c",
+            "secondary": "#c7c6cb",
+            "background": "#051424",
+            "inverse-surface": "#d4e4fa",
+            "surface-container": "#122131",
+            "on-primary-fixed": "#0f0069",
+            "tertiary-fixed": "#ffddb8",
+            "tertiary-container": "#885500",
+            "surface": "#051424",
+            "primary": "#c3c0ff",
+            "inverse-on-surface": "#233143",
+            "inverse-primary": "#4d44e3",
+            "secondary-fixed": "#e3e2e8",
+            "outline": "#918fa1",
+            "on-error": "#690005",
+            "tertiary-fixed-dim": "#ffb95f",
+            "primary-fixed-dim": "#c3c0ff",
+            "outline-variant": "#464555",
+            "on-surface-variant": "#c7c4d8",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#c7c6cb",
+            "primary-fixed": "#e2dfff",
+            "surface-tint": "#c3c0ff",
+            "on-secondary-fixed": "#1a1b20"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "xs": "4px",
+            "md": "16px",
+            "margin-mobile": "16px",
+            "sm": "12px",
+            "lg": "24px",
+            "xl": "32px",
+            "margin-desktop": "48px",
+            "gutter": "24px",
+            "base": "8px"
+          },
+          "fontFamily": {
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-sm": ["Inter"],
+            "display-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+            "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container flex flex-col py-xl px-md gap-base shadow-2xl z-50">
+<div class="flex items-center gap-sm px-xs mb-lg">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">vibration</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary leading-tight">Vibe</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">Premium Salon Mgmt</p>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<div class="bg-primary-container text-on-primary-container rounded-lg flex items-center gap-md p-md cursor-pointer transition-transform hover:translate-x-1">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</div>
+<div class="text-on-surface-variant hover:bg-white/5 flex items-center gap-md p-md rounded-lg cursor-pointer transition-all duration-200 hover:text-primary hover:translate-x-1">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-md text-label-md">Ledger Control</span>
+</div>
+<div class="text-on-surface-variant hover:bg-white/5 flex items-center gap-md p-md rounded-lg cursor-pointer transition-all duration-200 hover:text-primary hover:translate-x-1">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-label-md text-label-md">POS Config</span>
+</div>
+<div class="text-on-surface-variant hover:bg-white/5 flex items-center gap-md p-md rounded-lg cursor-pointer transition-all duration-200 hover:text-primary hover:translate-x-1">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</nav>
+<div class="mt-auto space-y-2 border-t border-white/5 pt-lg">
+<div class="text-on-surface-variant hover:bg-white/5 flex items-center gap-md p-md rounded-lg cursor-pointer transition-all duration-200 hover:text-primary">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">Support</span>
+</div>
+<div class="text-on-surface-variant hover:bg-white/5 flex items-center gap-md p-md rounded-lg cursor-pointer transition-all duration-200 hover:text-primary">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- TopNavBar Anchor -->
+<header class="w-full sticky top-0 bg-surface/80 backdrop-blur-xl flex justify-between items-center h-16 px-margin-desktop border-b border-white/10 shadow-xl z-40">
+<div class="flex items-center gap-xl">
+<h2 class="font-title-lg text-title-lg text-primary font-bold">User Experience Architect</h2>
+<div class="hidden lg:flex gap-lg">
+<span class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md cursor-pointer">B2C Flow</span>
+<span class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md cursor-pointer">Staff Views</span>
+<span class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md cursor-pointer">Assets</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full cursor-pointer transition-colors active:scale-95">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-2 rounded-full cursor-pointer transition-colors active:scale-95">help</span>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="flex items-center gap-sm cursor-pointer group">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md text-on-surface leading-none">Stitch AI</p>
+<p class="text-[10px] text-on-surface-variant uppercase">Senior Architect</p>
+</div>
+<img alt="Manager Profile" class="w-8 h-8 rounded-full border border-primary/20 group-hover:border-primary transition-colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvRkWHoDlNKmXkeD5SvNz4QwclxYf6AOx-s4Cf-JaYGrcfHjwmqjnmkLDWFJ6ZytxhM0NPHh4KsiqLPohGp9a4Lq4fj7_jEWqDOYykP2BaT9K6aUJlQZqTKi2CNhlye8fZ86P1KX7sATCUxN0-qivn-SytsAjcaMI0dfmF1HepsMHdNTXzyZQvFgHgYffiNHIBH6Gp_G0HpbGArKYr-1NizrYQPuTn0sc1NMY4veKvJmThZVBgZ0PB5lB7j1TNPB7MFK5uUScwRis">
+</div>
+</div>
+</header>
+<section class="p-margin-desktop">
+<!-- Header & Metadata Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter mb-xl">
+<div class="lg:col-span-3">
+<h3 class="font-display-lg text-headline-lg-mobile md:text-display-lg font-bold text-primary mb-xs tracking-tight">Obsidian Reserve Flow</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Visual mapping of the premium consumer journey through the Obsidian Reserve mobile interface, optimized for high-conversion salon services.</p>
+</div>
+<div class="glass-panel rounded-xl p-lg flex flex-col justify-between shadow-xl">
+<div class="flex justify-between items-start">
+<span class="text-[10px] uppercase font-bold text-on-surface-variant tracking-widest">Version</span>
+<span class="text-[10px] uppercase font-bold text-primary tracking-widest">v2.4.0</span>
+</div>
+<div class="mt-base">
+<p class="font-label-md text-label-md text-on-surface">Last Updated</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Oct 24, 2024 • 14:32 PST</p>
+</div>
+</div>
+</div>
+<!-- Main Diagram Canvas -->
+<div class="relative w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-white/5 group bg-surface-container-lowest">
+<img alt="User Flow Diagram" class="w-full h-full object-cover opacity-90 transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuy637rB36kznbNhPyT_9CzoElOJKZ_CI9B_CqEwnHrRi_uJc6m7XOu1iiG95f7JAXPGvW2PXY1kzW78yLrDFQnHF5jsL_vcl30pNp7CFpatHsgx7HTqk4DD1fFFfQ-7L-hp4LC5u7op3dkT_2exQOnpPtHrtrNJp94OyxftIqK8b9n7AMZnGo_gboy9bY45tIKoREr5AX9cKIWeZPhqOV-6x01ugEeLLRQwP1FayFk3el_EFz5UnlD0VAXdfMQNW91SQGj92X644">
+<!-- Interactive Overlay Markers -->
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<!-- Asymmetric Annotation Card -->
+<div class="absolute bottom-lg right-lg max-w-xs glass-panel rounded-xl p-lg shadow-2xl translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+<div class="flex items-center gap-sm mb-base">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<h4 class="font-title-lg text-label-md text-primary font-bold uppercase tracking-widest">Flow Optimization</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Path conversion increased by 14% following the integration of the unified Toss Checkout module in the latest sprint.</p>
+<div class="flex gap-xs">
+<div class="h-1 flex-grow bg-primary rounded-full"></div>
+<div class="h-1 flex-grow bg-primary/20 rounded-full"></div>
+<div class="h-1 flex-grow bg-primary/20 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Detailed Breakdown Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-xl">
+<!-- Card 1: Wallet Interaction -->
+<div class="glass-panel rounded-2xl p-xl shadow-xl hover:bg-surface-container-high transition-colors cursor-pointer group border-l-4 border-l-primary/30 hover:border-l-primary">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">account_balance_wallet</span>
+</div>
+<h4 class="font-headline-md text-title-lg text-on-surface mb-sm">Wallet &amp; Entry</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Centralized entry point for all financial interactions. Features real-time balance updates and quick-action triggers.</p>
+</div>
+<!-- Card 2: Strategic Payments -->
+<div class="glass-panel rounded-2xl p-xl shadow-xl hover:bg-surface-container-high transition-colors cursor-pointer group border-l-4 border-l-tertiary/30 hover:border-l-tertiary">
+<div class="w-12 h-12 bg-tertiary/10 rounded-xl flex items-center justify-center mb-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl">qr_code_2</span>
+</div>
+<h4 class="font-headline-md text-title-lg text-on-surface mb-sm">Barcode Logic</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Dynamic token generation with 30-second expiry for secure physical point-of-sale transactions.</p>
+</div>
+<!-- Card 3: Discovery Phase -->
+<div class="glass-panel rounded-2xl p-xl shadow-xl hover:bg-surface-container-high transition-colors cursor-pointer group border-l-4 border-l-secondary/30 hover:border-l-secondary">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-lg group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">map</span>
+</div>
+<h4 class="font-headline-md text-title-lg text-on-surface mb-sm">Spatial Search</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Intelligent location-aware salon discovery using cluster-mapping for high-density metropolitan areas.</p>
+</div>
+</div>
+<!-- Footer / Metadata Detail -->
+<div class="mt-margin-desktop flex flex-col md:flex-row justify-between items-center py-xl border-t border-white/5 opacity-60 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-xl mb-md md:mb-0">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-black text-on-surface-variant">Project Code</span>
+<span class="font-label-md text-label-md text-primary">OBSIDIAN-RESERVE-2024</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-black text-on-surface-variant">Environment</span>
+<span class="font-label-md text-label-md text-primary">Production Mirror</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-lg py-sm rounded-lg border border-primary/20 hover:bg-primary/10 text-primary font-label-md text-label-md transition-all active:scale-95">Download PDF</button>
+<button class="px-lg py-sm rounded-lg bg-primary text-on-primary font-label-md text-label-md transition-all active:scale-95 shadow-lg shadow-primary/20">Share Prototype</button>
+</div>
+</div>
+</section>
+</main>
+<script>
+    // Lightweight atmospheric effect: Mouse follow gradient
+    document.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth) * 100;
+      const y = (e.clientY / window.innerHeight) * 100;
+      document.body.style.backgroundImage = `radial-gradient(circle at ${x}% ${y}%, rgba(79, 70, 229, 0.05) 0%, transparent 50%)`;
+    });
+
+    // SideNav Active State Simulation (Minimal)
+    const navItems = document.querySelectorAll('aside nav > div');
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        navItems.forEach(i => {
+          i.classList.remove('bg-primary-container', 'text-on-primary-container');
+          i.classList.add('text-on-surface-variant', 'hover:bg-white/5');
+        });
+        item.classList.add('bg-primary-container', 'text-on-primary-container');
+        item.classList.remove('text-on-surface-variant', 'hover:bg-white/5');
+      });
+    });
+  </script>
+</body></html>

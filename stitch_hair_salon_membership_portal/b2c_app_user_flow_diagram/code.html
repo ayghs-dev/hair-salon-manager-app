@@ -1,0 +1,377 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Vibe Manager - User Flow Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#292a2e",
+                        "surface-dim": "#121317",
+                        "surface-tint": "#c3c0ff",
+                        "primary-fixed": "#e2dfff",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#5a4100",
+                        "outline-variant": "#464555",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-tertiary": "#003824",
+                        "on-secondary-fixed": "#261a00",
+                        "tertiary": "#4edea3",
+                        "outline": "#918fa1",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#ffc640",
+                        "primary-container": "#4f46e5",
+                        "on-tertiary-container": "#67f4b7",
+                        "on-primary-container": "#dad7ff",
+                        "surface-container-lowest": "#0d0e12",
+                        "inverse-on-surface": "#2f3035",
+                        "tertiary-container": "#006e4b",
+                        "surface-bright": "#38393e",
+                        "on-primary": "#1d00a5",
+                        "inverse-surface": "#e3e2e8",
+                        "surface-container": "#1f1f24",
+                        "secondary-container": "#e3aa00",
+                        "on-surface-variant": "#c7c4d8",
+                        "background": "#121317",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-low": "#1a1b20",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-error": "#690005",
+                        "surface-variant": "#343439",
+                        "on-background": "#e3e2e8",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "secondary-fixed-dim": "#f9bd22",
+                        "secondary-fixed": "#ffdf9f",
+                        "surface": "#121317",
+                        "surface-container-highest": "#343439",
+                        "on-surface": "#e3e2e8",
+                        "primary": "#c3c0ff",
+                        "error-container": "#93000a",
+                        "on-secondary": "#402d00",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "inverse-primary": "#4d44e3",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#0f0069",
+                        "on-tertiary-fixed": "#002113"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "md": "1.5rem",
+                        "xl": "3rem",
+                        "base": "4px",
+                        "sm": "1rem",
+                        "xs": "0.5rem",
+                        "lg": "2rem",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "numeric-data": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "numeric-data": ["18px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(41, 42, 46, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px rgba(195, 192, 255, 0.05);
+        }
+        .flow-line {
+            stroke: #4f46e5;
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 5 5;
+            animation: flowDash 20s linear infinite;
+        }
+        @keyframes flowDash {
+            to { stroke-dashoffset: -100; }
+        }
+    </style>
+</head>
+<body class="bg-surface-dim text-on-surface selection:bg-primary/30 selection:text-primary overflow-hidden h-screen font-body-sm">
+<!-- Navigation Shell (Desktop Rail) -->
+<aside class="w-[280px] h-screen fixed left-0 top-0 bg-surface-container-lowest dark:bg-surface-container-lowest border-r border-outline-variant/10 backdrop-blur-xl flex flex-col py-md px-sm z-50">
+<div class="mb-xl px-xs">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary dark:text-primary">Vibe Salon</h1>
+<p class="text-on-surface-variant text-sm">Management Pro</p>
+</div>
+<nav class="flex-1 space-y-xs">
+<!-- Sidebar Labels: Dashboard, Ledger, POS Config, Settings (from JSON) -->
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<!-- Using Flow Maps as the active tab for this specific task context -->
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-primary dark:text-primary font-bold border-r-2 border-primary bg-surface-container-high/30 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-sm text-body-sm">Flow Maps</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-body-sm text-body-sm">Ledger</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+<span class="font-body-sm text-body-sm">POS Config</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high/50 dark:hover:bg-surface-container-high/50 transition-colors active:scale-95 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto space-y-xs border-t border-outline-variant/10 pt-md">
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high/50 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm">Help</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high/50 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-sm text-body-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] w-[calc(100%-280px)] h-screen flex flex-col relative">
+<!-- Top Nav Bar -->
+<header class="h-16 bg-surface/60 dark:bg-surface/60 flex items-center justify-between px-lg w-full backdrop-blur-md border-b border-outline-variant/10 z-40">
+<div class="flex items-center gap-sm">
+<nav class="flex items-center gap-xs text-on-surface-variant text-sm">
+<span>System Overview</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-semibold">User Flow</span>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative group">
+<input class="bg-surface-container-low border-none rounded-full px-lg py-xs text-sm w-64 focus:ring-1 focus:ring-primary transition-all" placeholder="Search flows..." type="text">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+</div>
+<div class="flex items-center gap-sm border-l border-outline-variant/20 pl-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">history</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-primary/20 bg-surface-container">
+<img alt="Manager Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXHYzwlJisnQwkIN8FtohERsjvWCk-wuBzN-tpweKIap15zMpXD9MaAkVpV4HRNApTdmkic0WZOeOXgIRvliQqBxPL9RpFRmh0hqUiICkLvdYuEeGZnvQTuTE7MriDoOmCyebYgINoYpkpiM0_Sz92jADOvTLo7Qcn1oS3bGobzFcQPBjPnFOn1KdlhdpoJwmNKNv3pWG78w_j5dH8qfQlBYEY6lYVXk5KddnxjF1wsRsQVyIZI2AmhOxSqp6rFLzWxwzVu040S3Y">
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<section class="flex-1 p-lg bg-surface-dim overflow-auto scrollbar-hide">
+<div class="max-w-7xl mx-auto space-y-lg relative">
+<header class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">B2C App User Flow</h2>
+<p class="text-on-surface-variant">Obsidian Reserve: End-to-end checkout mapping</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-xs rounded-lg border border-outline-variant/20 text-primary hover:bg-primary/5 transition-all flex items-center gap-xs font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm">download</span> Export Diagram
+                        </button>
+<button class="px-md py-xs rounded-lg bg-primary text-on-primary hover:opacity-90 transition-all flex items-center gap-xs font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-sm">add</span> New Node
+                        </button>
+</div>
+</header>
+<!-- Flow Diagram Container -->
+<div class="relative w-full aspect-[16/9] glass-card rounded-xl p-xl overflow-hidden shadow-2xl">
+<!-- SVG Connecting Lines -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrowhead" markerHeight="7" markerWidth="10" orient="auto" refX="0" refY="3.5">
+<polygon fill="#4f46e5" points="0 0, 10 3.5, 0 7"></polygon>
+</marker>
+</defs>
+<!-- Top to 2&4 -->
+<path class="flow-line" d="M 50% 120 L 50% 160 C 50% 180, 25% 160, 25% 200"></path>
+<path class="flow-line" d="M 50% 120 L 50% 160 C 50% 180, 75% 160, 75% 200"></path>
+<!-- 2 to 3 -->
+<path class="flow-line" d="M 25% 280 L 25% 360"></path>
+<!-- 4 to 5 -->
+<path class="flow-line" d="M 75% 280 L 75% 360"></path>
+<!-- 3 to 6 -->
+<path class="flow-line" d="M 25% 440 L 25% 520 C 25% 560, 50% 540, 50% 600"></path>
+<!-- 5 to 6 -->
+<path class="flow-line" d="M 75% 440 L 75% 520 C 75% 560, 50% 540, 50% 600"></path>
+</svg>
+<!-- Flow Nodes Grid -->
+<div class="relative h-full flex flex-col items-center justify-between">
+<!-- Row 1: Wallet Home -->
+<div class="z-10 w-full flex justify-center pt-md">
+<div class="w-64 glass-card p-md rounded-xl hover:scale-105 transition-transform cursor-pointer border-primary/30 group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-3xl">account_balance_wallet</span>
+</div>
+<div>
+<span class="text-xs text-primary font-bold uppercase tracking-widest block mb-1">01</span>
+<h3 class="font-title-md text-title-md text-on-surface">Wallet Home</h3>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 2: Splits -->
+<div class="z-10 w-full flex justify-around px-xl">
+<!-- Node 2 -->
+<div class="w-64 glass-card p-md rounded-xl hover:scale-105 transition-transform cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">barcode_scanner</span>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant font-bold uppercase tracking-widest block mb-1">02</span>
+<h3 class="font-title-md text-title-md text-on-surface">Barcode Payment</h3>
+</div>
+</div>
+</div>
+<!-- Node 4 -->
+<div class="w-64 glass-card p-md rounded-xl hover:scale-105 transition-transform cursor-pointer border-primary/20">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container/40 flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-3xl">payments</span>
+</div>
+<div>
+<span class="text-xs text-primary font-bold uppercase tracking-widest block mb-1">04</span>
+<h3 class="font-title-md text-title-md text-on-surface">Top Up Selection</h3>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 3: Splits Secondary -->
+<div class="z-10 w-full flex justify-around px-xl">
+<!-- Node 3 -->
+<div class="w-64 glass-card p-md rounded-xl hover:scale-105 transition-transform cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">featured_seasonal_and_gifts</span>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant font-bold uppercase tracking-widest block mb-1">03</span>
+<h3 class="font-title-md text-title-md text-on-surface">Gift Voucher</h3>
+</div>
+</div>
+</div>
+<!-- Node 5 -->
+<div class="w-64 glass-card p-md rounded-xl hover:scale-105 transition-transform cursor-pointer group">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">map</span>
+</div>
+<div>
+<span class="text-xs text-on-surface-variant font-bold uppercase tracking-widest block mb-1">05</span>
+<h3 class="font-title-md text-title-md text-on-surface">Map Search</h3>
+</div>
+</div>
+</div>
+</div>
+<!-- Row 4: Checkout Final -->
+<div class="z-10 w-full flex justify-center pb-md">
+<div class="w-72 glass-card p-md rounded-xl hover:scale-105 transition-transform cursor-pointer border-tertiary/30">
+<div class="flex items-center gap-md">
+<div class="w-14 h-14 rounded-lg bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">shopping_cart_checkout</span>
+</div>
+<div>
+<span class="text-xs text-tertiary font-bold uppercase tracking-widest block mb-1">06</span>
+<h3 class="font-title-md text-title-md text-on-surface">Toss Checkout</h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Background Atmospheric Decorations -->
+<div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 blur-[100px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-64 h-64 bg-tertiary/10 blur-[80px] rounded-full pointer-events-none"></div>
+</div>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="glass-card p-md rounded-xl">
+<p class="text-on-surface-variant text-sm mb-xs">Drop-off Rate</p>
+<div class="flex items-baseline gap-xs">
+<span class="text-headline-lg font-bold text-error">12.4%</span>
+<span class="material-symbols-outlined text-error text-sm">trending_up</span>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl">
+<p class="text-on-surface-variant text-sm mb-xs">Avg. Time to Pay</p>
+<div class="flex items-baseline gap-xs">
+<span class="text-headline-lg font-bold text-on-surface">42s</span>
+<span class="text-tertiary text-sm">-5s</span>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl">
+<p class="text-on-surface-variant text-sm mb-xs">Mobile Conversions</p>
+<div class="flex items-baseline gap-xs">
+<span class="text-headline-lg font-bold text-tertiary">89%</span>
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+</div>
+</div>
+<div class="glass-card p-md rounded-xl bg-primary/5">
+<p class="text-on-surface-variant text-sm mb-xs">Active Users</p>
+<div class="flex items-baseline gap-xs">
+<span class="text-headline-lg font-bold text-primary">1.2k</span>
+<span class="text-on-surface-variant text-xs">live</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Action for Canvas Control -->
+<div class="fixed bottom-lg right-lg flex flex-col gap-sm">
+<button class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-lg active:scale-95" title="Center View">
+<span class="material-symbols-outlined">center_focus_strong</span>
+</button>
+<button class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-lg active:scale-95" title="Zoom In">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-lg active:scale-95" title="Zoom Out">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+<script>
+        // Simple micro-interactions for the diagram
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.classList.add('scale-110');
+            });
+            card.addEventListener('mouseleave', () => {
+                const icon = card.querySelector('.material-symbols-outlined');
+                if (icon) icon.classList.remove('scale-110');
+            });
+        });
+    </script>
+</body></html>

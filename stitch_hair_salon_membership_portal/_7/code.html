@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>멤버십 충전 - Hair de View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#131b2e",
+                        "outline": "#76777d",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-container": "#76859b",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00",
+                        "secondary-fixed": "#ffdcc3",
+                        "secondary-container": "#fe932c",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#0d1c2f",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-primary-fixed": "#131b2e",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#c6c6cd",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#663500",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-dim": "#d8dadc",
+                        "primary-fixed-dim": "#bec6e0",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-highest": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "2xl": "1rem",
+                        "3xl": "1.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "24px",
+                        "unit": "8px",
+                        "stack-lg": "24px",
+                        "nav-bottom": "80px",
+                        "pay-bottom": "160px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-lg": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "title-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "600" }],
+                        "display-sm": ["36px", { "lineHeight": "44px", "letterSpacing": "0em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen relative pb-pay-bottom md:pb-0">
+<!-- TopAppBar -->
+<header class="fixed top-0 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50 bg-surface dark:bg-surface text-primary dark:text-on-surface flat no shadows docked full-width top-0">
+<button class="flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low dark:hover:bg-tertiary-container transition-colors active:opacity-80 active:scale-95 transition-all text-on-surface">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="font-title-md text-title-md font-bold text-on-surface dark:text-surface-bright">멤버십 충전</h1>
+<div class="w-10"></div> <!-- Spacer for centering -->
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile md:px-margin-desktop md:max-w-[600px] md:mx-auto pb-stack-lg">
+<div class="mb-stack-lg">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface mb-stack-sm">
+                어떤 멤버십으로<br>충전할까요?
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                더 큰 금액을 충전할수록 추가 적립 혜택이 커집니다.
+            </p>
+</div>
+<!-- Tier Grid/List -->
+<div class="flex flex-col gap-stack-md" id="tier-container">
+<!-- Silver Tier -->
+<button class="tier-card w-full text-left relative p-5 rounded-2xl border border-outline-variant bg-surface-container-lowest transition-all duration-200" onclick="selectTier('tier-silver', 100000)" type="button">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<span class="inline-block px-2 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-lg text-label-lg text-[12px] mb-2">Silver</span>
+<h3 class="font-title-md text-title-md text-on-surface">100,000원</h3>
+</div>
+<span class="check-icon hidden material-symbols-outlined text-primary filled">check_circle</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-md text-body-md text-[14px]">
+<span class="text-on-surface-variant">추가 적립 (10%)</span>
+<span class="text-primary font-medium">+10,000원</span>
+</div>
+<div class="w-full h-px bg-outline-variant opacity-30 my-1"></div>
+<div class="flex justify-between font-title-md text-title-md">
+<span class="text-on-surface">총 충전 금액</span>
+<span class="text-primary">110,000원</span>
+</div>
+</div>
+</button>
+<!-- Gold Tier (Best Value) -->
+<button class="tier-card w-full text-left relative p-5 rounded-2xl border border-outline-variant bg-surface-container-lowest transition-all duration-200 overflow-hidden" id="tier-gold" onclick="selectTier('tier-gold', 300000)" type="button">
+<!-- Best Value Badge -->
+<div class="absolute top-0 right-0 bg-secondary text-on-secondary font-label-lg text-label-lg text-[11px] px-3 py-1 rounded-bl-lg">
+                    BEST VALUE
+                </div>
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<span class="inline-block px-2 py-1 rounded-md bg-secondary-container text-on-secondary-container font-label-lg text-label-lg text-[12px] mb-2">Gold</span>
+<h3 class="font-title-md text-title-md text-on-surface">300,000원</h3>
+</div>
+<span class="check-icon hidden material-symbols-outlined text-primary filled mt-6">check_circle</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-md text-body-md text-[14px]">
+<span class="text-on-surface-variant">추가 적립 (15%)</span>
+<span class="text-secondary font-medium">+45,000원</span>
+</div>
+<div class="w-full h-px bg-outline-variant opacity-30 my-1"></div>
+<div class="flex justify-between font-title-md text-title-md">
+<span class="text-on-surface">총 충전 금액</span>
+<span class="text-primary">345,000원</span>
+</div>
+</div>
+</button>
+<!-- Platinum Tier -->
+<button class="tier-card w-full text-left relative p-5 rounded-2xl border border-outline-variant bg-surface-container-lowest transition-all duration-200" onclick="selectTier('tier-platinum', 500000)" type="button">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<span class="inline-block px-2 py-1 rounded-md bg-surface-container text-on-surface-variant font-label-lg text-label-lg text-[12px] mb-2">Platinum</span>
+<h3 class="font-title-md text-title-md text-on-surface">500,000원</h3>
+</div>
+<span class="check-icon hidden material-symbols-outlined text-primary filled">check_circle</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-md text-body-md text-[14px]">
+<span class="text-on-surface-variant">추가 적립 (20%)</span>
+<span class="text-primary font-medium">+100,000원</span>
+</div>
+<div class="w-full h-px bg-outline-variant opacity-30 my-1"></div>
+<div class="flex justify-between font-title-md text-title-md">
+<span class="text-on-surface">총 충전 금액</span>
+<span class="text-primary">600,000원</span>
+</div>
+</div>
+</button>
+<!-- VIP Tier -->
+<button class="tier-card w-full text-left relative p-5 rounded-2xl border border-outline-variant bg-surface-container-lowest transition-all duration-200" onclick="selectTier('tier-vip', 1000000)" type="button">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<span class="inline-block px-2 py-1 rounded-md bg-tertiary-container text-on-tertiary-container font-label-lg text-label-lg text-[12px] mb-2">VIP</span>
+<h3 class="font-title-md text-title-md text-on-surface">1,000,000원</h3>
+</div>
+<span class="check-icon hidden material-symbols-outlined text-primary filled">check_circle</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-body-md text-body-md text-[14px]">
+<span class="text-on-surface-variant">추가 적립 (30%)</span>
+<span class="text-primary font-medium">+300,000원</span>
+</div>
+<div class="w-full h-px bg-outline-variant opacity-30 my-1"></div>
+<div class="flex justify-between font-title-md text-title-md">
+<span class="text-on-surface">총 충전 금액</span>
+<span class="text-primary">1,300,000원</span>
+</div>
+</div>
+</button>
+</div>
+</main>
+<!-- Fixed Bottom Action Area (Above Nav on Mobile) -->
+<div class="fixed bottom-nav-bottom md:bottom-0 left-0 w-full px-margin-mobile py-4 bg-surface md:bg-transparent z-40 md:relative md:max-w-[600px] md:mx-auto md:px-0 md:py-stack-lg border-t border-surface-variant md:border-none shadow-[0_-8px_16px_-4px_rgba(0,0,0,0.02)] md:shadow-none">
+<button class="w-full rounded-full py-4 px-6 font-title-md text-title-md bg-surface-variant text-on-surface-variant transition-colors duration-200 opacity-60 cursor-not-allowed flex justify-center items-center gap-2" disabled="" id="pay-button">
+<span>충전 금액을 선택해주세요</span>
+</button>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface-container dark:bg-tertiary-container text-secondary dark:text-secondary-fixed-dim font-label-lg text-label-lg docked full-width bottom-0 rounded-t-xl border-t border-outline-variant dark:border-outline shadow-sm md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container px-5 py-1 hover:bg-surface-variant dark:hover:bg-on-tertiary-fixed-variant transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="text-[12px]">홈</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-tertiary-container px-5 py-1 hover:bg-surface-variant dark:hover:bg-on-tertiary-fixed-variant transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="receipt_long">receipt_long</span>
+<span class="text-[12px]">내역</span>
+</button>
+<!-- Active Tab: 충전 -->
+<button class="flex flex-col items-center justify-center bg-secondary-fixed dark:bg-secondary-container text-on-secondary-fixed dark:text-on-secondary-container rounded-full px-5 py-1 Active: scale-90 duration-200 transition-all">
+<span class="material-symbols-outlined mb-1 filled" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-[12px] font-bold">충전</span>
+</button>
+</nav>
+<script>
+        function selectTier(elementId, amount) {
+            // 1. Reset all cards
+            const allCards = document.querySelectorAll('.tier-card');
+            allCards.forEach(card => {
+                card.classList.remove('border-primary', 'bg-surface-container-low');
+                card.classList.add('border-outline-variant', 'bg-surface-container-lowest');
+                // Use a subtle inset shadow to simulate border thickness change without layout shift
+                card.style.boxShadow = 'none';
+                card.querySelector('.check-icon').classList.add('hidden');
+            });
+
+            // 2. Highlight selected card
+            const selectedCard = document.currentTarget || document.getElementById(elementId);
+            if(selectedCard) {
+                selectedCard.classList.remove('border-outline-variant', 'bg-surface-container-lowest');
+                selectedCard.classList.add('border-primary', 'bg-surface-container-low');
+                // Emulate a 2px border visually via inset box-shadow to prevent layout jitter
+                selectedCard.style.boxShadow = 'inset 0 0 0 1px #000000'; 
+                selectedCard.querySelector('.check-icon').classList.remove('hidden');
+            }
+
+            // 3. Update Pay Button
+            const payBtn = document.getElementById('pay-button');
+            payBtn.disabled = false;
+            payBtn.classList.remove('bg-surface-variant', 'text-on-surface-variant', 'opacity-60', 'cursor-not-allowed');
+            payBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-container', 'hover:text-on-primary-container');
+            
+            // Format number with commas
+            const formattedAmount = amount.toLocaleString('ko-KR');
+            payBtn.innerHTML = `<span>${formattedAmount}원 결제하기</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span>`;
+        }
+    </script>
+</body></html>

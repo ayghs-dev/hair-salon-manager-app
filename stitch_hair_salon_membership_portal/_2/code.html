@@ -1,0 +1,269 @@
+<!DOCTYPE html><html class="light" lang="ko"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Hair de View - Wallet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#131b2e",
+                        "outline": "#76777d",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-container": "#76859b",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface": "#f7f9fb",
+                        "on-error": "#ffffff",
+                        "secondary": "#904d00",
+                        "secondary-fixed": "#ffdcc3",
+                        "secondary-container": "#fe932c",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#0d1c2f",
+                        "tertiary": "#000000",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container": "#eceef0",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "on-primary-fixed": "#131b2e",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline-variant": "#c6c6cd",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-primary-container": "#7c839b",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-container": "#663500",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface-variant": "#45464d",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "surface-dim": "#d8dadc",
+                        "primary-fixed-dim": "#bec6e0",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-highest": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "24px",
+                        "unit": "8px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "600"}]
+                    },
+                    "keyframes": {
+                        "slideUpFade": {
+                            "0%": { "opacity": "0", "transform": "translateY(24px)" },
+                            "100%": { "opacity": "1", "transform": "translateY(0)" }
+                        },
+                        "bounceIn": {
+                            "0%": { "opacity": "0", "transform": "scale(0.8) translateY(20px)" },
+                            "60%": { "opacity": "1", "transform": "scale(1.05) translateY(-5px)" },
+                            "100%": { "opacity": "1", "transform": "scale(1) translateY(0)" }
+                        },
+                        "subtlePulse": {
+                            "0%, 100%": { "opacity": "1" },
+                            "50%": { "opacity": "0.85" }
+                        }
+                    },
+                    "animation": {
+                        "slide-up-fade": "slideUpFade 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards",
+                        "bounce-in": "bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+                        "subtle-pulse": "subtlePulse 3s ease-in-out infinite"
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen relative pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 bg-surface text-primary flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 z-50">
+<button class="w-10 h-10 flex items-center justify-center text-outline hover:bg-surface-container-low transition-colors rounded-full opacity-80 hover:scale-105 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="font-title-md text-title-md font-bold text-on-surface">
+            헤어더뷰 발산역점
+        </div>
+<button class="w-10 h-10 flex items-center justify-center text-outline hover:bg-surface-container-low transition-colors rounded-full hover:scale-105 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 px-margin-mobile md:px-margin-desktop max-w-[1200px] mx-auto flex flex-col gap-stack-lg motion-safe:animate-slide-up-fade motion-safe:opacity-0 motion-reduce:opacity-100">
+<!-- Membership Card (Hero) -->
+<section class="relative bg-primary-container rounded-[28px] p-stack-lg shadow-sm overflow-hidden text-on-primary hover:shadow-md transition-shadow duration-300">
+<!-- Decorative gradient orb -->
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-stack-md">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg px-3 py-1 bg-on-primary-fixed-variant/30 rounded-full">VIP MEMBER</span>
+<span class="material-symbols-outlined text-on-primary opacity-50" data-icon="diamond">diamond</span>
+</div>
+<div>
+<p class="font-body-md text-body-md opacity-80 mb-1">사용 가능 금액</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg">450,000 <span class="font-title-md text-title-md font-normal">KRW</span></h2>
+</div>
+<div class="mt-4 flex gap-4 text-on-primary/70 font-label-lg text-label-lg cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all duration-200 w-fit">
+<span>바코드 결제</span>
+<span class="material-symbols-outlined text-lg" data-icon="qr_code_scanner">qr_code_scanner</span>
+</div>
+</div>
+</section>
+<!-- Monthly Benefit Widget & Quick Actions (Bento Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Benefit Widget -->
+<div class="bg-surface-container rounded-xl p-stack-md shadow-sm border border-surface-variant flex flex-col justify-between motion-safe:animate-subtle-pulse hover:shadow-md transition-all duration-300 cursor-default">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-title-md text-title-md text-on-surface">이번 달 총 혜택</h3>
+<span class="material-symbols-outlined text-secondary" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="font-headline-lg-mobile text-headline-lg-mobile text-secondary-container mb-2">32,000 원</p>
+<div class="inline-flex items-center gap-1 bg-surface-container-high px-2 py-1 rounded-md font-label-lg text-label-lg text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_upward">arrow_upward</span>
+<span>15% 절감</span>
+</div>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="flex gap-gutter">
+<button class="flex-1 bg-primary text-on-primary rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm shadow-sm hover:opacity-90 hover:scale-[0.98] active:scale-95 transition-all duration-200">
+<div class="w-12 h-12 rounded-full bg-on-primary/10 flex items-center justify-center mb-2">
+<span class="material-symbols-outlined" data-icon="add_card">add_card</span>
+</div>
+<span class="font-title-md text-title-md">충전하기</span>
+</button>
+<button class="flex-1 bg-surface-container text-on-surface rounded-xl p-stack-md flex flex-col items-center justify-center gap-stack-sm border border-surface-variant shadow-sm hover:bg-surface-variant hover:scale-[0.98] active:scale-95 transition-all duration-200">
+<div class="w-12 h-12 rounded-full bg-surface flex items-center justify-center mb-2">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="send_money">send_money</span>
+</div>
+<span class="font-title-md text-title-md">양도하기</span>
+</button>
+</div>
+</section>
+<!-- Recent Activity Preview -->
+<section class="bg-surface-container-lowest rounded-xl p-stack-md shadow-sm border border-surface-variant/50 hover:shadow-md transition-shadow duration-300">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-title-md text-title-md text-on-surface">최근 내역</h3>
+<button class="font-label-lg text-label-lg text-outline flex items-center gap-1 hover:text-primary active:scale-95 transition-all duration-200">
+                    전체보기 <span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<div class="flex flex-col">
+<!-- Item 1 -->
+<div class="flex items-center justify-between py-3 border-b border-surface-variant/50 last:border-0 hover:bg-surface-container-low px-2 -mx-2 rounded-lg cursor-pointer transition-colors duration-200 active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="content_cut">content_cut</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">디자인 컷 (수석)</p>
+<p class="font-label-lg text-label-lg text-outline">10. 24 (화) 14:30</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface">-35,000 원</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between py-3 border-b border-surface-variant/50 last:border-0 hover:bg-surface-container-low px-2 -mx-2 rounded-lg cursor-pointer transition-colors duration-200 active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">프리미엄 두피 케어</p>
+<p class="font-label-lg text-label-lg text-outline">10. 10 (화) 11:00</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-on-surface">-80,000 원</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between py-3 border-b border-surface-variant/50 last:border-0 hover:bg-surface-container-low px-2 -mx-2 rounded-lg cursor-pointer transition-colors duration-200 active:scale-[0.99]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div>
+<p class="font-title-md text-title-md text-on-surface">회원권 50만 충전</p>
+<p class="font-label-lg text-label-lg text-outline">09. 15 (금) 16:20</p>
+</div>
+</div>
+<span class="font-title-md text-title-md text-tertiary-container">+500,000 원</span>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB for Support -->
+<button aria-label="1:1 Chat Support" class="fixed bottom-28 right-4 md:right-8 bg-tertiary-container text-on-tertiary-container w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm z-40 hover:bg-tertiary hover:scale-105 active:scale-95 transition-all duration-200 motion-safe:animate-bounce-in motion-safe:opacity-0 motion-reduce:opacity-100" style="animation-delay: 0.3s;">
+<span class="material-symbols-outlined" data-icon="chat_bubble" data-weight="fill">chat_bubble</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 pb-safe px-4 bg-surface-container docked full-width rounded-t-xl border-t border-outline-variant shadow-sm md:hidden">
+<!-- Active Tab: 홈 -->
+<button class="flex flex-col items-center justify-center bg-secondary-fixed text-on-secondary-fixed rounded-full px-5 py-1 scale-90 active:scale-95 duration-200 transition-all">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-lg text-label-lg mt-1">홈</span>
+</button>
+<!-- Inactive Tab: 내역 -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant hover:scale-105 active:scale-95 transition-all duration-200 rounded-full">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-label-lg text-label-lg mt-1">내역</span>
+</button>
+<!-- Inactive Tab: 충전 -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-variant hover:scale-105 active:scale-95 transition-all duration-200 rounded-full">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-lg text-label-lg mt-1">충전</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Vibe POS Scraper Extension",
+  "version": "1.0.0",
+  "description": "헤어짱/핸드SOS POS 매출 등록 시 Vibe 지갑 결제창을 플로팅하여 원클릭 차감을 지원합니다.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.hairzzang.com/*",
+    "*://*.handsos.com/*",
+    "http://localhost:3000/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.hairzzang.com/*",
+        "*://*.handsos.com/*",
+        "http://localhost:3000/*"
+      ],
+      "js": ["content.js"],
+      "css": ["floating.css"]
+    }
+  ]
+}

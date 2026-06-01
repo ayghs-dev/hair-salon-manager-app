@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0e12;
+            color: #e3e2e7;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(31, 31, 36, 0.8) 0%, rgba(26, 27, 32, 0.9) 100%);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .gradient-border {
+            position: relative;
+        }
+
+        .gradient-border::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 215, 155, 0.3), transparent 50%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 215, 155, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 155, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error-ruby": "#ffb4ab",
+                      "outline-variant": "#514532",
+                      "outline": "#9e8e78",
+                      "surface-container-highest": "#343439",
+                      "secondary-fixed": "#e3e1ec",
+                      "inverse-primary": "#7e5700",
+                      "primary-container": "#ffb300",
+                      "on-primary-container": "#6b4900",
+                      "inverse-on-surface": "#2f3035",
+                      "on-secondary-fixed-variant": "#46464e",
+                      "secondary-fixed-dim": "#c6c5cf",
+                      "primary-fixed": "#ffdeac",
+                      "surface-container": "#1f1f24",
+                      "surface-variant": "#343439",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#e3e2e7",
+                      "on-tertiary-fixed": "#1a1b24",
+                      "gold-glint": "#ffd79b",
+                      "background": "#121317",
+                      "surface-tint": "#ffba38",
+                      "inverse-surface": "#e3e2e7",
+                      "on-surface": "#e3e2e7",
+                      "secondary-container": "#4a4b53",
+                      "on-primary-fixed": "#281900",
+                      "error-container": "#93000a",
+                      "primary": "#ffd79b",
+                      "tertiary-fixed-dim": "#c6c5d2",
+                      "on-tertiary-fixed-variant": "#454651",
+                      "on-surface-variant": "#d6c4ac",
+                      "surface-container-low": "#1a1b20",
+                      "secondary": "#c6c5cf",
+                      "success-emerald": "#4ade80",
+                      "on-secondary-container": "#bcbbc5",
+                      "on-error": "#690005",
+                      "tertiary": "#dddce9",
+                      "surface-dim": "#121317",
+                      "on-secondary-fixed": "#1a1b22",
+                      "surface-container-lowest": "#0d0e12",
+                      "on-secondary": "#2f3038",
+                      "tertiary-container": "#c1c0cd",
+                      "error": "#ffb4ab",
+                      "surface-obsidian": "#0d0e12",
+                      "primary-fixed-dim": "#ffba38",
+                      "tertiary-fixed": "#e2e1ef",
+                      "on-tertiary": "#2f303a",
+                      "surface-bright": "#38393d",
+                      "on-tertiary-container": "#4e4e59",
+                      "on-primary": "#432c00",
+                      "surface": "#121317",
+                      "surface-container-high": "#292a2e",
+                      "on-primary-fixed-variant": "#604100"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "container-max": "1440px",
+                      "unit": "8px",
+                      "margin-mobile": "16px",
+                      "margin-desktop": "40px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "caption-caps": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "caption-caps": ["10px", {"lineHeight": "12px", "letterSpacing": "0.2em", "fontWeight": "800"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface-obsidian text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-obsidian/80 backdrop-blur-xl border-r border-outline-variant/30 shadow-2xl flex flex-col py-8 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-gold-glint tracking-wider">Obsidian Reserve</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant/60 font-bold mt-1">Elite Salon Management</p>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span class="font-label-lg text-label-lg">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary border-r-2 border-primary bg-primary/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-lg text-label-lg">Customer Manager</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-lg">account_balance_wallet</span>
+<span class="font-label-lg text-label-lg">Ledger</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-lg">point_of_sale</span>
+<span class="font-label-lg text-label-lg">POS Config</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest/50 transition-all duration-300 group" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant/20">
+<img alt="Manager Profile" class="w-10 h-10 rounded-full object-cover grayscale" data-alt="A professional male salon manager portrait with a sharp suit, looking confident and sophisticated, in a high-end luxury hair salon background with warm atmospheric lighting. The image uses a cinematic shallow depth of field, focusing on his face with subtle golden lighting highlights to match the Obsidian Reserve brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSz_2niu_04BGqzXVhIdNc_UQQlNFpsdHIn6dbD9Z2FIJaYp4HAPN5UXv6n-DkkJui__Oy-z5i8FTBsBpw6ewrGG36MswWVAajXdEMoaDsdy385DKOeD5_ugqaZpx47VWv1An8VVdSYAkf2DT7cHBspyiPzStoyI7PEU8qS-bdUDDrTYWUz1YsyvNQBMhHv5o1iAnCdBW6OBu6Vq7jwVJrlNPQ92gaOEE8gbAqHWX0oHaXkwroHOcu9yLodjr6Cqa9yOXmtire-Sg"/>
+<div class="overflow-hidden">
+<p class="font-label-lg text-label-lg truncate">Marcus Thorne</p>
+<p class="text-[10px] text-on-surface-variant truncate">Master Director</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 right-0 w-[calc(100%-256px)] h-16 bg-surface-obsidian/50 backdrop-blur-md border-b border-outline-variant/20 flex justify-between items-center px-gutter z-40 ml-64">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full h-10 pl-12 pr-4 bg-surface-container-lowest border border-outline-variant/30 rounded-full text-body-sm focus:outline-none focus:border-primary/50 transition-colors" placeholder="Search customer by name or phone..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-64 pt-24 pb-12 px-gutter min-h-screen">
+<div class="max-w-[1440px] mx-auto space-y-8">
+<!-- Profile Header Section -->
+<section class="glass-card gradient-border p-8 rounded-[2rem] flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+<div class="flex items-center gap-8">
+<div class="relative">
+<div class="w-32 h-32 rounded-full p-1 bg-gradient-to-tr from-primary to-transparent">
+<img alt="Yoo Ji-eun" class="w-full h-full rounded-full object-cover border-4 border-surface-obsidian" data-alt="A close-up high-fashion portrait of a young elegant Korean woman named Yoo Ji-eun with perfectly styled long black hair. She is sitting in a luxury salon environment with warm, moody lighting that casts soft golden glows on her skin. The aesthetic is extremely high-end, matching a dark glassmorphism UI theme with deep shadows and sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5mX1Ta5Lm2zw4yFooIwqCuGWjerUXTXuii1vK490-GZ30sB9kAu7eJsrB54FovZnBW33HREuWua_h2W6DREAhbbQ8ou8XBNf7elkRMiTevQNDqqJkpF6_SCvSvaYvEyljO5HtNwZACden4SI7e6h7H9Ka-moz1igDoEH3hefN0UXq42ElajDA5Z2UCe9gOT6-quhQUHGSVSuajpkdn88JQXhIzJfDSeqmn7hjvrIT8HpKDjjjUxI7OhcxV9_IBrcnNRSPIxCnPlg"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase shadow-lg">
+                            Gold
+                        </div>
+</div>
+<div>
+<div class="flex items-center gap-4 mb-2">
+<h2 class="font-headline-lg text-headline-lg">Yoo Ji-eun</h2>
+<span class="px-3 py-1 bg-primary/10 border border-primary/20 rounded text-primary text-[10px] font-bold tracking-widest uppercase">VIP</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">call</span>
+<span class="font-body-md text-body-md">010-4829-1055</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="font-body-sm text-body-sm">Last Visit: Oct 24, 2023</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 text-right min-w-[240px]">
+<p class="text-[10px] font-bold tracking-[0.2em] text-on-surface-variant/60 uppercase mb-2">Current Balance</p>
+<p class="text-4xl font-bold text-primary tracking-tight">₩450,000</p>
+<button class="mt-4 w-full py-2 bg-primary text-on-primary rounded-full font-label-lg text-label-lg hover:brightness-110 transition-all active:scale-95">
+                        Charge Balance
+                    </button>
+</div>
+</section>
+<!-- Membership & Controls Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Controls & History -->
+<div class="lg:col-span-8 space-y-8">
+<!-- Membership Controls -->
+<section class="glass-card gradient-border p-6 rounded-3xl">
+<h3 class="font-headline-sm text-headline-sm mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">military_tech</span>
+                            Tier Management
+                        </h3>
+<div class="grid grid-cols-3 gap-4">
+<button class="group p-4 rounded-2xl border border-outline-variant/20 bg-surface-container-low hover:border-white transition-all duration-300 text-left">
+<div class="w-10 h-10 rounded-lg bg-zinc-900 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-zinc-400">diamond</span>
+</div>
+<p class="font-label-lg text-label-lg">Black</p>
+<p class="text-xs text-on-surface-variant mt-1">Exclusive Tier</p>
+</button>
+<button class="group p-4 rounded-2xl border border-outline-variant/20 bg-surface-container-low hover:border-purple-400 transition-all duration-300 text-left">
+<div class="w-10 h-10 rounded-lg bg-purple-900/30 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-purple-400">workspace_premium</span>
+</div>
+<p class="font-label-lg text-label-lg">Purple</p>
+<p class="text-xs text-on-surface-variant mt-1">Premium Tier</p>
+</button>
+<button class="group p-4 rounded-2xl border border-outline-variant/20 bg-surface-container-low hover:border-red-400 transition-all duration-300 text-left">
+<div class="w-10 h-10 rounded-lg bg-red-900/30 flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-red-400">grade</span>
+</div>
+<p class="font-label-lg text-label-lg">Red</p>
+<p class="text-xs text-on-surface-variant mt-1">Standard Tier</p>
+</button>
+</div>
+</section>
+<!-- Treatment History -->
+<section class="glass-card gradient-border rounded-3xl overflow-hidden">
+<div class="p-6 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">history_edu</span>
+                                Treatment History
+                            </h3>
+<button class="text-primary text-label-md font-label-md hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-highest/30">
+<tr>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Service</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant">Designer</th>
+<th class="px-6 py-4 font-label-lg text-label-lg text-on-surface-variant text-right">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-container-highest/10 transition-colors">
+<td class="px-6 py-5">
+<p class="font-label-lg text-label-lg">Design Cut</p>
+<p class="text-xs text-on-surface-variant">Signature styling with wash</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] text-primary font-bold">SY</div>
+<span class="font-body-md text-body-md">Designer Soyoung</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-body-sm text-body-sm text-on-surface-variant">2023.10.24</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/10 transition-colors">
+<td class="px-6 py-5">
+<p class="font-label-lg text-label-lg">Premium Scalp Spa</p>
+<p class="text-xs text-on-surface-variant">Volcanic clay &amp; Oxygen treatment</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] text-primary font-bold">MK</div>
+<span class="font-body-md text-body-md">Director Mark</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-body-sm text-body-sm text-on-surface-variant">2023.09.15</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/10 transition-colors">
+<td class="px-6 py-5">
+<p class="font-label-lg text-label-lg">Digital Perm</p>
+<p class="text-xs text-on-surface-variant">S-curl setting perm</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center text-[10px] text-primary font-bold">SY</div>
+<span class="font-body-md text-body-md">Designer Soyoung</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-body-sm text-body-sm text-on-surface-variant">2023.07.22</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column: Balance & Notes -->
+<div class="lg:col-span-4 space-y-8">
+<!-- Balance Logs -->
+<section class="glass-card gradient-border p-6 rounded-3xl h-fit">
+<h3 class="font-headline-sm text-headline-sm mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">payments</span>
+                            Ledger Summary
+                        </h3>
+<div class="space-y-4 max-h-[320px] overflow-y-auto pr-2 custom-scrollbar">
+<div class="flex items-center justify-between p-4 rounded-2xl bg-surface-container-lowest border border-success-emerald/20">
+<div>
+<p class="font-label-lg text-label-lg text-success-emerald">+₩500,000</p>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest mt-1">Balance Charge</p>
+</div>
+<p class="text-[10px] text-on-surface-variant">Oct 24</p>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-surface-container-lowest border border-error-ruby/20">
+<div>
+<p class="font-label-lg text-label-lg text-error-ruby">-₩35,000</p>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest mt-1">Service Deduction</p>
+</div>
+<p class="text-[10px] text-on-surface-variant">Oct 24</p>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-surface-container-lowest border border-error-ruby/20">
+<div>
+<p class="font-label-lg text-label-lg text-error-ruby">-₩120,000</p>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest mt-1">Treatment Fee</p>
+</div>
+<p class="text-[10px] text-on-surface-variant">Sep 15</p>
+</div>
+</div>
+</section>
+<!-- Staff Notes -->
+<section class="glass-card gradient-border p-6 rounded-3xl h-fit">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">description</span>
+                                Internal Notes
+                            </h3>
+<button class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="p-4 rounded-2xl bg-surface-container-high relative">
+<p class="text-body-sm italic text-on-surface-variant">"Sensitive scalp. Prefers organic shampoo only. Avoid direct hot air on the crown area."</p>
+<div class="mt-3 flex items-center gap-2">
+<div class="w-4 h-4 rounded-full bg-gold-glint"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">Designer Soyoung • Oct 24</span>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-high relative">
+<p class="text-body-sm italic text-on-surface-variant">"Prefers quiet appointments. Offer Earl Grey tea without sugar."</p>
+<div class="mt-3 flex items-center gap-2">
+<div class="w-4 h-4 rounded-full bg-gold-glint/50"></div>
+<span class="text-[10px] font-bold text-on-surface-variant">Concierge Kim • Sep 15</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.98)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simulating tier selection
+        const tierButtons = document.querySelectorAll('.grid-cols-3 button');
+        tierButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tierButtons.forEach(b => b.classList.remove('border-white', 'border-primary', 'bg-primary/5'));
+                btn.classList.add('border-primary', 'bg-primary/5');
+            });
+        });
+    </script>
+</body></html>

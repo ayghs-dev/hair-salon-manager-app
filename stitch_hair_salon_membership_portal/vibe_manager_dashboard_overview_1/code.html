@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luxe Management - Salon Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #031427; /* Level 0 Floor */
+            color: #d3e4fe;
+            margin: 0;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: #1a1b20; /* Level 1 Surface */
+            border: 1px solid #2d2e35;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+        }
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(255, 179, 0, 0.15);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#0b1c30",
+                      "on-tertiary-container": "#00566a",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#233143",
+                      "on-error-container": "#ffdad6",
+                      "secondary-container": "#39485a",
+                      "primary": "#ffd79b",
+                      "secondary-fixed": "#d4e4fa",
+                      "on-secondary-fixed": "#0d1c2d",
+                      "on-secondary-container": "#a7b6cc",
+                      "surface-dim": "#031427",
+                      "on-primary-fixed-variant": "#604100",
+                      "on-background": "#d3e4fe",
+                      "surface-bright": "#2a3a4f",
+                      "primary-container": "#ffb300",
+                      "on-surface": "#d3e4fe",
+                      "on-primary-container": "#6b4900",
+                      "tertiary-fixed": "#b5ebff",
+                      "on-primary": "#432c00",
+                      "surface-variant": "#26364a",
+                      "tertiary-fixed-dim": "#43d6ff",
+                      "secondary": "#b9c8de",
+                      "surface-container-high": "#1b2b3f",
+                      "tertiary-container": "#00d2fe",
+                      "secondary-fixed-dim": "#b9c8de",
+                      "surface": "#031427",
+                      "primary-fixed-dim": "#ffba38",
+                      "tertiary": "#a4e7ff",
+                      "on-surface-variant": "#d6c4ac",
+                      "on-tertiary-fixed": "#001f28",
+                      "surface-container-highest": "#26364a",
+                      "surface-tint": "#ffba38",
+                      "on-tertiary-fixed-variant": "#004e60",
+                      "on-primary-fixed": "#281900",
+                      "background": "#031427",
+                      "outline-variant": "#514532",
+                      "surface-container": "#102034",
+                      "on-tertiary": "#003543",
+                      "on-secondary-fixed-variant": "#39485a",
+                      "inverse-primary": "#7e5700",
+                      "error-container": "#93000a",
+                      "primary-fixed": "#ffdeac",
+                      "inverse-on-surface": "#213145",
+                      "outline": "#9e8e78",
+                      "surface-container-lowest": "#000f21",
+                      "on-error": "#690005",
+                      "inverse-surface": "#d3e4fe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "40px",
+                      "xl": "64px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "md": "24px",
+                      "gutter": "24px",
+                      "margin-desktop": "32px"
+              },
+              "fontFamily": {
+                      "mono-data": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="dark overflow-hidden">
+<!-- Shell Layout -->
+<div class="flex h-screen w-full overflow-hidden">
+<!-- SideNavBar -->
+<aside class="w-[280px] h-full fixed left-0 top-0 bg-surface flex flex-col py-md z-50">
+<div class="px-md mb-lg">
+<div class="flex items-center gap-3 mb-base">
+<img alt="Salon Logo" class="w-10 h-10 rounded-lg" data-alt="A stylized geometric logo for a luxury hair salon, featuring abstract minimalist shapes in gold and obsidian. The design is modern, clean, and symmetrical, reflecting a high-end corporate identity. The background is a deep matte charcoal with subtle gold highlights to imply premium quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9-2NafqjX-Kf13Qg6Asf4zmuscGaQ-IMR59SIaHZt51oeDTCGuM39qxenu31OF0eq8iG2a_SlQx0_FlBq700AYGCmwSu9-Jv4qXxSXVUrS9E8Z0CKqXZRKCoudrdr204n5VzvA25SrnnS89E8CxWcNLyLj2lY4zFXKrChefAwN0aygmzvg6cRrd7dBnB7FUM1dUwv1HTHM3uaK3OrZ2PSVft-tuWv33ef2c6ZjbrIGrbtYBLEG8CdfgnUMKGl2NeQrs8gSD_62I4"/>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Luxe Management</h1>
+<p class="font-label-md text-label-md text-secondary opacity-70">Premium Salon B2B</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-2">
+<!-- Dashboard Active -->
+<a class="border-l-4 border-primary text-primary bg-surface-container-high flex items-center gap-4 p-4 font-label-md transition-all duration-150 scale-[0.99]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+                    Dashboard
+                </a>
+<a class="text-secondary p-4 flex items-center gap-4 font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+                    Customer Manager
+                </a>
+<a class="text-secondary p-4 flex items-center gap-4 font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                    Ledger
+                </a>
+<a class="text-secondary p-4 flex items-center gap-4 font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">point_of_sale</span>
+                    POS Config
+                </a>
+<a class="text-secondary p-4 flex items-center gap-4 font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+<div class="mt-auto px-sm border-t border-outline-variant/30 pt-md">
+<a class="text-secondary p-4 flex items-center gap-4 font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+                    Profile
+                </a>
+<a class="text-secondary p-4 flex items-center gap-4 font-label-md hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] w-[calc(100%-280px)] h-full flex flex-col overflow-y-auto">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center h-16 px-xl bg-surface-container-low border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center bg-surface-container rounded-full px-4 py-1.5 w-96 border border-outline-variant/50">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none text-body-md focus:ring-0 text-on-surface placeholder-on-surface-variant/50 w-full" placeholder="고객명, 연락처, 시술내역 검색..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<button class="relative text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary-container rounded-full"></span>
+</button>
+<div class="flex items-center gap-3">
+<div class="text-right hidden lg:block">
+<p class="font-label-md text-on-surface font-bold">Manager</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest">Administrator</p>
+</div>
+<img alt="Manager Avatar" class="w-10 h-10 rounded-full border border-primary/30" data-alt="A professional avatar of a salon manager, dressed in a sleek charcoal uniform. The style is modern 3D vector art with soft lighting and a sophisticated aesthetic. The background is a clean, dark blue gradient that complements the overall premium dashboard design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArJJJaPKGaqzu9--C5Dy3-FG8M1WsXc8PZ6LtuhUXACn9yXYTaSweLPudQETxh-JRJeDt5N7X8CxUXX7rjSauHd1778JvdRnhleLjdNaNiUcBC_bE-0zW4cPE-ta8esviL-iEJG3FSBDLk1psxARZl8S1Sbi6SKqzg4tzUjAAoU6ogFGXWaAHCQ4o18rqI2KVI-JywKKlO9urb_kkB_fZf7q8I3SxYmgORI2CMd__uFLhirosWrQmTNVpDDRNeATmD-EAzfT1vDk0"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-lg space-y-lg max-w-[1440px] mx-auto w-full">
+<!-- Page Title -->
+<div class="flex justify-between items-end">
+<div>
+<p class="text-primary font-label-md tracking-[0.2em] uppercase mb-1">Business Overview</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">대시보드 실적 현황</h2>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high border border-outline-variant text-on-surface font-label-md rounded-lg hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                            오늘 (2024.05.23)
+                        </button>
+</div>
+</div>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Daily Sales -->
+<div class="glass-card p-xl rounded-xl group hover:border-primary/50 transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-primary-container/10 rounded-lg text-primary-container group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="px-2 py-1 bg-surface-container-highest text-primary font-label-md rounded border border-primary/20">LIVE</span>
+</div>
+<p class="font-label-md text-on-surface-variant mb-2">일일 매출</p>
+<div class="flex items-baseline gap-1">
+<h3 class="font-display-lg text-display-lg text-on-surface">₩3,240,000</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 text-[#00d2fe]">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+<span class="font-mono-data text-mono-data">+12.4% vs 어제</span>
+</div>
+</div>
+<!-- Balance Deductions -->
+<div class="glass-card p-xl rounded-xl group hover:border-primary/50 transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-tertiary-container/10 rounded-lg text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+</div>
+<p class="font-label-md text-on-surface-variant mb-2">총 잔액 차감</p>
+<div class="flex items-baseline gap-1">
+<h3 class="font-display-lg text-display-lg text-on-surface">₩450,000</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<span class="font-mono-data text-mono-data">금일 14건 처리됨</span>
+</div>
+</div>
+<!-- Kakao Savings -->
+<div class="glass-card p-xl rounded-xl gold-glow border-primary/30 group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-primary-container text-on-primary rounded-lg shadow-lg">
+<span class="material-symbols-outlined">savings</span>
+</div>
+<span class="px-2 py-1 bg-primary text-on-primary font-bold text-[10px] rounded tracking-widest">ROI</span>
+</div>
+<p class="font-label-md text-on-surface-variant mb-2">카카오 알림 절감</p>
+<div class="flex items-baseline gap-1">
+<h3 class="font-display-lg text-display-lg text-primary">₩128,000</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-mono-data text-mono-data">자동화 효율 94% 달성</span>
+</div>
+</div>
+</div>
+<!-- Queue Table Section -->
+<section class="glass-card rounded-xl overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center bg-surface-container-high/50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">notifications_active</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">잔액 부족 알림 큐</h3>
+</div>
+<button class="text-primary font-label-md hover:underline">전체 알림 발송</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant border-b border-outline-variant">
+<th class="p-4 font-label-md uppercase tracking-wider">고객명</th>
+<th class="p-4 font-label-md uppercase tracking-wider">현재 잔액</th>
+<th class="p-4 font-label-md uppercase tracking-wider">최근 방문일</th>
+<th class="p-4 font-label-md uppercase tracking-wider text-center">알림 상태</th>
+<th class="p-4 font-label-md uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-highest transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary border border-outline-variant">유</div>
+<span class="text-on-surface font-body-lg">유지은</span>
+</div>
+</td>
+<td class="p-4 font-mono-data text-on-surface">₩24,000</td>
+<td class="p-4 text-on-surface-variant font-body-md">3일 전 (05/20)</td>
+<td class="p-4">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-error-container/20 text-error border border-error/30 rounded-full text-[11px] font-bold">임계치 미달</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md hover:scale-105 transition-transform active:scale-95">알림 발송</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-highest transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary border border-outline-variant">김</div>
+<span class="text-on-surface font-body-lg">김민준</span>
+</div>
+</td>
+<td class="p-4 font-mono-data text-on-surface">₩12,500</td>
+<td class="p-4 text-on-surface-variant font-body-md">1주일 전 (05/16)</td>
+<td class="p-4">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-error-container/20 text-error border border-error/30 rounded-full text-[11px] font-bold">충전 권장</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md hover:scale-105 transition-transform active:scale-95">알림 발송</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-highest transition-colors group">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center font-bold text-primary border border-outline-variant">박</div>
+<span class="text-on-surface font-body-lg">박수진</span>
+</div>
+</td>
+<td class="p-4 font-mono-data text-on-surface">₩45,000</td>
+<td class="p-4 text-on-surface-variant font-body-md">2일 전 (05/21)</td>
+<td class="p-4">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-secondary-container/20 text-secondary border border-secondary/30 rounded-full text-[11px] font-bold">주의 요망</span>
+</div>
+</td>
+<td class="p-4 text-right">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md hover:scale-105 transition-transform active:scale-95">알림 발송</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Footer High-end Pattern -->
+<div class="flex gap-gutter">
+<div class="flex-1 glass-card p-6 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface font-bold">월간 시뮬레이션</h4>
+<p class="text-on-surface-variant text-xs">현재 추세 유지 시 예상 매출 ₩85.2M</p>
+</div>
+</div>
+<button class="text-on-surface font-label-md border border-outline-variant px-4 py-2 rounded-lg hover:bg-surface-variant">자세히 보기</button>
+</div>
+<div class="w-1/3 glass-card p-6 rounded-xl flex flex-col justify-center">
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">System Health</p>
+<div class="flex items-center gap-2">
+<div class="flex gap-1">
+<div class="w-1.5 h-6 bg-primary/20 rounded-full"></div>
+<div class="w-1.5 h-8 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-10 bg-primary/60 rounded-full"></div>
+<div class="w-1.5 h-12 bg-primary rounded-full"></div>
+<div class="w-1.5 h-9 bg-primary/50 rounded-full"></div>
+</div>
+<span class="text-body-md font-mono-data text-primary ml-2">Secure Link Active</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                let ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => { ripple.remove(); }, 600);
+            });
+        });
+    </script>
+<style>
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            border-radius: 50%;
+            animation: ripple-effect 0.6s linear;
+            width: 5px;
+            height: 5px;
+        }
+        @keyframes ripple-effect {
+            from { width: 0; height: 0; opacity: 0.5; }
+            to { width: 300px; height: 300px; opacity: 0; }
+        }
+    </style>
+</body></html>

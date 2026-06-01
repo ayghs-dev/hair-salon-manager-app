@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Home, History, Wallet, User, Bell, ChevronRight, Plus, 
   CreditCard, Send, Headphones, Sparkles, TrendingUp, Search, 
@@ -90,27 +90,105 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // Unsynced POS queue mock
   const [unsyncedPOSCount, setUnsyncedPOSCount] = useState<number>(3);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
+  const [agentConnected, setAgentConnected] = useState<boolean>(false);
+  
+  // Test states for local extension sandbox
+  const [testPhone, setTestPhone] = useState<string>('01012345678');
+  const [testPrice, setTestPrice] = useState<string>('120000');
+  const [testResult, setTestResult] = useState<string>('');
+
+  // Check local agent connection and poll for pending deductions
+  useEffect(() => {
+    const checkAgentStatus = async () => {
+      try {
+        const res = await fetch('http://localhost:8080/status');
+        const data = await res.json();
+        if (data.status === 'running') {
+          setAgentConnected(true);
+        } else {
+          setAgentConnected(false);
+        }
+      } catch (err) {
+        setAgentConnected(false);
+      }
+    };
+
+    const checkPendingDeductions = async () => {
+      try {
+        const res = await fetch('http://localhost:3000/api/v1/ledger/pending-deductions');
+        const deductions = await res.json();
+        if (Array.isArray(deductions) && deductions.length > 0) {
+          deductions.forEach(deduction => {
+            const amount = deduction.amount;
+            const phone = deduction.phone;
+            
+            setUserBalance(prev => {
+              const newBal = prev - amount;
+              const newTx = {
+                id: 't_ext_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                type: 'usage' as const,
+                amount: amount,
+                balanceAfter: newBal,
+                date: new Date().toLocaleDateString('ko-KR').replace(/ /g, '').slice(0, -1),
+                description: `크롬 익스텐션 정산 차감 (연락처: ${phone})`,
+              };
+              setTransactions(prevTx => [newTx, ...prevTx]);
+              return newBal;
+            });
+          });
+        }
+      } catch (err) {
+        // Ignore polling errors
+      }
+    };
+
+    checkAgentStatus();
+    checkPendingDeductions();
+
+    const agentInterval = setInterval(checkAgentStatus, 5000);
+    const deductionInterval = setInterval(checkPendingDeductions, 2000);
+
+    return () => {
+      clearInterval(agentInterval);
+      clearInterval(deductionInterval);
+    };
+  }, [setUserBalance, setTransactions]);
 
   // Run POS Sync macro animation
-  const runPOSSync = () => {
+  const runPOSSync = async () => {
     if (unsyncedPOSCount === 0) return;
     setIsSyncing(true);
-    setTimeout(() => {
-      setUnsyncedPOSCount(0);
+    try {
+      const res = await fetch('http://localhost:8080/sync', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ count: unsyncedPOSCount })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setUnsyncedPOSCount(0);
+        
+        const newTx = {
+          id: 't_sync_' + Date.now(),
+          type: 'usage' as const,
+          amount: 0,
+          balanceAfter: userBalance,
+          date: new Date().toLocaleDateString('ko-KR').replace(/ /g, '').slice(0, -1),
+          description: '헤어짱 POS 동기화 일괄 승인 완료 (매크로 싱크)',
+        };
+        setTransactions(prev => [newTx, ...prev]);
+        alert(`[Windows Agent Sync 완료]\n\n로컬 에이전트가 레거시 POS(헤어짱) 입력폼 제어 타이핑 매크로를 성공적으로 송출했습니다.\n\n출력 결과:\n${data.log}`);
+      } else {
+        alert('POS 동기화 실패: ' + data.message);
+      }
+    } catch (err) {
+      console.error(err);
+      alert('❌ Vibe Windows Agent가 연결되어 있지 않습니다. 로컬 에이전트(node vibe-local-agent/agent.js)가 실행 중인지 확인하세요.');
+    } finally {
       setIsSyncing(false);
-      
-      // Also add POS sync event log
-      const newTx = {
-        id: 't_sync_' + Date.now(),
-        type: 'usage' as const,
-        amount: 0,
-        balanceAfter: userBalance,
-        date: new Date().toLocaleDateString('ko-KR').replace(/ /g, '').slice(0, -1),
-        description: '헤어짱 POS 동기화 일괄 승인 완료 (매크로 싱크)',
-      };
-      setTransactions(prev => [newTx, ...prev]);
-      alert('오프라인 POS(헤어짱/핸드SOS) 대장에 3건의 회원권 정산 매출 일괄 싱크(Macro Auto-Type)가 완벽히 완료되었습니다.');
-    }, 2000);
+    }
   };
 
   // Submit Kakao low-balance alert
@@ -496,8 +574,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                   <div className="bg-[#f7f9fb] rounded-lg p-3 border border-[#e2e8f0] mb-4">
                     <div className="flex justify-between items-center mb-1">
-                      <span className="text-xs font-bold text-[#191c1e]">POS 연결 장비: 정상 가동 중</span>
-                      <span className="text-emerald-600 font-mono text-[10px] font-bold">Active</span>
+                      <span className="text-xs font-bold text-[#191c1e]">
+                        Vibe Windows Agent: {agentConnected ? '연결됨 (정상 가동)' : '연결 안 됨 (대기)'}
+                      </span>
+                      <span className={`${agentConnected ? 'text-emerald-600 animate-pulse' : 'text-rose-500'} font-mono text-[10px] font-bold`}>
+                        {agentConnected ? 'Active' : 'Offline'}
+                      </span>
                     </div>
                     <span className="text-[9px] text-[#76777d] uppercase block mt-2">최종 동기화 일시</span>
                     <span className="text-xs text-[#0f172a] block mt-0.5">오늘 17:40 PM</span>
@@ -987,6 +1069,74 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
 
             </div>
+
+            {/* Local Sandbox Testing Form */}
+            <div className="bg-white border border-[#e2e8f0] rounded-xl p-5 space-y-4 shadow-sm mt-6">
+              <div className="border-b border-[#e2e8f0] pb-2">
+                <h3 className="text-xs font-bold text-[#0f172a] uppercase tracking-wider flex items-center gap-2">
+                  <Monitor size={14} className="text-indigo-600" />
+                  크롬 익스텐션 & POS 연동 로컬 테스트 샌드박스
+                </h3>
+                <p className="text-[10px] text-[#76777d] mt-0.5">
+                  이 영역은 크롬 익스텐션의 DOM 스크래핑 및 지갑 차감 연동을 로컬 환경(localhost:3000)에서 검증하기 위한 가상 POS 입력 폼입니다.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div className="space-y-1">
+                  <span className="text-[10px] text-[#76777d] uppercase font-bold text-slate-500">고객 연락처 (전화번호)</span>
+                  <input 
+                    id="vibe-pos-test-phone"
+                    type="text" 
+                    value={testPhone}
+                    onChange={(e) => setTestPhone(e.target.value)}
+                    placeholder="01012345678"
+                    className="w-full bg-[#f7f9fb] border border-[#e2e8f0] rounded p-2 text-[#191c1e] font-mono text-xs focus:outline-none focus:border-[#0f172a]" 
+                  />
+                </div>
+                
+                <div className="space-y-1">
+                  <span className="text-[10px] text-[#76777d] uppercase font-bold text-slate-500">청구 시술 금액 (₩)</span>
+                  <input 
+                    id="vibe-pos-test-price"
+                    type="text" 
+                    value={testPrice}
+                    onChange={(e) => setTestPrice(e.target.value)}
+                    placeholder="120000"
+                    className="w-full bg-[#f7f9fb] border border-[#e2e8f0] rounded p-2 text-[#191c1e] font-mono text-xs focus:outline-none focus:border-[#0f172a]" 
+                  />
+                </div>
+
+                <div className="flex items-end">
+                  <button 
+                    id="vibe-pos-test-submit"
+                    onClick={() => {
+                      setTestResult(`[POS] 승인 요청 전송 - 고객: ${testPhone}, 금액: ₩${parseInt(testPrice || '0').toLocaleString()}원`);
+                      alert(`[Legacy POS] 매출 저장(승인) 버튼 클릭 이벤트가 실행되었습니다. POS 매출 등록이 최종 완료되었습니다.`);
+                    }}
+                    className="w-full py-2 bg-[#0f172a] hover:bg-[#0f172a]/90 text-white font-bold rounded text-xs duration-200 transition-colors"
+                  >
+                    Legacy POS 저장 (최종 승인)
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-3 bg-[#f8fafc] rounded-lg border border-[#e2e8f0] text-xs space-y-2">
+                <span className="text-[#0f172a] font-bold block text-slate-800">👉 테스트 가이드라인:</span>
+                <ol className="list-decimal list-inside space-y-1 text-[#45464d] leading-relaxed">
+                  <li>
+                    익스텐션 폴더(<code className="bg-white border border-[#e2e8f0] px-1 py-0.5 rounded font-mono text-indigo-600">vibe-chrome-extension/</code>)를 크롬 브라우저의 <code className="font-mono text-indigo-600">chrome://extensions</code>(개발자 모드 활성화)에서 <strong>'압축해제된 확장 프로그램 로드(Load unpacked)'</strong>로 추가합니다.
+                  </li>
+                  <li>
+                    여기에 고객 연락처와 시술 금액을 입력하면, 크롬 익스텐션이 DOM 변경을 자동 감지하여 화면 우측 하단에 <strong>'Vibe POS 연동' 팝업 카드</strong>를 주입합니다.
+                  </li>
+                  <li>
+                    팝업 카드에서 <strong>'Vibe 지갑에서 원클릭 차감'</strong>을 클릭하면, 어드민 서버에 API 요청을 보내고 이곳 대시보드의 회원 잔액이 실시간으로 차감되며 최종적으로 위 <strong className="text-slate-900 font-bold">'Legacy POS 저장 (최종 승인)'</strong> 버튼을 자동으로 자동 클릭(오토 트리거)합니다!
+                  </li>
+                </ol>
+              </div>
+            </div>
+
           </div>
         )}
 

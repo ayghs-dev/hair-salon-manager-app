@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ledger Controls - Vibe (Hair de View Premium)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#0f172a",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#f1f5f9",
+                        "on-primary-container": "#0f172a",
+                        "secondary": "#475569",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#f8fafc",
+                        "on-secondary-container": "#1e293b",
+                        "tertiary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#f1f5f9",
+                        "on-tertiary-container": "#000000",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#410002",
+                        "background": "#ffffff",
+                        "on-background": "#0f172a",
+                        "surface": "#ffffff",
+                        "on-surface": "#0f172a",
+                        "surface-variant": "#f1f5f9",
+                        "on-surface-variant": "#64748b",
+                        "outline": "#cbd5e1",
+                        "outline-variant": "#e2e8f0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f8fafc",
+                        "surface-container": "#f1f5f9",
+                        "surface-container-high": "#e2e8f0",
+                        "surface-container-highest": "#cbd5e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "gutter": "24px",
+                        "sm": "12px",
+                        "md": "16px",
+                        "margin-desktop": "48px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col py-xl px-md gap-base bg-surface-container-low border-r border-outline-variant z-40 hidden md:flex">
+<!-- Header -->
+<div class="flex items-center gap-sm px-sm mb-lg">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+<span class="font-headline-md text-headline-md font-black text-on-primary">V</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-black text-primary">Vibe</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Hair de View Premium</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full py-sm px-md mb-md bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-xs"><span class="material-symbols-outlined icon-fill text-[18px]">add</span>새 예약</button>
+<!-- Navigation Links -->
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-label-md text-label-md">대시보드</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm bg-primary text-on-primary rounded-lg group shadow-sm" href="#">
+<span class="material-symbols-outlined icon-fill">account_balance_wallet</span>
+<span class="font-label-md text-label-md">장부 관리</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">point_of_sale</span>
+<span class="font-label-md text-label-md">POS 설정</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="font-label-md text-label-md">설정</span>
+</a>
+</nav>
+<!-- Footer Links -->
+<div class="mt-auto flex flex-col gap-xs pt-md border-t border-outline-variant">
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label-md text-label-md">고객센터</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-md text-label-md">로그아웃</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="flex-1 flex flex-col min-h-screen md:ml-64 w-full relative">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 flex justify-between items-center h-16 px-margin-desktop bg-surface/90 backdrop-blur-md border-b border-outline-variant z-30">
+<div class="flex items-center gap-sm">
+<span class="font-display-lg text-[24px] leading-none font-bold text-primary hidden md:block tracking-tight">Vibe</span>
+<span class="text-outline-variant hidden md:block">|</span>
+<h2 class="font-title-lg text-title-lg text-on-surface">장부 관리</h2>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-xs rounded-full text-on-surface-variant hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-xs rounded-full text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden ml-sm cursor-pointer hover:border-primary transition-colors">
+<img alt="Manager Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDw4VLBRdeuHMZmoregadLgMii5FjL_jy87e4uJZ5bA-z_eo1bRaSEraeCb8XbNIJDsUHN0MzgcG8cFPgDHFOzby8deH5zW1HEyH-63Usb1YPP1mdB1ab5kTCHgLzubeFnrDkQ0PdE6K8xIFzQkf3uVh2FYhSNBtnhpPwa5OkB4Van6gQxYpGewWrtHg8fWqjJvkz5YRHRmYDO8ZpTPljSNrmOhCL8zRXWMpBueZfGAmWnz28jpdA4rY4SKGmIjYZDFuoWdkKBhqg"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-margin-desktop flex flex-col gap-gutter max-w-7xl mx-auto w-full">
+<!-- Top Row: Split Left/Right -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Section 1: Manual Membership Recharge -->
+<section class="lg:col-span-6 bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col relative">
+<div class="p-lg flex flex-col gap-md relative z-10">
+<div class="flex items-center gap-sm pb-sm border-b border-outline-variant">
+<div class="p-xs bg-primary-container rounded-md text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Manual Membership Recharge</h3>
+</div>
+<!-- Presets -->
+<div class="grid grid-cols-3 gap-sm mt-xs">
+<button class="py-sm bg-surface-container-low border border-outline-variant rounded-lg text-on-surface hover:border-primary hover:text-primary transition-all font-label-md text-label-md">65만</button>
+<button class="py-sm bg-surface-container-low border border-outline-variant rounded-lg text-on-surface hover:border-primary hover:text-primary transition-all font-label-md text-label-md">45만</button>
+<button class="py-sm bg-surface-container-low border border-outline-variant rounded-lg text-on-surface hover:border-primary hover:text-primary transition-all font-label-md text-label-md">25만</button>
+</div>
+<!-- Input Area -->
+<div class="flex flex-col gap-xs mt-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Custom Amount (KRW)</label>
+<div class="relative">
+<span class="absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant font-body-md text-body-md">₩</span>
+<input class="w-full bg-surface-container-low border border-outline rounded-lg py-sm pl-xl pr-sm text-on-surface font-headline-md text-right focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow" placeholder="0" type="text" value="500,000"/>
+</div>
+<!-- KR Translation Widget -->
+<div class="flex items-center justify-end gap-xs mt-xs text-primary bg-primary-container py-xs px-sm rounded border border-outline-variant w-fit self-end">
+<span class="material-symbols-outlined text-[14px]">translate</span>
+<span class="font-label-md text-label-md">오십만 원</span>
+</div>
+</div>
+<!-- Payment Methods -->
+<div class="flex flex-col gap-xs mt-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Payment Method</label>
+<div class="flex gap-sm">
+<label class="flex-1 cursor-pointer">
+<input checked="" class="peer sr-only" name="pay_method" type="radio"/>
+<div class="w-full py-sm border border-outline rounded-lg text-center font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">credit_card</span> Card
+                                    </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="pay_method" type="radio"/>
+<div class="w-full py-sm border border-outline rounded-lg text-center font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">payments</span> Cash
+                                    </div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input class="peer sr-only" name="pay_method" type="radio"/>
+<div class="w-full py-sm border border-outline rounded-lg text-center font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">account_balance</span> Transfer
+                                    </div>
+</label>
+</div>
+</div>
+<!-- Warning -->
+<div class="mt-auto pt-md">
+<div class="bg-error-container/20 border border-error/20 rounded-lg p-sm flex items-start gap-sm">
+<span class="material-symbols-outlined text-error">lock</span>
+<div>
+<p class="font-label-md text-label-md text-error">Compliance Alert</p>
+<p class="font-body-md text-[13px] text-on-error-container/80 mt-xs leading-tight">100만 KRW anonymous limit reached. Client verification required for further deposits.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-md py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-90 transition-all">Process Recharge</button>
+</div>
+</section>
+<!-- Section 2: Treatment Deduction Calculator -->
+<section class="lg:col-span-6 bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col relative">
+<div class="p-lg flex flex-col gap-md relative z-10 h-full">
+<div class="flex items-center gap-sm pb-sm border-b border-outline-variant">
+<div class="p-xs bg-secondary-container rounded-md text-secondary">
+<span class="material-symbols-outlined">calculate</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Treatment Deduction Calculator</h3>
+</div>
+<div class="grid grid-cols-2 gap-md mt-xs">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Total Bill (KRW)</label>
+<input class="w-full bg-surface-container-low border border-outline rounded-lg p-sm text-on-surface font-body-md focus:border-primary outline-none transition-shadow text-right" type="text" value="150,000"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Excluded Clinic/Product</label>
+<input class="w-full bg-surface-container-low border border-outline rounded-lg p-sm text-primary font-body-md focus:border-primary outline-none transition-shadow text-right" type="text" value="30,000"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mt-sm">
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Designer</label>
+<div class="relative">
+<select class="w-full bg-surface-container-low border border-outline rounded-lg p-sm text-on-surface font-body-md appearance-none focus:border-primary outline-none cursor-pointer">
+<option>Ji-eun (Senior)</option>
+<option>Min-soo (Director)</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Membership Discount</label>
+<div class="flex gap-xs">
+<button class="flex-1 py-sm border border-outline rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors">0%</button>
+<button class="flex-1 py-sm bg-primary text-on-primary border border-primary rounded-lg font-label-md text-label-md">10%</button>
+<button class="flex-1 py-sm border border-outline rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container transition-colors">20%</button>
+</div>
+</div>
+</div>
+<!-- Output Display -->
+<div class="mt-auto pt-lg">
+<div class="bg-surface-container rounded-xl p-md flex flex-col items-center justify-center gap-xs border border-outline-variant">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Final Net Wallet Deduction</span>
+<div class="flex items-baseline gap-xs">
+<span class="font-headline-md text-primary">₩</span>
+<span class="font-display-lg text-display-lg text-primary font-bold">138,000</span>
+</div>
+<div class="text-[12px] text-on-surface-variant mt-xs flex items-center gap-xs">
+<span>(150k - 30k)</span> <span class="material-symbols-outlined text-[14px]">close</span> <span>10% Discount</span> <span class="material-symbols-outlined text-[14px]">add</span> <span>30k</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-md py-sm bg-surface-container border border-outline text-on-surface font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-all flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                            Apply to Ledger
+                        </button>
+</div>
+</section>
+</div>
+<!-- Bottom Section: Refund Simulation Console -->
+<section class="w-full bg-surface border border-outline-variant rounded-xl shadow-sm overflow-hidden relative">
+<div class="p-lg relative z-10 flex flex-col gap-md">
+<div class="flex items-center gap-sm pb-sm border-b border-outline-variant">
+<div class="p-xs bg-error-container rounded-md text-error">
+<span class="material-symbols-outlined">currency_exchange</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">환불 시뮬레이션 콘솔</h3>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-lg mt-sm">
+<!-- Original Input -->
+<div class="flex-1 w-full bg-surface-container-low border border-outline p-md rounded-lg flex flex-col gap-sm">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">원 결제 금액</label>
+<input class="w-full bg-transparent border-b border-outline-variant pb-xs text-on-surface font-headline-md focus:border-primary outline-none transition-colors text-right" type="text" value="500,000"/>
+</div>
+<!-- Flow Arrow -->
+<div class="hidden md:flex text-outline-variant">
+<span class="material-symbols-outlined text-[32px]">arrow_forward</span>
+</div>
+<!-- Penalties & Rollbacks -->
+<div class="flex-1 w-full flex flex-col gap-sm">
+<div class="flex justify-between items-center bg-error-container/10 border border-error/20 p-sm rounded-lg">
+<span class="font-label-md text-label-md text-on-surface-variant">위약금 (10%)</span>
+<span class="font-body-md text-error font-medium">- ₩50,000</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container border border-outline-variant p-sm rounded-lg">
+<span class="font-label-md text-label-md text-on-surface-variant">추가 적립금 회수</span>
+<span class="font-body-md text-primary font-medium">- ₩25,000</span>
+</div>
+</div>
+<!-- Flow Arrow -->
+<div class="hidden md:flex text-outline-variant">
+<span class="material-symbols-outlined text-[32px]">arrow_forward</span>
+</div>
+<!-- Final Refund -->
+<div class="flex-1 w-full bg-surface-container border border-primary/20 p-md rounded-lg flex flex-col gap-sm relative overflow-hidden shadow-sm">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<label class="font-label-sm text-label-sm text-primary uppercase tracking-wider pl-sm">최종 환불 예정 금액</label>
+<div class="text-right">
+<span class="font-headline-md text-on-surface">추가 적립금 회수</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">425,000</span>
+</div>
+<button class="mt-sm w-full py-sm bg-error text-on-error font-label-md text-label-md rounded-lg hover:opacity-90 transition-all">환불 실행하기</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>
